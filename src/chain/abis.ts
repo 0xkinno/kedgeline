@@ -20,6 +20,8 @@ export const circuitsAbi = parseAbi([
   'function transistors() view returns (address)',
   'function ownerOf(uint256) view returns (address)',
   'function safeTransferFrom(address from, address to, uint256 id)',
+  'function safeTransferFrom(address from, address to, uint256 id, bytes data)',
+  'function transferFrom(address from, address to, uint256 id)',
   'function name() view returns (string)',
 ]);
 export const transistorsAbi = parseAbi([

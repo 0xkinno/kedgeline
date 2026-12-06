@@ -1,0 +1,29 @@
+{
+  "processor": "0xAa13ae45b0B2D52f210Ad7Ef12997113a0ebAF21",
+  "mintPrice": "0",
+  "protocolFeePerMintCall": "660000000000000",
+  "tapeoutFee": "1300000000000000",
+  "openerFee": "80000000000000000",
+  "transistors": {
+    "nand": "352",
+    "latch": "7",
+    "mintCalls": 2
+  },
+  "circuits": "15",
+  "okb": {
+    "mint": "1320000000000000",
+    "tapeout": "19500000000000000",
+    "openHarbour": "80000000000000000",
+    "openSite": "80000000000000000",
+    "total": "180820000000000000",
+    "gasReserve": "0"
+  },
+  "usdt0": {
+    "reserve": "13860000",
+    "running": "350000",
+    "protocolFee": "69300",
+    "total": "14279300",
+    "feeBps": 50
+  },
+  "note": "gas on X Layer is a small fraction of OKB; keep a margin"
+}

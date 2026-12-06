@@ -1,0 +1,233 @@
+{
+  "chain": 196,
+  "mode": "fork",
+  "processor": "0xAa13ae45b0B2D52f210Ad7Ef12997113a0ebAF21",
+  "deployer": "0xE882Fe245d5267263d74fCe3bA1c6C92F55a6203",
+  "circuits": {
+    "gangway": {
+      "id": "8",
+      "hash": "0x2381203a21f608f121d9ae70ba3aa64d1f1f1dfad9694a15883235f0e991258a",
+      "tx": "0xbae0d3a0b70d37181a46eb01fc14672e022acc1f7cefeed3c8091399a9265c9c",
+      "nIn": 6,
+      "nOut": 4,
+      "nState": 0,
+      "gateCount": 43
+    },
+    "flare": {
+      "id": "9",
+      "hash": "0x6fe7efa6158e9765546ca22a88972c3cea54d7c20244583119e65ed44461df32",
+      "tx": "0xae56f8b8b2815cfeb74cb909796684a3ce283d11ad723646ed4fb8181ce793da",
+      "nIn": 8,
+      "nOut": 6,
+      "nState": 7,
+      "gateCount": 303
+    },
+    "harbour": {
+      "id": "10",
+      "hash": "0x30df9b0a79f2a5dada743a27e819951da9caac8b4d5aea14835f70994a3b15b9",
+      "tx": "0x37a86cda1828aae4003db253c6ad2401f48a0f87a679ecb6d95539cab292b85e",
+      "nIn": 1,
+      "nOut": 1,
+      "nState": 0,
+      "gateCount": 1,
+      "openTx": "0x0556d0a2c486b2e420a6a0eee7abef295705469606d27c722c514020df6e8422",
+      "container": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
+      "toChestTx": "0x872a4fcebb3689a530175d0f90fc855c92b58c61cec31eb21ed4ed07caeb38dd"
+    },
+    "site": {
+      "id": "11",
+      "hash": "0x30df9b0a79f2a5dada743a27e819951da9caac8b4d5aea14835f70994a3b15b9",
+      "tx": "0xd0d75d35416121d617b941feb3e1488bb1dfd68c31b7f27ecac6ac6eaaf38e63",
+      "nIn": 1,
+      "nOut": 1,
+      "nState": 0,
+      "gateCount": 1,
+      "openTx": "0xead54010a85395dbe024bc2ed831796e315d451c46849e61308ce78eea5e76dd",
+      "container": "0x574a74aAa6409AaD1955c6268E2A50E4bc81a10F"
+    }
+  },
+  "chest": {
+    "address": "0x626b6a49552146a7c2d04e40db70ae09567bd6fb",
+    "crewModule": "0xf5352480922380e886bDB8BBd50014eA87C86831",
+    "tx": "0xf9d5859ac13622338bf2f43ef9e3affc53e546743fe86af29a2609d354c3906e",
+    "block": "77809717",
+    "gasUsed": "7589960",
+    "pins": {
+      "factory": "0x1f09DAeFA827f02CBb40967cc91b259763760761",
+      "hub": "0xe61A9C7213a6Aa616C246a2B569e555B417b25ee",
+      "opener": "0x536adD8F30f03b69f6fbF29d425A816A0dC50106",
+      "token": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+      "flareCpu": "0xAa13ae45b0B2D52f210Ad7Ef12997113a0ebAF21",
+      "flareId": "9",
+      "flareHash": "0x6fe7efa6158e9765546ca22a88972c3cea54d7c20244583119e65ed44461df32",
+      "canary": "0x00050102",
+      "gangwayCpu": "0xAa13ae45b0B2D52f210Ad7Ef12997113a0ebAF21",
+      "gangwayId": "8",
+      "gangwayHash": "0x2381203a21f608f121d9ae70ba3aa64d1f1f1dfad9694a15883235f0e991258a",
+      "harbourCircuits": "0xAa13ae45b0B2D52f210Ad7Ef12997113a0ebAF21",
+      "harbourId": "10",
+      "feeBps": 50,
+      "treasury": "0xE882Fe245d5267263d74fCe3bA1c6C92F55a6203"
+    },
+    "runtimeBytes": 16081,
+    "crewRuntimeBytes": 18175
+  },
+  "vessels": [
+    {
+      "key": "coral",
+      "name": "MV Coral Meridian",
+      "shipDay": 86400,
+      "thCode": 0,
+      "note": "real scale: one ship day is 24 hours, 60 unpaid days light the flare, settled daily by the keeper",
+      "berths": [
+        {
+          "index": 0,
+          "circuitId": "12",
+          "account": "0x679fb76ba705Fea518284D7ebD18b4676E3acFa6",
+          "tapeTx": "0x79de020b82fee533ac7d24ed1a02538773bc2c4162d4cc026b6f51de7ab21d7b",
+          "toChestTx": "0x55242f5692ec7bef91edf6510eb989caa2dec4e2b5e0638f4285426e7cbbd4ca",
+          "crew": "0x0c7f4B241cdF72D99d9fF3748F8906cA10fDf513",
+          "signOnTx": "0x6499fa8d71ad39b6fdfce6422eac8ff767df6616e50767dde33bd93984252c35"
+        },
+        {
+          "index": 1,
+          "circuitId": "13",
+          "account": "0x278aD85E005B3D7029415B53825b9Bd0Fb9DE5a4",
+          "tapeTx": "0x04018780b4b2609001cfbb830504a30d539bf2568f31a696630fbff329e59663",
+          "toChestTx": "0xb1b43b289236c0f5f447dacd2bcbe57460e05fac16536081afcdf56b23c2f400",
+          "crew": "0x939997645e5c439DF57b32188DC843898B0E9787",
+          "signOnTx": "0xa9241267da8bd15063ff76474994f2ca4a4324a809feb2a032edac9f8ad387a6"
+        }
+      ],
+      "id": "1",
+      "registerTx": "0x5f61a5f61f54146345b72d173e7cea86cf530f468e98a158cc87765ed56671be",
+      "lockTx": "0x5c6a51b31c926eb7f252178150e6f491ece30851c042b84a160f762dcd031007",
+      "fundTx": "0x376e43a79c949718d0aa54186af2a5f5629b89f245343cee6b8fdfe68bf294af"
+    },
+    {
+      "key": "tern1",
+      "name": "MV Quiet Tern",
+      "shipDay": 20,
+      "thCode": 6,
+      "note": "demo scale: 20-second ship days, 3 unpaid days light the flare; the recorded voyage",
+      "berths": [
+        {
+          "index": 0,
+          "circuitId": "14",
+          "account": "0xD3EA2fe1a657913438E01A4daB9F55Bb105bd662",
+          "tapeTx": "0xbbda29ceb7cdec0ce7664d125c486c8d23b2eca3b55ab8f9122d61171f9e011b",
+          "toChestTx": "0xae9d1a3882e9dcb2591a19e6d5ef8702f486393e8857c158308b0643e4ebd0c0",
+          "crew": "0x0c7f4B241cdF72D99d9fF3748F8906cA10fDf513",
+          "signOnTx": "0xac72ce4a393cafb692cf7abf1a417c8c8535b963d6ee70e336ab652332811c07"
+        },
+        {
+          "index": 1,
+          "circuitId": "15",
+          "account": "0x80c6d090633759618A49706C4b051963Feb86d06",
+          "tapeTx": "0x1a1469ff73b99a3ded963a603193eec2b4de08b6ee7f74f8a86fd6fa685e2e4a",
+          "toChestTx": "0xc1a157f0d706029779f3cf9d6d241299c30846b64b4a1267bb843024c3a9ab41",
+          "crew": "0x939997645e5c439DF57b32188DC843898B0E9787",
+          "signOnTx": "0x0c2f1646866300c72ac9e7a5772b97274eaf19edcbf3703aff5e2edd5934fa99"
+        }
+      ],
+      "id": "2",
+      "registerTx": "0x8dd8af9f077782af6c6659c485bf39560ce44d58a3385cafca295de66645f359",
+      "lockTx": "0xd7f5ed46429a3385a8dfeddfa8e76d128fda15c757f98d4fa18ddd84e229f1e8",
+      "fundTx": "0x927b86e955f2abd13750f60de5c807c476eaaa203a1089a9bf66cad178c1568b"
+    },
+    {
+      "key": "tern2",
+      "name": "MV Quiet Tern II",
+      "shipDay": 20,
+      "thCode": 6,
+      "note": "open to judges: sign on with your own wallet, wages arrive for two days, then stop",
+      "berths": [
+        {
+          "index": 0,
+          "circuitId": "16",
+          "account": "0x5894A462725533d00304cB40E5f7E9B230aC95F6",
+          "tapeTx": "0xa0bbab3a9a5ef1d15c5efea36a736c21681cbe38372871059f461a4e508b1b1b",
+          "toChestTx": "0xc3cc9d2af600bcb64fc45e9acd9f0276612c3164c4c59fe506b2d187e0212fdf"
+        },
+        {
+          "index": 1,
+          "circuitId": "17",
+          "account": "0xfe1D5f84dedD071ad5318A15aE50361Ed86F826F",
+          "tapeTx": "0x382753927135d21c3a6875734ab2ba0fe535fb5f91df6e3b5f21c4a0194e4b36",
+          "toChestTx": "0xf990c202b9b3b0d2f2f416d1e7743448c9f1997b97e841197cc2245918bc503d"
+        }
+      ],
+      "id": "3",
+      "registerTx": "0x9fa0bf5e9e2527eef0e556000f4201e49fe28eb17e1adcfe03f01c519a69fa29",
+      "lockTx": "0x60ba300d72c876b08588e7d13da6baf00abc255768d376b8daf23e0e90f6c846",
+      "fundTx": "0xefa3f22bf070c24d3251d54f4a83ae64cdeabc19dcdb079da0a90d7894a53f9b"
+    },
+    {
+      "key": "tern3",
+      "name": "MV Quiet Tern III",
+      "shipDay": 20,
+      "thCode": 6,
+      "note": "spare demo vessel for judges",
+      "berths": [
+        {
+          "index": 0,
+          "circuitId": "18",
+          "account": "0x3f8F7C4b4fAd37d468e3BE868a9b42E4Ee5C8D99",
+          "tapeTx": "0xb201343d7f535f58bc751b16deb5da1dabc9e8a36489a19654f4dfd0275da474",
+          "toChestTx": "0x3cd27288288f3eb96f3d76abffdd7f51b444145ca71a6b86582195a83cb521ea"
+        },
+        {
+          "index": 1,
+          "circuitId": "19",
+          "account": "0x5893c7Dea056DFcbD47A8C9383E4Df5ca8486716",
+          "tapeTx": "0xd345a4b3a80f0f2e25f71813e021e77944e185165d9824b02ecdfaf303c2b6ab",
+          "toChestTx": "0xf73c3dafa0c854b26c78a11f73804a9bf706379f38700e1814e8f21318f2c0e9"
+        }
+      ],
+      "id": "4",
+      "registerTx": "0x5bd6e1e2d7fe2491341878a723a8624e0f3020cd515f2ab4d8842637289cd7da",
+      "lockTx": "0x147e787ac41b8eb4f7a46adae4afe7caea99fdae5a088f280ce65a19d5cc5841",
+      "fundTx": "0x23cd3e97c8f361e175c66896b20fd71267a1f86601234a5378f70fc8d0eab6ae"
+    },
+    {
+      "key": "drill",
+      "name": "MV Slack Water",
+      "shipDay": 20,
+      "thCode": 0,
+      "note": "refusal drill: three berths, reserve locked later by scripts/refusals.ts",
+      "berths": [
+        {
+          "index": 0,
+          "circuitId": "20",
+          "account": "0x4b303fa231e1EE8DB0D8c1162E99c649E7D24C36",
+          "tapeTx": "0xd8fc4ecd2e142f6034f6bcf640cb6c4502c676c8030cec7787aec72ca9cb9fa5",
+          "toChestTx": "0x79d845372b762a0945cbd589c019f26039bac746842916b45d092792c27f9b88"
+        },
+        {
+          "index": 1,
+          "circuitId": "21",
+          "account": "0xd7bF1F5F86Ff97A748b84d6A903A481d5aed7161",
+          "tapeTx": "0x1b51dfd6cc3cf4cac6741a6ac82602dd576d85bb3db66252d6f30d1b74b3df04",
+          "toChestTx": "0x6864a75dd87f10693d9becfded1a97d28871de261bbac6b5908396ee2fcaa629"
+        },
+        {
+          "index": 2,
+          "circuitId": "22",
+          "account": "0x6b73231bCFdf8a386dE34314E1120Ea83Da00254",
+          "tapeTx": "0xe70994083e53c182428f7a68402b8f5bad7ee3f7a6f59ed91cc228ca7c0d53b3",
+          "toChestTx": "0xc2e6514a7ffb010e76eefb52cc25729656d3e8d19b5751d5a5c92935d8eb572f"
+        }
+      ],
+      "id": "5",
+      "registerTx": "0xb20e307f5ac2d8028499e27fa84512c5f4e74ff0c3e3f52a3c4269a5d846fde3"
+    }
+  ],
+  "deployedAt": "2026-12-06T17:40:19.001Z",
+  "fees": {
+    "mintPrice": "0",
+    "protocolFee": "660000000000000",
+    "tapeoutFee": "1300000000000000",
+    "openerFee": "80000000000000000"
+  },
+  "block": "77809758"
+}
