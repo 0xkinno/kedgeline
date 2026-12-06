@@ -12,3 +12,4 @@ dist/
 test-results/
 playwright-report/
 KEDGELINE_BUILD_INSTRUCTION.md
+contracts/lib/
