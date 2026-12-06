@@ -1,0 +1,104 @@
+{
+  "generated": "by scripts/facts.ts, do not edit by hand",
+  "chain": {
+    "id": 196,
+    "name": "X Layer"
+  },
+  "chips": {
+    "flare": {
+      "nand": 296,
+      "latch": 7,
+      "ref": 0,
+      "states": 128,
+      "transitions": 32768
+    },
+    "gangway": {
+      "nand": 43,
+      "latch": 0,
+      "ref": 0
+    },
+    "berth": {
+      "nand": 1,
+      "latch": 0,
+      "ref": 0
+    },
+    "thresholdsDays": [
+      60,
+      45,
+      30,
+      21,
+      14,
+      7,
+      3,
+      1
+    ]
+  },
+  "proof": {
+    "transitions": {
+      "total": 32768,
+      "matched": 32768,
+      "mismatches": 0,
+      "where": "fork of X Layer at block 77809785",
+      "onMainnet": null
+    },
+    "gangway": {
+      "inputs": 64,
+      "matched": 64,
+      "onMainnet": null
+    },
+    "referenceCrosscheck": {
+      "flare": {
+        "compared": 32768,
+        "mismatches": 0,
+        "gates": 303
+      },
+      "gangway": {
+        "compared": 64,
+        "mismatches": 0,
+        "gates": 43
+      }
+    }
+  },
+  "cases": {
+    "source": "https://www.itfseafarers.org/en/directories/abandonment-list",
+    "retrieved": "2026-12-06",
+    "rows": 246,
+    "replayed": 234,
+    "noMonthsData": 11,
+    "litByCounter": 234,
+    "underThreshold": 0,
+    "seafarers": 2914,
+    "crewMonthsOwed": 14845,
+    "crewMonthsCovered": 9528,
+    "casesFullyCovered": 115,
+    "coveredShare": 64.2
+  },
+  "simulation": {
+    "voyages": 20000,
+    "falseLights": 0,
+    "missedLights": 0
+  },
+  "wages": {
+    "monthlyUsdt0": "0.30",
+    "fareUsdt0": "0.06",
+    "reservePerBerthUsdt0": "1.26",
+    "termDays": 330,
+    "protocolFeeBps": 50,
+    "coverMonths": 4
+  },
+  "sourced": {
+    "itf_2025_seafarers_abandoned": 6223,
+    "itf_2025_ships": 410,
+    "itf_2025_owed_usd": 25800000,
+    "itf_2025_recovered_usd": 16500000,
+    "itf_2025_indian_seafarers": 1125,
+    "itf_2025_uae_vessels": 54,
+    "itf_2025_foc_share_pct": 82,
+    "insurer_eight_months": 8,
+    "imo_longest_case_months": 32,
+    "mlc_abandonment_trigger_months": 2,
+    "mlc_security_wage_months": 4
+  },
+  "sourcedRetrieved": "2026-12-06",
+  "mainnet": null
+}

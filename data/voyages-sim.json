@@ -1,0 +1,10 @@
+{
+  "voyages": 20000,
+  "seed": "0x4b45444c",
+  "abandonedTruth": 10122,
+  "paidThrough": 9878,
+  "lit": 10122,
+  "falseLights": 0,
+  "missedLights": 0,
+  "note": "Simulated through the compiled netlist; on-chain behaviour is covered by the fork voyage and exhaustive transition proofs."
+}
