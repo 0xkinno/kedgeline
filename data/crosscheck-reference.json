@@ -1,0 +1,12 @@
+{
+  "flare": {
+    "compared": 32768,
+    "mismatches": 0,
+    "gates": 303
+  },
+  "gangway": {
+    "compared": 64,
+    "mismatches": 0,
+    "gates": 43
+  }
+}

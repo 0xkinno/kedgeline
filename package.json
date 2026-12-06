@@ -1,0 +1,29 @@
+{
+  "name": "kedgeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Crew wage guarantee on X Layer: a TapeOut chip releases a locked reserve the day a crew is abandoned.",
+  "license": "MIT",
+  "author": "0xkinno",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prove:local": "tsx scripts/prove-local.ts",
+    "crosscheck": "python3 scripts/crosscheck-reference.py",
+    "facts": "tsx scripts/facts.ts",
+    "check:copy": "tsx scripts/check-copy.ts",
+    "build:app": "npm --prefix app run build",
+    "build": "npm run build:app",
+    "contracts:test": "cd contracts && forge test"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
