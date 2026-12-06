@@ -1,0 +1,51 @@
+{
+  "source": "https://www.itfseafarers.org/en/directories/abandonment-list",
+  "retrieved": "2026-12-06",
+  "rows": 246,
+  "rule": {
+    "daysPerMonth": 30,
+    "thresholdCode": 0,
+    "thresholdDays": 60,
+    "coverMonths": 4,
+    "lightDayFromNetlist": 60
+  },
+  "replayed": 234,
+  "noMonthsData": 11,
+  "noCrewData": 1,
+  "litByCounter": 234,
+  "underThreshold": 0,
+  "seafarers": 2914,
+  "crewMonthsOwed": 14845,
+  "crewMonthsCovered": 9528,
+  "casesFullyCovered": 115,
+  "byReportedYear": {
+    "2021": {
+      "cases": 2,
+      "seafarers": 42
+    },
+    "2022": {
+      "cases": 10,
+      "seafarers": 129
+    },
+    "2023": {
+      "cases": 25,
+      "seafarers": 322
+    },
+    "2024": {
+      "cases": 41,
+      "seafarers": 553
+    },
+    "2025": {
+      "cases": 71,
+      "seafarers": 735
+    },
+    "2026": {
+      "cases": 84,
+      "seafarers": 1116
+    },
+    "": {
+      "cases": 1,
+      "seafarers": 17
+    }
+  }
+}
