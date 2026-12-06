@@ -139,7 +139,7 @@ abstract contract Base is Test {
         for (uint256 i; i < n; i++) _signOn(vid, uint32(i), i, 90);
     }
 
-    function _days(uint256 n) internal { vm.warp(block.timestamp + n * SHIP_DAY); }
+    function _days(uint256 n) internal { vm.warp(vm.getBlockTimestamp() + n * SHIP_DAY); }
 
     function _bal(uint256 vid, uint32 idx) internal view returns (uint256) { return token.balanceOf(chest.berth(vid, idx).account); }
 }
