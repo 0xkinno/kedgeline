@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "Bundler",
+    "jsx": "react-jsx", "strict": true, "skipLibCheck": true, "resolveJsonModule": true, "isolatedModules": true,
+    "noEmit": true, "esModuleInterop": true, "types": ["vite/client"],
+    "paths": { "viem": ["./node_modules/viem"], "viem/*": ["./node_modules/viem/*"], "@root/*": ["../src/*"] }
+  },
+  "include": ["src", "vite.config.ts"]
+}

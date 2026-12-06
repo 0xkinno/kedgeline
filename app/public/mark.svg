@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kedgeline mark: a kedge anchor whose crown is a chip">
+  <rect width="64" height="64" rx="14" fill="#ECE9E2"/>
+  <g fill="none" stroke="#17141F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 24V50"/>
+    <path d="M23 33H41"/>
+    <path d="M13 40C15 48 23 53 32 53C41 53 49 48 51 40"/>
+    <path d="M13 40l-3.5 2.5M13 40l4 1.5M51 40l3.5 2.5M51 40l-4 1.5"/>
+  </g>
+  <g stroke="#6B4CF6" stroke-width="2" stroke-linecap="round">
+    <path d="M26 7v3M32 7v3M38 7v3M26 24v3M32 24v3M38 24v3M20 13h3M20 18h3M41 13h3M41 18h3"/>
+  </g>
+  <rect x="23" y="10" width="18" height="14" rx="3" fill="#6B4CF6"/>
+  <rect x="29" y="14.5" width="6" height="5" rx="1.2" fill="#FF5B1A"/>
+</svg>

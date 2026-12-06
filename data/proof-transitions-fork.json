@@ -9,13 +9,14 @@
   "mismatches": [],
   "mismatchCount": 0,
   "blocks": [
-    77809785
+    77831931,
+    77831947
   ],
-  "blocksUsed": 1,
+  "blocksUsed": 5,
   "batchSize": 40,
   "rpcs": 1,
   "rpcFailures": 0,
-  "startedAt": "2026-12-06T17:41:25.542Z",
-  "seconds": 8,
+  "startedAt": "2026-12-06T23:49:29.994Z",
+  "seconds": 17,
   "note": "Each batch is one eth_call of Multicall3.aggregate3 over step(circuitId, state, inputs) at the latest block when it ran; the netlist hash is re-read at the end."
 }

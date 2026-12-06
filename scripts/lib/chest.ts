@@ -5,20 +5,8 @@ import chestAbiJson from '../../src/chain/chest.abi.json';
 import type { Ctx } from './env';
 
 export const chestAbi = chestAbiJson as never;
-export const TERMS_TEXT = 'Kedgeline articles v1: wage per month, fare home, term in ship days; four months of wages and the fare are locked before sign-on.';
-export const TERMS_HASH = keccak256(toHex(TERMS_TEXT));
-
-export const articlesTypes = {
-  Articles: [
-    { name: 'vesselId', type: 'uint256' }, { name: 'berthIndex', type: 'uint32' }, { name: 'crew', type: 'address' },
-    { name: 'monthlyWage', type: 'uint128' }, { name: 'fare', type: 'uint128' }, { name: 'termDays', type: 'uint32' }, { name: 'termsHash', type: 'bytes32' },
-  ],
-} as const;
-export const testimonyTypes = { Testimony: [{ name: 'vesselId', type: 'uint256' }, { name: 'kind', type: 'uint8' }, { name: 'day', type: 'uint32' }, { name: 'berthIndex', type: 'uint32' }] } as const;
-export const repatTypes = { Repatriation: [{ name: 'vesselId', type: 'uint256' }, { name: 'berthIndex', type: 'uint32' }] } as const;
-export const repatConfirmTypes = { RepatriationConfirm: [{ name: 'vesselId', type: 'uint256' }, { name: 'berthIndex', type: 'uint32' }] } as const;
-export const signOffTypes = { SignOff: [{ name: 'vesselId', type: 'uint256' }, { name: 'berthIndex', type: 'uint32' }] } as const;
-export const domain = (chest: Addr) => ({ name: 'Kedgeline', version: '1', chainId: 196, verifyingContract: chest }) as const;
+export { TERMS_TEXT, TERMS_HASH, articlesTypes, testimonyTypes, repatTypes, repatConfirmTypes, signOffTypes, domain } from '../../src/chain/eip712';
+import { TERMS_HASH } from '../../src/chain/eip712';
 
 export const berthData = (vesselId: bigint, monthly: bigint, fare: bigint, termDays: number) =>
   encodeAbiParameters(parseAbiParameters('uint256, uint128, uint128, uint32, bytes32'), [vesselId, monthly, fare, termDays, TERMS_HASH]);

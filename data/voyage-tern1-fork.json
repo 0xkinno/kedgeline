@@ -2,35 +2,35 @@
   "mode": "fork",
   "vessel": "MV Quiet Tern",
   "vesselId": "2",
-  "recordedAt": "2026-12-06T17:40:33.391Z",
-  "chainTime": 1796578903,
-  "chest": "0x626b6a49552146a7c2d04e40db70ae09567bd6fb",
+  "recordedAt": "2026-12-06T23:48:23.069Z",
+  "chainTime": 1796600900,
+  "chest": "0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4",
   "steps": [
     {
       "kind": "reserve-locked",
-      "tx": "0xd7f5ed46429a3385a8dfeddfa8e76d128fda15c757f98d4fa18ddd84e229f1e8"
+      "tx": "0xe53cc17380b14bf94d5d71d4dbbc62860af75e53ca24b32fa69177ff4ec45a17"
     },
     {
       "kind": "signed-on",
       "berth": 0,
       "crew": "0x0c7f4B241cdF72D99d9fF3748F8906cA10fDf513",
-      "tx": "0xac72ce4a393cafb692cf7abf1a417c8c8535b963d6ee70e336ab652332811c07"
+      "tx": "0x90ae4c625fb23920f06849acac060014020532de76a65cd5843113e006afa31a"
     },
     {
       "kind": "signed-on",
       "berth": 1,
       "crew": "0x939997645e5c439DF57b32188DC843898B0E9787",
-      "tx": "0x0c2f1646866300c72ac9e7a5772b97274eaf19edcbf3703aff5e2edd5934fa99"
+      "tx": "0x8d85282cbf0dcdc08e91cd572d86c8a068c76488d8efdafbec95d23b80c02ff6"
     },
     {
       "kind": "running-funded",
-      "tx": "0x927b86e955f2abd13750f60de5c807c476eaaa203a1089a9bf66cad178c1568b"
+      "tx": "0x2df5ddcdbf936c310746d93ad48f486125514d529f99bde5a8ad723eb065062d"
     },
     {
       "kind": "day-paid",
       "day": 1,
-      "tx": "0x441f159807f306f8671cf1fa188caa16ccbb3776abe7a29d3c1453981d6181fd",
-      "block": "77809760",
+      "tx": "0x2dfb784185a6773997cf86bb5c2771a7b1088bd31f2485397928fd57eaa95122",
+      "block": "77831845",
       "gasUsed": "1611016",
       "events": [
         "DayPaid"
@@ -47,8 +47,8 @@
     {
       "kind": "day-paid",
       "day": 2,
-      "tx": "0x6fac9d364ce37ab33205d5c4a8ec413ce0bd99ba4628f9df74d63fd491729a7c",
-      "block": "77809762",
+      "tx": "0x25ff21e4329f2cc59d58335c2b172d926369e9e923125339557a3381e3f389e2",
+      "block": "77831849",
       "gasUsed": "1572016",
       "events": [
         "DayPaid"
@@ -65,8 +65,8 @@
     {
       "kind": "day-unpaid",
       "day": 3,
-      "tx": "0xc6e0974e60690e903351d5fd79be7fb26a8bb6300d79fcd94ba065ebd51a12b5",
-      "block": "77809764",
+      "tx": "0xb2b789b08dce15e66497e7b38f30a11a2c2d250f4c52aa302212d460ea0f9fc4",
+      "block": "77831850",
       "gasUsed": "1532148",
       "events": [
         "DayUnpaid"
@@ -83,8 +83,8 @@
     {
       "kind": "warned",
       "day": 4,
-      "tx": "0x0c6b1c92ebecaafa0c2e11ba9654ea1174ebc99e2c634e4d8fc0a7240cf602f2",
-      "block": "77809766",
+      "tx": "0xb81a6286f82db48984827f4000248e028e563613267fd35258a6c3ef5878a2a0",
+      "block": "77831858",
       "gasUsed": "1854692",
       "events": [
         "DayUnpaid",
@@ -102,8 +102,8 @@
     {
       "kind": "released",
       "day": 5,
-      "tx": "0x6bc936c18d726e3488db3a9aced44edf7dd4015ea5fe79de068e3a4249c9750c",
-      "block": "77809768",
+      "tx": "0xd099790d2480da3ce84ccde35bd7114d3a5288fa3f65e0f04b3e0513ecafa1f9",
+      "block": "77831864",
       "gasUsed": "1865489",
       "events": [
         "DayUnpaid",
@@ -130,16 +130,16 @@
         {
           "index": 0,
           "from": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
-          "block": "77809766",
-          "ts": 1796578885,
-          "digest": "0x3e5b7eaa73f0a80b2a1d63c5922c1f05f4abdbf1c4542d2fe7fd9bbd32e6b6f9"
+          "block": "77831858",
+          "ts": 1796600894,
+          "digest": "0x70586d9f15bb5171cf53508632334d21d8f495c962b01e428210a8be7b1126fd"
         },
         {
           "index": 1,
           "from": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
-          "block": "77809768",
-          "ts": 1796578903,
-          "digest": "0xa4b80393b271f9b4c1ba896aafff8246dc3474fcc177e3f22e10abe77bcac274"
+          "block": "77831864",
+          "ts": 1796600900,
+          "digest": "0xf4cc3cf87131a943c2e1d9f44b5ccf049cb290355eb454c954611e251acd7aa2"
         }
       ],
       "status": 4
@@ -153,16 +153,16 @@
         {
           "index": 0,
           "from": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
-          "block": "77809766",
-          "ts": 1796578885,
-          "digest": "0xee06d11b29a024663b2542ced1a255257f2e9d52b582850537ca493c2c08b548"
+          "block": "77831858",
+          "ts": 1796600894,
+          "digest": "0x51d9db6327b0b49381a7398a64a40f5f04cee6c55c62c3ee7bc03d3bb794e4f1"
         },
         {
           "index": 1,
           "from": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
-          "block": "77809768",
-          "ts": 1796578903,
-          "digest": "0x7742b1e919e6dd921fcb2c22e717b45c1b3b39bc9506fc26b76305f09c8899b4"
+          "block": "77831864",
+          "ts": 1796600900,
+          "digest": "0x46b38a7dc69126bea98a54457c3461e4960263551822f1e9862ff721e95a8965"
         }
       ],
       "status": 4

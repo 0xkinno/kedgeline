@@ -43,4 +43,4 @@ One signature motion, on the landing hero: the latch lights. The counter ticks 5
 - Hash routing so the same build runs on Vercel and DeWEB.
 
 ## Copy rules
-No emoji, no em or en dashes, no hype words, no sample or competitor names, no use of the word fiction in any form. Enforced by `scripts/check-copy.ts`.
+No emoji, no em or en dashes, no hype words, no sample or competitor names, and no invented-story wording. Enforced by `scripts/check-copy.ts`.

@@ -13,3 +13,6 @@ test-results/
 playwright-report/
 KEDGELINE_BUILD_INSTRUCTION.md
 contracts/lib/
+app/node_modules/
+app/dist/
+app/dist-fork/
