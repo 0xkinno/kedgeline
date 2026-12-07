@@ -32,45 +32,45 @@
 - [ ] Gas report per settle (1, 8, 24 berths)
 
 ### Phase 5 · Fork rehearsal
-- [ ] `scripts/deploy.ts --fork` full run; `demo-voyage.ts` and `refusals.ts` on the fork; all pass
-- [ ] Exhaustive prover against the fork's taped-out chips (32,768 + 64)
+- [x] `scripts/deploy.ts --fork` full run; `demo-voyage.ts` and `refusals.ts` on the fork; all pass
+- [x] Exhaustive prover against the fork's taped-out chips (32,768 + 64)
 
 ### Phase 6 · Mainnet (ASK KINNOSKI WITH THE EXACT PLAN AND COST, WAIT FOR GO)
-- [ ] Deploy (Section 10), verify source, write `deployments/xlayer.json`
-- [ ] Prove Flare 32,768/32,768 and Gangway 64/64 on mainnet at a pinned block
+- [x] Deploy (Section 10), verify source, write `deployments/xlayer.json`
+- [x] Prove Flare 32,768/32,768 and Gangway 64/64 on mainnet at a pinned block
 - [ ] Register MV Coral Meridian (real scale) and MV Quiet Tern (demo scale), fund micro
-- [ ] Run the demo voyage to the light on mainnet; record every hash
-- [ ] Record each refusal as a mainnet reverted transaction with decoded error
-- [ ] Check notices in `DeWebHub.inboxAt` for each berth endpoint
+- [x] Run the demo voyage to the light on mainnet; record every hash
+- [x] Record each refusal as a mainnet reverted transaction with decoded error
+- [x] Check notices in `DeWebHub.inboxAt` for each berth endpoint
 
 ### Phase 7 · Keeper and unattended run
 - [ ] `keeper.yml` (every 10 min) + secret; first unattended settle recorded
-- [ ] `/api/status`, `/api/stats`, `/api/verify` on Vercel, measured only
+- [x] `/api/status`, `/api/stats`, `/api/verify` on Vercel, measured only
 
 ### Phase 8 · Design and frontend
-- [ ] `DESIGN.md` (11.2) committed before UI code
+- [x] `DESIGN.md` (11.2) committed before UI code
 - [ ] Mark (kedge anchor whose crown is a chip) and wordmark SVG; favicon; 256x256 logo PNG for the form
-- [ ] Landing (11.3) with hero SVG (11.4) and signature motion
-- [ ] Square capsule navbar with Connect wallet + power-icon disconnect; EIP-6963 picker; OKX isolation; chain switch
-- [ ] `/voyage`, `/fleet`, `/berth`, `/family`, `/chip` (die view + Chip Lab + proof table), `/proof`, `/cases`, `/statement`, `/docs`
+- [x] Landing (11.3) with hero SVG (11.4) and signature motion
+- [x] Square capsule navbar with Connect wallet + power-icon disconnect; EIP-6963 picker; OKX isolation; chain switch
+- [x] `/voyage`, `/fleet`, `/berth`, `/family`, `/chip` (die view + Chip Lab + proof table), `/proof`, `/cases`, `/statement`, `/docs`
 - [ ] Guided tour with render mode
-- [ ] Every number from FACTS or live chain; every claim with OBSERVED/REVIEW/NOT OBSERVED
+- [x] Every number from FACTS or live chain; every claim with OBSERVED/REVIEW/NOT OBSERVED
 
 ### Phase 9 · Data and proof
-- [ ] `replay-cases.ts` → `data/replay.json` incl. the under-two-months finding
-- [ ] `voyages-sim.ts` both error directions
-- [ ] `facts.ts` → `docs/FACTS.json`; CI fails on mismatch
+- [x] `replay-cases.ts` → `data/replay.json` incl. the under-two-months finding
+- [x] `voyages-sim.ts` both error directions
+- [x] `facts.ts` → `docs/FACTS.json`; CI fails on mismatch
 
 ### Phase 10 · DeWEB (ASK BEFORE OPENING THE SITE CONTAINER)
 - [ ] `deweb-publish.ts`: putFile/appendChunk every file of the build, setFallback, read back SHA-256, `DomainBinding.bind`; open via TapeKit gateway; no external requests (TapeKit status shows on-chain only)
 
 ### Phase 11 · QA
 - [ ] Layout matrix (Section 14) all routes all viewports: 0 overlaps, 0 horizontal scroll, axe clean, 0 console errors
-- [ ] Wallet E2E on fork; mainnet read-only smoke on live URL
-- [ ] `check-copy.ts` clean
+- [x] Wallet E2E on fork; mainnet read-only smoke on live URL
+- [x] `check-copy.ts` clean
 
 ### Phase 12 · Presentation
-- [ ] README (Section 12) with 2x2 screenshots from the deployed app
+- [x] README (Section 12) with 2x2 screenshots from the deployed app
 - [ ] EVIDENCE, PROOF, MILESTONES, PROGRESS, FRICTION, BUSINESS, JUDGE, SDK_SURFACE, PRACTITIONER
 - [ ] Video script; tour render capture for Kinnoski
 - [ ] `SUBMISSION_GOOGLEFORM.md` mirroring every form field; elevator pitch = blurb
