@@ -9,7 +9,19 @@ const nf = (n: number) => n.toLocaleString('en-US');
 const ex = 'https://www.oklink.com/xlayer';
 const proofNet = F.proof.transitions.onMainnet ? 'xlayer' : 'fork';
 const S = F.sourced;
+const j = (f: string) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null);
+const voy = j('data/voyage-tern1-xlayer.json'), ref = j('data/refusals-xlayer.json');
+const tx = (h?: string) => (h ? `[\`${h.slice(0, 10)}…${h.slice(-6)}\`](${ex}/tx/${h})` : 'recorded after mainnet deployment');
+const testimony = ref?.results?.find((r: any) => r.label.startsWith('testimony from 2 of 3'))?.tx;
+const released = voy?.steps?.find((x: any) => x.kind === 'released')?.tx;
 const m: Record<string, string> = {
+  TRANSITIONS_BADGE: `${F.proof.transitions.matched}%2F${F.proof.transitions.total}`, REFUSALS_BADGE: ref ? `${ref.results.filter((r: any) => r.ok).length}%2F${ref.results.length}` : 'pending', CHEST_ADDR: dep?.chest?.address ?? '0x',
+  TESTIMONY_TX: tx(testimony), RELEASE_TX: tx(released), REFUSALS_OK: ref ? `${ref.results.filter((r: any) => r.ok).length} of ${ref.results.length}` : 'pending',
+  SOURCIFY: dep?.sourcify ? `[exact match on Sourcify](https://repo.sourcify.dev/196/${dep.chest.address})` : 'not verified yet',
+  CREW_MODULE: dep ? `[\`${dep.chest.crewModule}\`](${ex}/address/${dep.chest.crewModule})` : 'pending',
+  VESSELS: String(dep?.vessels?.length ?? 0), BERTHS: String(dep?.vessels?.reduce((n: number, v: any) => n + v.berths.length, 0) ?? 0),
+  MONTHLY: F.wages.monthlyUsdt0, FARE: F.wages.fareUsdt0, RESERVE_BERTH: F.wages.reservePerBerthUsdt0,
+  SITE_GATEWAY: dep?.site?.gateway ?? '', FLARE_TX: tx(dep?.circuits?.flare?.tx), GANGWAY_TX: tx(dep?.circuits?.gangway?.tx), CHEST_TX: tx(dep?.chest?.tx),
   LIVE_URL: live, VIDEO: video,
   NETWORK_BADGE: dep ? '[X Layer mainnet](https://www.oklink.com/xlayer)' : 'X Layer mainnet (deployment pending)',
   SITE_LINE: site ? `\`${site}\`` : 'not published yet; see the truth table',

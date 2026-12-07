@@ -1,37 +1,40 @@
-<p align="center"><img src="app/public/mark.svg" width="72" alt="Kedgeline mark: a kedge anchor whose crown is a chip"></p>
+<p align="center"><img src="app/public/mark.svg" width="76" alt="Kedgeline mark: a kedge anchor whose crown is a chip"></p>
 <h1 align="center">Kedgeline</h1>
-<p align="center"><b>Four months of crew wages, on board before a sailor signs on.<br>A TapeOut chip on X Layer releases them the day he is abandoned.</b></p>
-<p align="center"><a href="{{LIVE_URL}}">Live app</a> · <a href="https://github.com/0xkinno/kedgeline/actions">CI</a> · {{NETWORK_BADGE}} · MIT</p>
-<p align="center"><img src="docs/screens/landing.png" width="100%" alt="The Kedgeline landing page: a chip die in three-quarter view with mooring lines to a ship at anchor and plates showing a berth, a wage ledger, the Flare readout, a harbour notice and the chip proof"></p>
+<p align="center"><b>Four months of crew wages, on board before a sailor signs on.<br>A chip on X Layer releases them the day the ship is abandoned. Nobody can switch it off.</b></p>
+<p align="center">{{NETWORK_BADGE}} · <a href="{{LIVE_URL}}">Live app</a> · <a href="{{LIVE_URL}}/#/voyage">Watch a voyage</a> · <a href="{{LIVE_URL}}/#/proof">Check the proof</a> · <a href="docs/EVIDENCE.md">Evidence</a> · MIT</p>
+<p align="center"><img alt="Flare chip against step() on X Layer" src="https://img.shields.io/badge/Flare%20vs%20step()-{{TRANSITIONS_BADGE}}%20match-0E7C66"> <img alt="Real ITF cases replayed" src="https://img.shields.io/badge/ITF%20cases%20replayed-{{CASES_REPLAYED}}-6B4CF6"> <img alt="Refusals recorded on mainnet" src="https://img.shields.io/badge/refusals%20on%20mainnet-{{REFUSALS_BADGE}}-FF5B1A"> <img alt="Foundry tests" src="https://img.shields.io/badge/foundry%20tests-30%20pass-17141F"></p>
+<p align="center"><img src="docs/screens/landing.png" width="100%" alt="The Kedgeline landing page: a ship at anchor under a floating chip die, with cards for a berth, the wage ledger, the Flare readout, a harbour notice and the chip proof"></p>
 
-Kedgeline is a wage guarantee for seafarers. A shipowner locks four months of each berth's wages and the fare home before anyone signs on. Wages arrive every ship day in a berth account the sailor owns. When the Maritime Labour Convention's abandonment rule is met, a TapeOut chip lights a latch nobody can unlight, and the whole reserve moves to the crew.
+---
+
+## In one minute
+
+A shipowner locks **four months of wages plus the fare home, per berth,** before anyone signs on. Wages then arrive every ship day in a berth account the sailor owns. A **Flare chip taped out on X Layer** counts the days nobody was paid. When the count reaches the abandonment rule, the chip lights a **latch that no input can clear**, and the whole reserve moves to the crew in the same transaction.
+
+Three things make it different from a payment app with a timer:
+
+1. **The chip makes the decision.** The wage chest contains no function that releases the reserve on its own say-so. It asks the chip, with the chip's stored state, every ship day. Delete the chip and nothing can release the money. The one other path is a drift guard that pays the crew if the chip ever stops answering as pinned. The chest has no owner, no pause and no upgrade path.
+2. **A human stays in the loop.** The day counter is not the only way to light the latch. More than half of the berths aboard can testify, and an overdue repatriation request lights it too. The mainnet record includes a release with the unpaid-day counter at zero ({{TESTIMONY_TX}}).
+3. **Everything is checkable.** All {{TRANSITIONS}} state and input pairs of the chip were compared with X Layer's own `step()`: {{TRANSITIONS_MATCHED}} matched. {{CASES_REPLAYED}} real abandonment cases from the ITF list were replayed through the chip, and {{REFUSALS_OK}} refusals were recorded as mainnet transactions with their decoded errors.
 
 | | |
 |---|---|
-| Live app | {{LIVE_URL}} (no login) |
-| Watch a voyage (judges) | {{LIVE_URL}}/#/voyage |
-| Onchain copy (DeWEB) | {{SITE_LINE}} |
+| Live app (no login) | {{LIVE_URL}} |
+| Watch a voyage, then sign on yourself | {{LIVE_URL}}/#/voyage |
+| Onchain copy of the site (DeWEB) | {{SITE_LINE}} |
 | Demo video (3:00 maximum) | {{VIDEO}} |
-| Processor and circuits | Processor #212 `0xAa13ae45b0B2D52f210Ad7Ef12997113a0ebAF21` (hub compatible) · Flare circuit #{{FLARE_ID}} · Gangway circuit #{{GANGWAY_ID}} · harbour circuit #{{HARBOUR_ID}} and berth circuits on the same processor |
-| Wage chest | {{CHEST_LINE}} |
-| TapeOut features used | circuits (NAND, LATCH), `step()`, circuit NFTs and their ERC-6551 containers, TapeSend, TapeKit; DeWEB when the site is published (see the truth table) |
+| Wage chest, X Layer mainnet | {{CHEST_LINE}} · {{SOURCIFY}} |
+| Crew module (delegatecall target) | {{CREW_MODULE}} |
+| Chips on processor #212 | Flare circuit #{{FLARE_ID}} ({{FLARE_TX}}) · Gangway circuit #{{GANGWAY_ID}} ({{GANGWAY_TX}}) · harbour circuit #{{HARBOUR_ID}} · {{BERTHS}} berth chips |
+| Server-side check, no keys | `curl {{LIVE_URL}}/api/status` |
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screens/voyage.png" width="100%" alt="The voyage page with a recorded voyage as a timeline of transactions"></td>
-<td width="50%"><img src="docs/screens/berth.png" width="100%" alt="A sailor's berth page: reserve on board, unpaid days and the action buttons"></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/screens/chip.png" width="100%" alt="The Flare chip die with every gate drawn as a cell"></td>
-<td width="50%"><img src="docs/screens/proof.png" width="100%" alt="The proof page with the browser checks and the transaction list"></td>
-</tr>
-</table>
+---
 
-## The problem: day 63 at anchor
+## Day 63 at anchor
 
-A wiper signs on for a contract that says wages arrive monthly. In the second month they stop. The ship sits at anchor and the owner stops answering. Sameer, in this README, is a composite drawn from cases on the ITF abandonment list; the method note is in [docs/MOMENT.md](docs/MOMENT.md).
+A wiper signs on for a contract that says wages arrive monthly. In the second month they stop. The ship sits at anchor, the owner stops answering, and the crew buys food from what is left. *Sameer, in this README, is a composite drawn from cases on the ITF abandonment list; the method note is in [docs/MOMENT.md](docs/MOMENT.md).*
 
-The Maritime Labour Convention already says what happens: two months without pay is abandonment, and a financial security must cover up to four months of wages and the trip home. The rule exists. The wait is the problem.
+The Maritime Labour Convention already says what happens next: two months without pay is abandonment, and a financial security must cover **up to four months of wages and the trip home**. The rule exists. The wait is the problem.
 
 | Fact | Value | Source |
 |---|---|---|
@@ -44,19 +47,32 @@ The Maritime Labour Convention already says what happens: two months without pay
 
 Each quote is asserted by `tests/sources.test.ts` and re-checked against the live pages by `scripts/verify-sources.ts`.
 
-## What Kedgeline does: three rules
+**What changes with Kedgeline.** The reserve is locked before the sailor signs. Wages arrive daily, so a missed day is visible on day one, not in month two. On day 60 of unpaid wages the chip lights the latch and Sameer's berth account holds the money, with a notice sent by the contract itself. Nobody has to prove anything to an insurer first.
 
-1. **No reserve, no sign-on.** The Gangway chip ({{GANGWAY_NAND}} NAND) checks six conditions and refuses with a readable code.
-2. **Wages arrive daily.** Each ship day the chest pays a berth its day wage from the running fund, straight to the berth account the sailor owns.
-3. **The latch lights once.** The Flare chip counts unpaid days. At the threshold it lights a latch, and the whole reserve is released. A late payment afterwards changes nothing.
+---
 
-## Explore in two minutes
+## Try it in two minutes
 
-1. Open the [voyage page]({{LIVE_URL}}/#/voyage). The first panel is a finished voyage with every step tied to a transaction.
-2. In the second panel connect a wallet, pick MV Quiet Tern II or III, and sign on to a free berth. Press "Advance one ship day" until the latch lights (demo vessels use 20-second ship days and a 3-day threshold).
-3. Open your berth. The reserve shows as released. "Allotment home" moves the USD₮0 to your wallet.
-4. Open the [chip page]({{LIVE_URL}}/#/chip), move the Chip Lab controls, and press "Ask X Layer" to compare with `step()`.
-5. Open the [proof page]({{LIVE_URL}}/#/proof) and run the checks in your browser.
+<table>
+<tr>
+<td width="50%"><img src="docs/screens/voyage.png" width="100%" alt="The voyage page: a recorded voyage as a timeline of mainnet transactions"></td>
+<td width="50%"><img src="docs/screens/berth.png" width="100%" alt="A sailor's berth page: reserve on board, unpaid days and the action buttons"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screens/chip.png" width="100%" alt="The Flare chip die with every gate drawn as a cell"></td>
+<td width="50%"><img src="docs/screens/proof.png" width="100%" alt="The proof page: browser checks, the transaction list and the refusals"></td>
+</tr>
+</table>
+
+1. Open the [voyage page]({{LIVE_URL}}/#/voyage). The first panel is a finished voyage, every step tied to a mainnet transaction.
+2. In the second panel connect a wallet, pick MV Quiet Tern II or III, and sign on to a free berth. Press **Advance one ship day** until the latch lights. Demo vessels use 20-second ship days and a 3-day threshold.
+3. Open your berth. The reserve shows as released. **Allotment home** moves the USD₮0 to your wallet.
+4. Open the [chip page]({{LIVE_URL}}/#/chip), move the Chip Lab controls, and press **Ask X Layer**. The same inputs go through the chain's `step()` and the answer is compared with the local model.
+5. Open the [proof page]({{LIVE_URL}}/#/proof) and run the checks in your browser: two-endpoint agreement, netlist hash, canary beat, solvency.
+
+A guided tour (button in the navigation bar) walks through the same path.
+
+---
 
 ## How it works
 
@@ -73,6 +89,12 @@ flowchart LR
   G[Gangway chip] -- sign-on allowed? --> C
 ```
 
+**Three rules, each enforced by a chip or by the chest and proven on mainnet.**
+
+1. **No reserve, no sign-on.** The Gangway chip ({{GANGWAY_NAND}} NAND) checks six conditions and refuses with a readable code.
+2. **Wages arrive daily.** Each ship day the chest pays a berth its day wage from the running fund, straight to the account the sailor owns.
+3. **The latch lights once.** At the threshold the whole reserve is released. A late payment afterwards changes nothing, and the owner can neither cure nor top up after the light.
+
 ```mermaid
 stateDiagram-v2
   [*] --> Counting
@@ -84,24 +106,37 @@ stateDiagram-v2
   Lit --> Lit: any input, the latch stays lit
 ```
 
-The chest keeps the chip's state byte (the format has no call that stores state for a contract), pins the netlist hash, and runs a canary beat before it trusts any answer. If the chip ever drifted, the chest fails in favour of the crew after 30 ship days.
+The chest keeps the chip's state byte (the format has no call that stores state for a contract), pins the netlist hash, and runs a canary beat before it trusts any answer. If the chip ever stopped answering as pinned, the chest fails in favour of the crew after 30 ship days.
 
-## The Flare chip
+### The Flare chip
 
-{{FLARE_NAND}} NAND gates and {{FLARE_LATCH}} latches. Inputs: TICK, PAID, ABOARD, TESTIMONY, REPAT and three threshold pins that pick 60, 45, 30, 21, 14, 7, 3 or 1 unpaid days. There is no code for anything above 60 days: a rule looser than the Convention's two months cannot be wired. Outputs: PAY_DAY, ACCRUE, ABANDONED, RELEASE, WARN, SURPLUS_OK. State is a six-bit saturating counter and the latch A.
+{{FLARE_NAND}} NAND gates and {{FLARE_LATCH}} latches. Inputs: TICK, PAID, ABOARD, TESTIMONY, REPAT and three threshold pins that pick 60, 45, 30, 21, 14, 7, 3 or 1 unpaid days. **There is no code for anything above 60 days: a rule looser than the Convention's two months cannot be wired.** Outputs: PAY_DAY, ACCRUE, ABANDONED, RELEASE, WARN, SURPLUS_OK. State is a six-bit saturating counter and latch A.
 
-The latch is the point. After it is set no input pattern clears it, and the exhaustive table checks that over all {{TRANSITIONS}} state and input pairs. The chip is larger than the first estimate of 120 to 260 gates because the threshold decoder and the saturating counter are written out in plain gates; the count is measured, not typed.
+After the latch is set no input pattern clears it, and the exhaustive table checks that over all {{TRANSITIONS}} state and input pairs. The gate count is measured from the compiled netlist, not typed: the threshold decoder and the saturating counter are written out in plain gates, which is why the chip is larger than the first estimate of 120 to 260.
 
-## TapeOut and X Layer, specifically
+### The human in the loop
 
-| Feature | What it does here | File |
+A counter alone is a machine's opinion. Kedgeline lets the crew speak:
+
+- **Testimony.** Each sailor signs an EIP-712 statement. When more than half of the berths aboard have testified, the TESTIMONY pin goes high and the chip lights the latch even if the counter reads zero. The mainnet drill lit the flare at "testimony 2 of 3, unpaid days 0" and then refused a testimony from 1 of 3 berths ({{TESTIMONY_TX}}).
+- **Repatriation.** A sailor can request the trip home and the owner can confirm it. If the request goes overdue, the REPAT pin lights the latch.
+- **Sign-off.** At the end of the contract, or after a confirmed repatriation, the sailor signs "paid in full". Only then does that berth's share of the reserve unlock for the owner, and only if no wages are owed.
+
+---
+
+## TapeOut, used deeply
+
+| TapeOut feature | What it does in Kedgeline | Where |
 |---|---|---|
-| Circuits (NAND, LATCH) | Flare and Gangway decide the money | [src/chips](src/chips) |
-| `step()` | The chest calls it each ship day with its stored state | [KedgelineBase.sol](contracts/src/KedgelineBase.sol) |
-| Circuit NFTs and ERC-6551 containers | Each berth chip is the sailor's wage account | [KedgelineChest.sol](contracts/src/KedgelineChest.sol) |
-| TapeSend (DeWebHub) | The chest sends the sailor a notice when wages are overdue and when the reserve is released | [KedgelineCrew.sol](contracts/src/KedgelineCrew.sol) |
+| Circuits with memory (NAND, LATCH) | Flare holds the legal fact in a latch; Gangway and berth chips are combinational | [src/chips](src/chips) |
+| `step()` inside the money contract | The chest calls the chip every ship day with its stored state and acts on the outputs | [KedgelineBase.sol](contracts/src/KedgelineBase.sol) |
+| Circuit NFTs as wage accounts | Each berth is a circuit NFT with its ERC-6551 container; the chest hands the NFT to the sailor at sign-on | [KedgelineChest.sol](contracts/src/KedgelineChest.sol) |
+| TapeSend notices sent by the contract | The chest itself notifies the sailor when wages are overdue and when the reserve is released | [KedgelineCrew.sol](contracts/src/KedgelineCrew.sol) |
+| DeWEB | A copy of the app stored on X Layer, read back byte for byte ({{LIVE_SITE}}) | [scripts/deweb-publish.ts](scripts/deweb-publish.ts) |
 | TapeKit | Gateway for the onchain copy | [docs/SDK_SURFACE.md](docs/SDK_SURFACE.md) |
 | Not used, so not claimed | FabX, TapeCode | [docs/SDK_SURFACE.md](docs/SDK_SURFACE.md) |
+
+---
 
 ## Proof
 
@@ -109,35 +144,47 @@ Every number comes from [docs/FACTS.json](docs/FACTS.json), written by `scripts/
 
 | Check | Result | Where |
 |---|---|---|
-| Flare against `step()` on X Layer | {{TRANSITIONS_MATCHED}} of {{TRANSITIONS}} match | [data/proof-transitions-{{PROOF_NET}}.json](data/proof-transitions-{{PROOF_NET}}.json) |
-| Gangway against `eval()` on X Layer | {{GANGWAY_MATCHED}} of {{GANGWAY_INPUTS}} match | [data/proof-gangway-{{PROOF_NET}}.json](data/proof-gangway-{{PROOF_NET}}.json) |
+| Flare against `step()` on X Layer mainnet | **{{TRANSITIONS_MATCHED}} of {{TRANSITIONS}}** match | [data/proof-transitions-{{PROOF_NET}}.json](data/proof-transitions-{{PROOF_NET}}.json) |
+| Gangway against `eval()` on X Layer mainnet | {{GANGWAY_MATCHED}} of {{GANGWAY_INPUTS}} match | [data/proof-gangway-{{PROOF_NET}}.json](data/proof-gangway-{{PROOF_NET}}.json) |
 | Independent reference (Python) | {{TRANSITIONS}} compared, {{XCHECK_MISMATCH}} mismatches | [scripts/crosscheck-reference.py](scripts/crosscheck-reference.py) |
 | Real ITF cases replayed | {{CASES_REPLAYED}} of {{CASES_ROWS}} listed ({{CASES_SEAFARERS}} seafarers, {{CASES_OWED}} crew-months owed) | [data/replay.json](data/replay.json) |
-| Share of owed crew-months inside four months of cover | {{CASES_COVERED}}% | same |
+| Owed crew-months inside four months of cover | {{CASES_COVERED}}% | same |
 | Simulated voyages, both error directions | {{SIM_VOYAGES}} voyages, {{SIM_FALSE}} false lights, {{SIM_MISSED}} missed lights | [data/voyages-sim.json](data/voyages-sim.json) |
 | Contract tests | 30 Foundry tests including fuzz and a fork run against X Layer | [contracts/test](contracts/test) |
-| Mainnet voyage and refusals | {{EVIDENCE_LINE}} | [docs/EVIDENCE.md](docs/EVIDENCE.md) |
+| Recorded voyage to the light | 9 transactions on mainnet, release at {{RELEASE_TX}} | [docs/EVIDENCE.md](docs/EVIDENCE.md) |
+| Refusals recorded on mainnet | {{REFUSALS_OK}}, each with its decoded error | [data/refusals-{{PROOF_NET}}.json](data/refusals-{{PROOF_NET}}.json) |
+| Wallet and layout tests | Fork wallet run; 9 viewports across every route | [e2e](e2e) |
 
-**Finding from the replay.** All {{CASES_REPLAYED}} replayed cases reach the 60-day threshold by counter alone, because the ITF list only holds ships owing two months or more; the smallest listed figure is two months. {{CASES_FULL}} of them owe four months or less, so the reserve would have covered every wage owed. {{CASES_NODATA}} listed rows have no months figure and one has no crew count; they are shown in the app and left out of the totals.
+**Finding from the replay.** All {{CASES_REPLAYED}} replayed cases reach the 60-day threshold by counter alone, because the ITF list only holds ships owing two months or more; the smallest listed figure is two months. {{CASES_FULL}} of them owe four months or less, so the reserve would have covered every wage owed. {{CASES_NODATA}} listed rows have no months figure and one has no crew count; they are shown in the app and left out of the totals. The list does not record cases below two months, so the human path (testimony, repatriation) is tested on chain rather than claimed from this data.
 
 **What the simulation does and does not show.** It runs the compiled netlist over seeded voyages. The on-chain behaviour is covered by the exhaustive transition table and the recorded voyage, not by this simulation.
 
-## Who it is for, how we reach them, who pays
+### Check it without trusting us
+
+```bash
+curl {{LIVE_URL}}/api/status          # six checks read from X Layer, two endpoints
+cast call {{CHEST_ADDR}} "vesselCount()(uint256)" --rpc-url https://rpc.xlayer.tech
+npx tsx scripts/prove-transitions.ts --live --batch=16 --rpc=https://xlayer.drpc.org   # all 32,768 pairs against step()
+```
+
+---
+
+## Who it is for, and who pays
 
 - **Seafarers** on flag-of-convenience ships, and their families. Reached through manning agencies in India and the Philippines, cadet schools and ITF inspectors.
 - **Shipowners and manning agents** pay. The contract takes {{FEE_PCT}}% of the reserve locked, never from crew money. The proposed commercial plan adds a per-berth-month service fee, which is not implemented yet.
 - **Flag registries and unions** read the same public record and can distribute it to crews.
 
-Why they pay and stay: the Convention already requires financial security for abandonment. A reserve that pays automatically is evidence for port state control, and crews prefer ships with a visible reserve. The cost model is in [docs/BUSINESS.md](docs/BUSINESS.md).
+The Convention already requires financial security for abandonment. A reserve that pays automatically is evidence for port state control, and crews prefer ships with a visible reserve. The cost model is in [docs/BUSINESS.md](docs/BUSINESS.md); the practitioner review plan is in [docs/PRACTITIONER.md](docs/PRACTITIONER.md).
 
 ## Judging criteria map
 
 | Criterion | Where to look |
 |---|---|
-| User Value and Commercial Potential | [docs/BUSINESS.md](docs/BUSINESS.md), [docs/PRACTITIONER.md](docs/PRACTITIONER.md), the cases page |
-| Innovation | The Flare chip: a latch holds a legal state no party can reverse; the chip page |
-| Ecosystem Integration | Circuits, `step()`, circuit NFT wage accounts, TapeSend notices, TapeKit: [docs/SDK_SURFACE.md](docs/SDK_SURFACE.md) |
-| Product Readiness and User Experience | The voyage, fleet, berth, family and statement pages; wallet and layout tests in [e2e](e2e) |
+| User Value and Commercial Potential | Sourced data above, [docs/BUSINESS.md](docs/BUSINESS.md), [docs/PRACTITIONER.md](docs/PRACTITIONER.md), the cases page |
+| Innovation | A latch that holds a legal fact no party can reverse; the chip page |
+| Ecosystem Integration | Circuits with memory, `step()` in the money contract, circuit NFT wage accounts, contract-sent TapeSend notices, DeWEB |
+| Product Readiness and User Experience | Voyage, fleet, berth, family and statement pages; wallet and layout tests in [e2e](e2e); live checks at `/api/status` |
 | Demo Video | [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) |
 
 ## What is live, what is designed
@@ -145,18 +192,18 @@ Why they pay and stay: the Convention already requires financial security for ab
 | Item | State |
 |---|---|
 | Flare and Gangway circuits taped out on processor #212 | {{LIVE_CIRCUITS}} |
-| Wage chest, reserve, sign-on, daily settle, release | {{LIVE_CHEST}} |
+| Wage chest, reserve, sign-on, daily settle, release | {{LIVE_CHEST}} ({{VESSELS}} vessels, {{BERTHS}} berths) |
 | Berth accounts and TapeSend notices | {{LIVE_CHEST}} |
 | Keeper that settles each ship day | GitHub Actions workflow, needs the `KEEPER_PRIVATE_KEY` secret |
 | DeWEB copy of the site | {{LIVE_SITE}} |
-| Testimony quorum from several berths | Contract and tests live; the UI collects pasted signatures |
+| Testimony quorum from several berths | Contract, tests and a mainnet drill live; the UI collects pasted signatures |
 | Sailor wage statement | Page live; data is chest events |
 | Flag registry integration, per-berth-month fee | Designed, not built |
 
 ## Safety and limits
 
-- Demo scale: wages are 0.06 USD₮0 per berth per month so test funds stay small. The chip and the rules do not change with the amounts.
-- The berth account has to be opened once (TapeOut charges 0.08 OKB), and each move out carries a 0.0013 OKB protocol fee. Wages themselves arrive free of fees. See [docs/FRICTION.md](docs/FRICTION.md).
+- Demo scale: wages are {{MONTHLY}} USD₮0 per berth per month ({{RESERVE_BERTH}} USD₮0 reserve per berth) so test funds stay small. The chip and the rules do not change with the amounts.
+- A berth account has to be opened once (TapeOut charges 0.08 OKB), and each move out carries a 0.0013 OKB protocol fee. Wages themselves arrive free of fees. See [docs/FRICTION.md](docs/FRICTION.md).
 - If USD₮0 ever freezes a sailor's address, the amount waits as pull credit in the chest.
 - The chest has no owner, no pause and no upgrade path. The keys used here are test keys.
 - Crew testimony is a human signal. The chest needs more than half of the berths aboard to agree.
@@ -188,6 +235,6 @@ npx tsx scripts/demo-voyage.ts --fork
 
 ## Repository map
 
-`src/` chips and codec · `contracts/` Solidity and Foundry tests · `scripts/` deploy, proofs, keeper, facts · `app/` the web app · `api/` Vercel functions · `e2e/` Playwright tests · `data/` generated records · `docs/` design, findings, evidence.
+`src/` chips and codec · `contracts/` Solidity and Foundry tests · `scripts/` deploy, proofs, keeper, facts, DeWEB publish · `app/` the web app · `api/` Vercel functions · `e2e/` Playwright tests · `data/` generated records · `docs/` design, findings, evidence.
 
 Docs: [EVIDENCE](docs/EVIDENCE.md) · [PROOF](docs/PROOF.md) · [MILESTONES](MILESTONES.md) · [PROGRESS](PROGRESS.md) · [TASKS](TASKS.md) · [FRICTION](docs/FRICTION.md) · [BUSINESS](docs/BUSINESS.md) · [JUDGE](docs/JUDGE.md) · License MIT. Author: 0xkinno.

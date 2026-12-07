@@ -14,7 +14,7 @@ const replay = j('data/replay.json'), sim = j('data/voyages-sim.json'), cross = 
 const pt = j('data/proof-transitions-fork.json'), pg = j('data/proof-gangway-fork.json');
 const live = { transitions: opt('data/proof-transitions-xlayer.json'), gangway: opt('data/proof-gangway-xlayer.json'), dep: opt('deployments/xlayer.json') };
 const sources = j('data/sources.json');
-const usd = (n: bigint) => (Number(n) / 1e6).toFixed(2);
+const usd = (n: bigint) => String(Number(n) / 1e6);
 
 const facts = {
   generated: 'by scripts/facts.ts, do not edit by hand',

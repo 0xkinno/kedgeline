@@ -86,8 +86,8 @@
   },
   "wages": {
     "monthlyUsdt0": "0.06",
-    "fareUsdt0": "0.01",
-    "reservePerBerthUsdt0": "0.25",
+    "fareUsdt0": "0.012",
+    "reservePerBerthUsdt0": "0.252",
     "termDays": 330,
     "protocolFeeBps": 50,
     "coverMonths": 4

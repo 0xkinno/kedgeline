@@ -16,3 +16,4 @@ contracts/lib/
 app/node_modules/
 app/dist/
 app/dist-fork/
+env.local

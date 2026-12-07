@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Kedgeline: a kedge anchor whose crown is a chip">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#2b2060"/><stop offset=".6" stop-color="#17141F"/><stop offset="1" stop-color="#0d0b16"/></radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF5B1A" stop-opacity=".55"/><stop offset="1" stop-color="#FF5B1A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B73FF"/><stop offset="1" stop-color="#5a3fe0"/></linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="118" r="120" fill="url(#halo)"/>
+  <g fill="none" stroke="#ECE9E2" stroke-opacity=".08"><path d="M0 100H400M0 200H400M0 300H400M100 0V400M200 0V400M300 0V400"/></g>
+  <g fill="none" stroke="#ECE9E2" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200 150V318"/>
+    <path d="M142 206H258"/>
+    <path d="M80 250C92 304 142 336 200 336C258 336 308 304 320 250"/>
+    <path d="M80 250l-22 16M80 250l26 10M320 250l22 16M320 250l-26 10"/>
+  </g>
+  <g stroke="#CFC5FF" stroke-width="9" stroke-linecap="round">
+    <path d="M160 36v20M200 36v20M240 36v20M160 150v20M200 150v20M240 150v20M122 74h20M122 112h20M258 74h20M258 112h20"/>
+  </g>
+  <rect x="142" y="56" width="116" height="94" rx="20" fill="url(#chip)" stroke="#ECE9E2" stroke-opacity=".5" stroke-width="3"/>
+  <rect x="178" y="84" width="44" height="38" rx="9" fill="#FF5B1A"/>
+  <rect x="178" y="84" width="44" height="38" rx="9" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+</svg>
