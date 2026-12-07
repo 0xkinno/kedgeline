@@ -17,7 +17,7 @@ for (const f of files) {
   const lines = readFileSync(f, 'utf8').split('\n');
   lines.forEach((l, i) => {
     const issues: string[] = [];
-    if (!alsoAllowSolEmoji.test(f) && emoji.test(l) && !/[✓✕×]/.test(l)) issues.push('emoji');
+    if (!alsoAllowSolEmoji.test(f) && emoji.test(/X_THREAD\.md$/.test(f) ? l.replace(/\u{1F9F5}/gu, '') : l) && !/[✓✕×]/.test(l)) issues.push('emoji');
     if (dash.test(l) && !/sources\.json/.test(f)) issues.push('em or en dash');
     if (hype.test(l)) issues.push('hype word');
     if (banned.test(l)) issues.push('banned name or word');

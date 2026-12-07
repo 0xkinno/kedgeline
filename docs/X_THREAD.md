@@ -1,18 +1,45 @@
 # X THREAD (project account)
 
-Six posts, chip first. Links: app https://kedgeline.vercel.app, onchain copy https://14-2-212.tapekit.org/, chest on X Layer in [EVIDENCE.md](EVIDENCE.md).
+Four posts for @kedge_line. Each is within 280 characters by X's count (a link counts as 23). Post 1 tags the chain and the programme, post 4 carries the app and the code. The quote post is for the author's personal account.
 
-1. A chip on X Layer decides when a crew is owed its money. 296 NAND gates, 7 latches, checked against the chain over all 32,768 states and inputs. It is called Flare. Kedgeline puts four months of wages behind it before anyone signs on. https://kedgeline.vercel.app/#/chip
+### 1/4
 
-2. The rule is already law: after two months unpaid a crew is abandoned, and the owner's security must cover up to four months of wages and the trip home. The wait is the problem. One insurer in an ITF paper took eight months to accept liability.
+```
+A ship is left at anchor. The owner goes quiet. The crew waits months for pay, and for a way home.
 
-3. Flare counts unpaid days. At the threshold it lights a latch. Once the latch is lit no input clears it, so paying late afterwards changes nothing. The wage chest has no function that releases the reserve without asking the chip.
+Kedgeline has the money already there: four months of wages and the fare, locked before anyone signs on. A chip on @XLayerOfficial decides when it moves. @TapeOutWorld 🧵 1/4
+```
 
-4. A sailor never needs OKB. Sign-on and crew reports are signatures; a relay sends them. A new wallet with 0 OKB signed on and sent a crew report on X Layer mainnet. Hashes: https://kedgeline.vercel.app/#/proof
+### 2/4
 
-5. We replayed 234 real abandonment cases from the ITF list through the chip, and ran 20,000 simulated voyages: 0 false lights, 0 missed lights. A serving Second Engineer and three Able Seamen used it on mainnet. Their words are in the repo.
+```
+The chip is Flare: 296 NAND gates and 7 latches, taped out on X Layer. It counts unpaid days. At day 60 one latch lights, and nothing can unlight it. Pay late, argue, fund the wages afterwards: it stays lit.
 
-6. Every seafarer who signs on leaves owning a TapeOut chip. Built for X Layer TapeOut. Code, evidence and the onchain copy of the app: https://github.com/0xkinno/kedgeline
+All 32,768 states and inputs match the chain. 2/4
+```
+
+### 3/4
+
+```
+Take a sailor with no OKB and no crypto. He signs one message and our relay sends it. A real sign-on and a real crew report on mainnet, from a wallet holding zero OKB. Wages land each ship day in an account he owns, and one tap sends them home.
+
+English and 中文. 3/4
+```
+
+### 4/4
+
+```
+Two months unpaid already means abandoned under the Maritime Labour Convention. The ITF counted 6,223 seafarers left behind in 2025, owed $25.8M. We replayed 234 real cases through the chip: no false light.
+
+App: https://kedgeline.vercel.app
+Code: https://github.com/0xkinno/kedgeline 4/4
+```
+
+## Quote post (personal account, quoting the project's first post)
+
+```
+Shipped Kedgeline for the X Layer TapeOut Accelerate. When a crew is abandoned, a chip on X Layer decides when four months of locked wages are released, and nobody can switch it off. Try the demo, read the proof, then tell me where it breaks.
+```
 
 ## 中文第 1 条
 
