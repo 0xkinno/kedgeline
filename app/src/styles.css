@@ -67,6 +67,7 @@ a { color: inherit; }
 .section-mark { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-brass); }
 table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.t th { text-align: left; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; padding: 10px 12px; border-bottom: 1px solid rgba(23,20,31,.2); color: rgba(23,20,31,.7); }
+table.t.tdark th { color: rgba(236,233,226,.78); border-bottom-color: rgba(236,233,226,.22); }
 table.t td { padding: 10px 12px; border-bottom: 1px solid rgba(23,20,31,.08); vertical-align: top; }
 .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .mono-wrap { word-break: break-all; }

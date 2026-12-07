@@ -1,5 +1,6 @@
 import { DEP, CHEST, XLAYER, F } from '../lib/data';
 import { AddrLink } from './ui';
+import { tr } from '../i18n';
 export function Footer() {
   const c = DEP?.circuits;
   return (
@@ -7,7 +8,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[1180px] gap-10 px-5 py-14 md:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)]">
         <div>
           <div className="flex items-center gap-3"><img src="/mark.svg" width={40} height={40} alt="" className="rounded-[10px]" /><span className="font-display text-[26px]">Kedgeline</span></div>
-          <p className="mt-3 max-w-[34ch] text-[15px] text-paper/75">Four months of crew wages, on board before a sailor signs on. Built for the X Layer TapeOut Accelerate hackathon.</p>
+          <p className="mt-3 max-w-[34ch] text-[15px] text-paper/75">{tr("Four months of crew wages, on board before a sailor signs on. Built for the X Layer TapeOut Accelerate hackathon.")}</p>
           <p className="mt-4 label text-paper/60">Author 0xkinno · MIT</p>
         </div>
         <dl className="grid gap-x-8 gap-y-3 text-[13px] sm:grid-cols-2">

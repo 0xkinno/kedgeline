@@ -15,6 +15,7 @@ export function ChipDie({ state, input, compact = false }: { state: number; inpu
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Flare chip die, ${recs.length} cells, latch A is ${s[base + aIdx] ? 'lit' : 'dark'}`} className="block h-auto w-full max-w-full">
       <rect x="6" y="6" width={W - 12} height={H - 12} rx="14" fill="#1d1928" stroke="#6B4CF6" strokeOpacity=".6" />
+      {!compact && <title>Brass-ringed cells are the six counter latches; the large cell is latch A</title>}
       {Array.from({ length: 14 }).map((_, i) => <g key={i} stroke="#6B4CF6" strokeOpacity=".5" strokeWidth="2"><line x1={pad + i * ((W - pad * 2) / 13)} y1="0" x2={pad + i * ((W - pad * 2) / 13)} y2="6" /><line x1={pad + i * ((W - pad * 2) / 13)} y1={H - 6} x2={pad + i * ((W - pad * 2) / 13)} y2={H} /></g>)}
       {recs.map((r, i) => {
         const x = pad + (i % COLS) * (cell + gap), y = pad + Math.floor(i / COLS) * (cell + gap);
@@ -22,7 +23,7 @@ export function ChipDie({ state, input, compact = false }: { state: number; inpu
         if (i === aIdx) return null;
         const isLatch = r.op === 1;
         const fill = isLatch ? (v ? '#FF5B1A' : '#3b2f7a') : v ? '#8B73FF' : '#2a2438';
-        return <rect key={i} x={x} y={y} width={cell} height={cell} rx="3" fill={fill} stroke={isLatch ? '#CFC5FF' : 'none'} strokeWidth={isLatch ? 1 : 0} style={{ transition: 'fill .25s' }} />;
+        return <rect key={i} x={x} y={y} width={cell} height={cell} rx="3" fill={fill} stroke={isLatch ? '#D4B46F' : 'none'} strokeWidth={isLatch ? 2 : 0} style={{ transition: 'fill .25s' }} />;
       })}
       {(() => {
         const i = aIdx; const x = pad + (i % COLS) * (cell + gap), y = pad + Math.floor(i / COLS) * (cell + gap); const lit = s[base + i] === 1;

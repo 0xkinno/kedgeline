@@ -165,7 +165,7 @@ function ProofSection() {
         <div className="mt-10">
           <div className="mb-3 flex flex-wrap items-center gap-3"><h3 className="text-[26px]">Recorded voyage: {v?.vessel ?? 'MV Quiet Tern'}</h3><Pill v={v?.network === 'mainnet' ? 'observed' : 'review'}>{v?.network === 'mainnet' ? 'recorded on X Layer mainnet' : 'recorded on a mainnet fork'}</Pill></div>
           <div className="scroll-x rounded-2xl border border-paper/15 bg-[#1d1928] p-2">
-            <table className="t text-paper!"><thead><tr><th>{tr('Step')}</th><th>{tr('Day')}</th><th>{tr('Transaction')}</th></tr></thead><tbody>
+            <table className="t tdark text-paper!"><thead><tr><th>{tr('Step')}</th><th>{tr('Day')}</th><th>{tr('Transaction')}</th></tr></thead><tbody>
               {steps.map((s: any, i: number) => (<tr key={i}><td>{tr(kinds[s.kind] ?? s.kind)}</td><td className="num">{s.day ?? ''}</td><td>{v.network === 'mainnet' ? <span className="[&_a]:text-[#CFC5FF]!"><TxLink hash={s.tx} /></span> : <span className="num text-[13px] text-paper/70">{s.tx.slice(0, 10)}…{s.tx.slice(-6)} (fork)</span>}</td></tr>))}
             </tbody></table>
           </div>

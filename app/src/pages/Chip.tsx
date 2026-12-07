@@ -27,7 +27,7 @@ export default function Chip() {
       <H1>Flare, gate by gate</H1>
       <Lede>One sequential chip decides the money. {F.chips.flare.nand} NAND gates and {F.chips.flare.latch} latches: a six-bit day counter, one latch that nobody can unlight, and a threshold chosen by three input pins.</Lede>
       <Plate><div className="grid gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div className="rounded-2xl bg-[#1d1928] p-2"><ChipDie state={f.state} input={f.input} /></div>
+        <div className="rounded-2xl bg-[#1d1928] p-2"><ChipDie state={f.state} input={f.input} /><p className="px-2 pb-1 pt-2 text-[12.5px] text-paper/80">{tr('Brass-ringed cells are the six counter latches. The large cell is latch A: once it lights, it stays lit.')}</p></div>
         <div className="grid content-start gap-4">
           <div className="label text-brass">{tr("Replay an unpaid voyage")}</div>
           <label className="grid gap-1.5"><span className="label">Threshold</span><select aria-label="Replay threshold" className="inp" value={code} onChange={(e) => { setCode(+e.target.value); setDay(0); setPlaying(false); }}>{TH.map((t, i) => <option key={i} value={i}>{t} unpaid days</option>)}</select></label>

@@ -2,7 +2,8 @@
 export const zh: Record<string, string> = {
   // navigation
   'How it works': '工作原理', 'Voyage': '航程', 'The chip': '芯片', 'Proof': '验证', 'Cases': '案例', 'Docs': '文档', 'Fleet': '船队',
-  'Guided tour': '导览', 'Connect wallet': '连接钱包', 'Connecting…': '连接中…', 'Skip to content': '跳到正文',
+  'Guided tour': '导览', 'Brass-ringed cells are the six counter latches. The large cell is latch A: once it lights, it stays lit.': '铜色圈出的格子是六位计数锁存器。大格子是锁存器 A:一旦点亮,就不会再熄灭。', 'Connect wallet': '连接钱包', 'Connecting…': '连接中…', 'Skip to content': '跳到正文',
+  'Four months of crew wages, on board before a sailor signs on. Built for the X Layer TapeOut Accelerate hackathon.': '四个月的船员工资,在水手登船之前就已到位。为 X Layer TapeOut Accelerate 黑客松而作。',
   // landing
   'Four months of wages, on board before he signs on.': '四个月的工资，在他签约上船之前就已存入。',
   "A shipowner locks four months of each berth's wages and the fare home before anyone signs on. The Flare chip on X Layer releases them the day the ship is abandoned: it lights a latch nobody can unlight, and the reserve moves to the crew.": '船东在任何人签约上船之前，就为每个铺位锁定四个月的工资和回家的旅费。船舶被弃的当天，X Layer 上的 Flare 芯片就会放出这笔储备：它点亮一个无人能再熄灭的锁闩，储备随即转入船员账户。',

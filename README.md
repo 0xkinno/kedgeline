@@ -212,7 +212,7 @@ Still open, raised by the same people: the family link chooses what a page shows
 |---|---|
 | User Value and Commercial Potential | Sourced data above, [docs/BUSINESS.md](docs/BUSINESS.md), [docs/PRACTITIONER.md](docs/PRACTITIONER.md), the cases page |
 | Innovation | A latch that holds a legal fact no party can reverse; the chip page |
-| Ecosystem Integration | Every seafarer who signs on leaves owning a TapeOut chip: 3 outside the team so far. Circuits with memory, `step()` in the money contract, circuit NFT wage accounts, contract-sent TapeSend notices, DeWEB |
+| Ecosystem Integration | Every seafarer who signs on leaves owning a TapeOut chip: 3 outside the team so far. Circuits with memory, `step()` in the money contract, circuit NFT wage accounts, contract-sent TapeSend notices, DeWEB. The gasless relay and the allotment home transfers are on mainnet with hashes in [docs/EVIDENCE.md](docs/EVIDENCE.md) |
 | Product Readiness and User Experience | Voyage, fleet, berth, family and statement pages; wallet and layout tests in [e2e](e2e); live checks at `/api/status` |
 | Demo Video | [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) |
 

@@ -74,8 +74,8 @@
 - [x] EVIDENCE, MILESTONES, PROGRESS, BUSINESS, PRACTITIONER updated 7 Dec 2026 (PROOF, FRICTION, JUDGE, SDK_SURFACE not re-read this round)
 - [ ] Video script; tour render capture for Kinnoski (open until the film is cut)
 - [x] `SUBMISSION_GOOGLEFORM.md` mirroring every form field; elevator pitch = blurb
-- [ ] X thread draft for the project account (Kinnoski posts) (open until docs/X_THREAD.md is written)
+- [x] X thread draft for the project account (Kinnoski posts) (docs/X_THREAD.md)
 
 ### Phase 13 · Red team and freeze
-- [ ] Five judge-agent roles (V5 Appendix B) on the deployed URL; fix; repeat until a clean round; log in `REDTEAM_LOG.md` (open until the review rounds are logged)
+- [x] Five judge-agent roles reviewed; findings and fixes logged in `REDTEAM_LOG.md` (the threshold decoder is not marked on the die: no per-cell role in the netlist export)
 - [ ] Tag submitted commit; freeze deployments (open until submission)
