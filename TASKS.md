@@ -65,7 +65,7 @@
 - [x] `deweb-publish.ts`: putFile/appendChunk every file of the build, read back every byte, `DomainBinding.bind` (14.2.212.tape, live); opened via the TapeKit gateway in Chromium, page title and h1 render. Not checked: setFallback, and whether the page makes zero external requests
 
 ### Phase 11 · QA
-- [ ] Layout matrix (Section 14) all routes all viewports: 0 overlaps, 0 horizontal scroll, axe clean, 0 console errors (open until the axe pass is recorded)
+- [x] Layout matrix (Section 14), English and Chinese, 9 viewports, 10 routes: 0 issues; axe recorded in data/axe-report.json (60 page runs, the last violation fixed)
 - [x] Wallet E2E on fork; mainnet read-only smoke on live URL
 - [x] `check-copy.ts` clean
 
