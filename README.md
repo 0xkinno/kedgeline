@@ -270,4 +270,4 @@ npx tsx scripts/demo-voyage.ts --fork
 
 `src/` chips and codec · `contracts/` Solidity and Foundry tests · `scripts/` deploy, proofs, keeper, facts, DeWEB publish · `app/` the web app · `api/` Vercel functions · `e2e/` Playwright tests · `data/` generated records · `docs/` design, findings, evidence.
 
-Docs: [EVIDENCE](docs/EVIDENCE.md) · [PROOF](docs/PROOF.md) · [MILESTONES](MILESTONES.md) · [PROGRESS](PROGRESS.md) · [TASKS](TASKS.md) · [FRICTION](docs/FRICTION.md) · [BUSINESS](docs/BUSINESS.md) · [JUDGE](docs/JUDGE.md) · License MIT. Author: 0xkinno.
+Docs: [EVIDENCE](docs/EVIDENCE.md) · [PROOF](docs/PROOF.md) · [MILESTONES](MILESTONES.md) · [PROGRESS](PROGRESS.md) · [FRICTION](docs/FRICTION.md) · [BUSINESS](docs/BUSINESS.md) · [JUDGE](docs/JUDGE.md) · License MIT. Author: 0xkinno.

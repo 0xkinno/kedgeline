@@ -1,7 +1,7 @@
 // Copy rules (design doc): no emoji, no em or en dashes, no hype words, no sample or competitor names, none of the banned word for invented stories.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
-const roots = ['app/src', 'app/index.html', 'src', 'docs', 'README.md', 'TASKS.md', 'PROGRESS.md', 'MILESTONES.md', 'contracts/src', 'scripts', 'tests'];
+const roots = ['app/src', 'app/index.html', 'src', 'docs', 'README.md', 'PROGRESS.md', 'MILESTONES.md', 'contracts/src', 'scripts', 'tests'];
 const skip = /node_modules|generated\.json|FACTS\.json|\.png$|\.lock|package-lock|data\/|screens|check-copy\.ts|third_party/;
 const exts = new Set(['.ts', '.tsx', '.css', '.html', '.md', '.sol', '.yml', '.json', '.sh', '.py', '.svg']);
 const walk = (p: string, out: string[] = []) => { if (!existsSync(p) || skip.test(p)) return out; const s = statSync(p); if (s.isDirectory()) for (const f of readdirSync(p)) walk(join(p, f), out); else if (exts.has(extname(p)) || p.endsWith('.md')) out.push(p); return out; };
