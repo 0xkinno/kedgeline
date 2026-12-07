@@ -4,6 +4,7 @@ import { Nav } from './components/Nav';
 import { Footer } from './components/Footer';
 import { Tour } from './components/Tour';
 import { useRoute } from './lib/route';
+import { useLang } from './i18n';
 import { WalletProvider } from './lib/wallet';
 import Landing from './pages/Landing';
 const Voyage = lazy(() => import('./pages/Voyage'));
@@ -42,6 +43,7 @@ function Progress() {
 }
 
 export default function App() {
+  useLang();
   const [tour, setTour] = useState(false);
   const { q, parts } = useRoute();
   const reduce = useReducedMotion();

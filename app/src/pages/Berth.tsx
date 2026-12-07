@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Page, H1, Lede, Plate, Pill, Section, Notice, Pending, Meter, AddrLink } from '../components/ui';
+import { Page, H1, Lede, Plate, Pill, Section, Notice, Pending, Meter, AddrLink, RelayChoice } from '../components/ui';
 import { DEP, CHEST, usd, vesselById, XLAYER, short } from '../lib/data';
 import { STATUS, usdtBalance, loadInbox, LOG_KIND, PER_BERTH_KINDS } from '../lib/chain';
 import { useVessel, useBerth, usePoll, vesselLog } from '../lib/hooks';
@@ -91,6 +91,7 @@ function BerthView({ vessel, index, wallet: w, name }: { vessel: string; index: 
             <div className="mb-2 flex flex-wrap gap-4 text-[14px]">{([['b', 'Balance held'], ['p', 'Wage payments'], ['a', 'Allotments sent']] as const).map(([k, l]) => (<label key={k} className="flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={fam[k]} onChange={(e) => setFam({ ...fam, [k]: e.target.checked })} />{l}</label>))}</div>
             <textarea readOnly className="num min-h-[60px] w-full rounded-xl border border-ink/20 bg-paper p-2 text-[11px]" aria-label="Family link" value={famLink} onFocus={(e) => e.currentTarget.select()} />
             <button className="btn btn-ghost btn-sm mt-2" onClick={() => navigator.clipboard?.writeText(famLink)}>Copy link</button></details>
+          <RelayChoice />
           <details className="rounded-xl border border-ink/12 p-3"><summary className="min-h-[44px] cursor-pointer text-[14px] font-medium leading-[44px]">Submit crew reports from several berths</summary>
             <p className="mb-2 text-[13px] text-ink/70">Paste one signature object per line. The chest lights the flare when more than half of the crew aboard have reporteded.</p>
             <textarea className="num min-h-[100px] w-full rounded-xl border border-ink/20 bg-paper p-2 text-[11px]" aria-label="Crew report signatures" value={sigs} onChange={(e) => setSigs(e.target.value)} />

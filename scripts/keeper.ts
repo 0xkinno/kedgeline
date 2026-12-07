@@ -22,7 +22,8 @@ for (let id = 1; id <= n; id++) {
   const v = (await p.readContract({ address: chest, abi: chestAbi, functionName: 'vessel', args: [BigInt(id)] } as never)) as any;
   const [due] = (await p.readContract({ address: chest, abi: chestAbi, functionName: 'previewSettle', args: [BigInt(id)] } as never)) as [number, boolean, number];
   console.log(`vessel ${id} ${v.name}: ${due} day(s) due, ${v.abandoned ? 'lit' : 'counting'}`);
-  if (dry || v.abandoned || Number(due) === 0) continue;
+  // Only real-scale vessels (24-hour days). The 20-second demo vessels are advanced by judges and testers, and a keeper must not spend their running funds.
+  if (dry || v.abandoned || Number(due) === 0 || Number(v.shipDay) < 86400) continue;
   const hash = await w!.writeContract({ address: chest, abi: chestAbi, functionName: 'settle', args: [BigInt(id), Math.min(Number(due), 5)] } as never);
   const rc = await p.waitForTransactionReceipt({ hash });
   console.log(`  settled in block ${rc.blockNumber}: ${hash} (${rc.status})`); sent++;

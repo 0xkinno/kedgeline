@@ -1,5 +1,7 @@
 import { motion, useMotionValue, useMotionTemplate, useReducedMotion } from 'motion/react';
-import type { ReactNode, CSSProperties } from 'react';
+import { useState, type ReactNode, type CSSProperties } from 'react';
+import { relayOn, setRelay } from '../lib/actions';
+import { tr } from '../i18n';
 import { explorer, short } from '../lib/data';
 
 export function Plate({ tone = 'lamp', children, className = '', dark = false, style, id }: { tone?: 'lamp' | 'flare'; children: ReactNode; className?: string; dark?: boolean; style?: CSSProperties; id?: string }) {
@@ -26,7 +28,7 @@ const VT: Record<Verdict, string> = { observed: 'OBSERVED', review: 'REVIEW', no
 export const Pill = ({ v, children }: { v: Verdict; children?: ReactNode }) => <span className={`pill ${v}`}>{children ?? VT[v]}</span>;
 
 export const Section = ({ n, title, children, id }: { n: string; title: string; children?: ReactNode; id?: string }) => (
-  <div id={id} className="mb-6"><div className="section-mark mb-2">{n} · {title}</div>{children}</div>
+  <div id={id} className="mb-6"><div className="section-mark mb-2">{n} · {tr(title)}</div>{children}</div>
 );
 
 export const TxLink = ({ hash, label }: { hash: string; label?: string }) => (
@@ -39,8 +41,8 @@ export const AddrLink = ({ a, label }: { a: string; label?: string }) => (
 export const Page = ({ children, wide = false }: { children: ReactNode; wide?: boolean }) => (
   <main id="main" className={`mx-auto w-full px-5 pb-24 pt-32 print-page ${wide ? 'max-w-[1280px]' : 'max-w-[1120px]'}`}>{children}</main>
 );
-export const H1 = ({ children }: { children: ReactNode }) => <h1 className="text-[40px] sm:text-[56px] mb-3">{children}</h1>;
-export const Lede = ({ children }: { children: ReactNode }) => <p className="max-w-[62ch] text-[18px] leading-[28px] text-ink/80 mb-8">{children}</p>;
+export const H1 = ({ children }: { children: ReactNode }) => <h1 className="text-[40px] sm:text-[56px] mb-3">{typeof children === 'string' ? tr(children) : children}</h1>;
+export const Lede = ({ children }: { children: ReactNode }) => <p className="max-w-[62ch] text-[18px] leading-[28px] text-ink/80 mb-8">{typeof children === 'string' ? tr(children) : children}</p>;
 
 export function Meter({ value, max, tone = 'signal', label }: { value: number; max: number; tone?: 'signal' | 'flare' | 'lamp'; label: string }) {
   const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
@@ -57,3 +59,14 @@ export const Notice = ({ kind = 'info', children }: { kind?: 'info' | 'error' | 
 export const Pending = () => (
   <Plate><div className="p-6"><div className="label text-brass mb-2">Deployment pending</div><p>The Kedgeline chest is not yet recorded for this network. This page reads it from <span className="num">deployments/xlayer.json</span> as soon as it is deployed.</p></div></Plate>
 );
+
+export function RelayChoice() {
+  const [on, setOn] = useState(relayOn());
+  return (
+    <fieldset className="grid gap-1 text-[13.5px]"><legend className="label mb-1 text-ink/65">{tr('How to send your signature')}</legend>
+      <label className="flex min-h-[44px] items-center gap-2"><input type="radio" name="relay" checked={on} onChange={() => { setOn(true); setRelay(true); }} /> <span><b>{tr('Sign only. We send it, free.')}</b></span></label>
+      <label className="flex min-h-[44px] items-center gap-2"><input type="radio" name="relay" checked={!on} onChange={() => { setOn(false); setRelay(false); }} /> <span>{tr('Send it yourself (needs a little OKB)')}</span></label>
+      <p className="text-[12.5px] text-ink/65">{tr('The signature is your agreement. The relay can only send exactly what you signed; the chest checks it and refuses anything else.')}</p>
+    </fieldset>
+  );
+}

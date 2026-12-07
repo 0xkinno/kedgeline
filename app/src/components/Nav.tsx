@@ -3,12 +3,14 @@ import { Power, Menu, X, Compass } from 'lucide-react';
 import { useWallet } from '../lib/wallet';
 import { short } from '../lib/data';
 import { go } from '../lib/route';
+import { useLang, setLang, tr } from '../i18n';
 
 const LINKS: [string, string][] = [['How it works', '/?s=how'], ['Voyage', '/voyage'], ['The chip', '/chip'], ['Proof', '/proof'], ['Cases', '/cases'], ['Docs', '/docs']];
 export const ALL_LINKS: [string, string][] = [...LINKS, ['Fleet', '/fleet']];
 
 export function Nav({ onTour }: { onTour: () => void }) {
   const w = useWallet();
+  const lang = useLang();
   const [open, setOpen] = useState(false);
   useEffect(() => { const f = () => setOpen(false); window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
   const walletBtn = w.account ? (
@@ -19,21 +21,22 @@ export function Nav({ onTour }: { onTour: () => void }) {
       <button className="btn btn-ghost btn-sm px-3!" onClick={w.disconnect} aria-label="Disconnect wallet" title="Disconnect"><Power size={18} /></button>
     </div>
   ) : (
-    <button className="btn btn-flare btn-sm" onClick={() => w.connect()} disabled={w.busy}>{w.busy ? 'Connecting…' : 'Connect wallet'}</button>
+    <button className="btn btn-flare btn-sm" onClick={() => w.connect()} disabled={w.busy}>{tr(w.busy ? 'Connecting…' : 'Connect wallet')}</button>
   );
   return (
     <>
-      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>{tr('Skip to content')}</a>
       <nav aria-label="Primary" className="fixed left-1/2 top-3 z-50 flex h-16 w-[calc(100%-24px)] max-w-[1180px] -translate-x-1/2 items-center justify-between gap-3 rounded-[14px] border border-ink/10 bg-paper/70 px-3 backdrop-blur-xl shadow-[0_10px_30px_-18px_rgba(23,20,31,.4)] transition-shadow hover:shadow-[0_0_0_1px_rgba(107,76,246,.25),0_10px_34px_-14px_rgba(255,91,26,.35)] sm:px-4">
         <a href="#/" className="flex min-h-[44px] items-center gap-2.5" aria-label="Kedgeline home">
           <img src="/mark.svg" alt="" width={36} height={36} className="rounded-[9px]" />
           <span className="font-display text-[22px] font-semibold tracking-[-0.02em]">Kedgeline</span>
         </a>
         <ul className="hidden items-center gap-0.5 lg:flex">
-          {LINKS.map(([t, p]) => (<li key={p}><a className="flex min-h-[44px] items-center rounded-lg px-3 text-[14px] font-medium text-ink/80 hover:bg-ink/5 hover:text-ink" href={'#' + p}>{t}</a></li>))}
+          {LINKS.map(([t, p]) => (<li key={p}><a className="flex min-h-[44px] items-center rounded-lg px-3 text-[14px] font-medium text-ink/80 hover:bg-ink/5 hover:text-ink" href={'#' + p}>{tr(t)}</a></li>))}
         </ul>
         <div className="flex items-center gap-2">
-          <button className="btn btn-ghost btn-sm hidden xl:inline-flex" onClick={onTour} aria-label="Start the guided tour"><Compass size={16} />Guided tour</button>
+          <button className="btn btn-ghost btn-sm num" onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')} aria-label={lang === 'zh' ? 'Switch language to English' : '切换为中文'} title="EN / 中文" lang={lang === 'zh' ? 'en' : 'zh-Hans'}>{lang === 'zh' ? 'EN' : '中文'}</button>
+          <button className="btn btn-ghost btn-sm hidden xl:inline-flex" onClick={onTour} aria-label="Start the guided tour"><Compass size={16} />{tr('Guided tour')}</button>
           <div className="hidden sm:block">{walletBtn}</div>
           <button className="btn btn-ghost btn-sm px-3! lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
@@ -41,8 +44,8 @@ export function Nav({ onTour }: { onTour: () => void }) {
       {open && (
         <div className="fixed inset-x-3 top-[84px] z-40 rounded-[14px] border border-ink/10 bg-paper/95 p-3 backdrop-blur-xl shadow-xl lg:hidden" role="dialog" aria-label="Menu">
           <ul className="grid gap-1">
-            {ALL_LINKS.map(([t, p]) => (<li key={p}><a className="flex min-h-[48px] items-center rounded-lg px-3 text-[16px] font-medium hover:bg-ink/5" href={'#' + p}>{t}</a></li>))}
-            <li><button className="flex min-h-[48px] w-full items-center rounded-lg px-3 text-left text-[16px] font-medium hover:bg-ink/5" onClick={() => { setOpen(false); onTour(); }}>Guided tour</button></li>
+            {ALL_LINKS.map(([t, p]) => (<li key={p}><a className="flex min-h-[48px] items-center rounded-lg px-3 text-[16px] font-medium hover:bg-ink/5" href={'#' + p}>{tr(t)}</a></li>))}
+            <li><button className="flex min-h-[48px] w-full items-center rounded-lg px-3 text-left text-[16px] font-medium hover:bg-ink/5" onClick={() => { setOpen(false); onTour(); }}>{tr('Guided tour')}</button></li>
           </ul>
           <div className="mt-3 border-t border-ink/10 pt-3 sm:hidden">{walletBtn}</div>
         </div>

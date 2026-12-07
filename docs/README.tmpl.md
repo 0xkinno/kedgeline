@@ -1,6 +1,6 @@
 <p align="center"><img src="app/public/mark.svg" width="76" alt="Kedgeline mark: a kedge anchor whose crown is a chip"></p>
 <h1 align="center">Kedgeline</h1>
-<p align="center"><b>Four months of crew wages, on board before a sailor signs on.<br>A chip on X Layer releases them the day the ship is abandoned. Nobody can switch it off.</b></p>
+<p align="center"><b>Four months of crew wages, on board before a sailor signs on.<br>The Flare chip on X Layer releases them the day the ship is abandoned.</b></p>
 <p align="center">{{NETWORK_BADGE}} · <a href="{{LIVE_URL}}">Live app</a> · <a href="{{LIVE_URL}}/#/voyage">Watch a voyage</a> · <a href="{{LIVE_URL}}/#/proof">Check the proof</a> · <a href="docs/EVIDENCE.md">Evidence</a> · MIT</p>
 <p align="center"><img alt="Flare chip against step() on X Layer" src="https://img.shields.io/badge/Flare%20vs%20step()-{{TRANSITIONS_BADGE}}%20match-0E7C66"> <img alt="Real ITF cases replayed" src="https://img.shields.io/badge/ITF%20cases%20replayed-{{CASES_REPLAYED}}-6B4CF6"> <img alt="Refusals recorded on mainnet" src="https://img.shields.io/badge/refusals%20on%20mainnet-{{REFUSALS_BADGE}}-FF5B1A"> <img alt="Foundry tests" src="https://img.shields.io/badge/foundry%20tests-30%20pass-17141F"></p>
 <p align="center"><img src="docs/screens/landing.png" width="100%" alt="The Kedgeline landing page: a ship at anchor under a floating chip die, with cards for a berth, the wage ledger, the Flare readout, a harbour notice and the chip proof"></p>
@@ -205,7 +205,7 @@ Still open, raised by the same people: the family link chooses what a page shows
 | Flare and Gangway circuits taped out on processor #212 | {{LIVE_CIRCUITS}} |
 | Wage chest, reserve, sign-on, daily settle, release | {{LIVE_CHEST}} ({{VESSELS}} vessels, {{BERTHS}} berths) |
 | Berth accounts and TapeSend notices | {{LIVE_CHEST}} |
-| Keeper that settles each ship day | GitHub Actions workflow, needs the `KEEPER_PRIVATE_KEY` secret |
+| Keeper that settles each ship day | Workflow ready and the secret is set. The scheduled workflow has run unattended on GitHub Actions; no ship day on a real-scale vessel has fallen due yet, so no settle by the keeper is recorded. Anyone can call `settle`. |
 | DeWEB copy of the site | {{LIVE_SITE}} |
 | Crew report quorum from several crew | Contract, tests and a mainnet drill live; the UI collects pasted signatures |
 | Sailor wage statement | Page live; data is chest events |

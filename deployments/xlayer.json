@@ -76,7 +76,7 @@
       "name": "MV Coral Meridian",
       "shipDay": 86400,
       "thCode": 0,
-      "note": "real scale: one ship day is 24 hours, 60 unpaid days light the flare, settled daily by the keeper",
+      "note": "real scale: one ship day is 24 hours, 60 unpaid days light the flare, settled by anyone each ship day",
       "berths": [
         {
           "index": 0,

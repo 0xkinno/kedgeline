@@ -18,6 +18,24 @@ export function reason(e: any): string {
   return String(e?.shortMessage ?? e?.message ?? e).slice(0, 240);
 }
 
+/** The free relay: the sailor signs, the relay sends. It cannot change what was signed, because the chest checks the signature itself. */
+export const relayOn = () => { try { return localStorage.getItem('kedgeline.relay') !== '0'; } catch { return true; } };
+export const setRelay = (on: boolean) => { try { localStorage.setItem('kedgeline.relay', on ? '1' : '0'); } catch { /* private mode */ } };
+const bigJson = (_: string, v: unknown) => (typeof v === 'bigint' ? v.toString() : v);
+async function viaRelay(body: unknown, log: Log): Promise<{ hash: `0x${string}`; rc: any } | null> {
+  log('Sending your signature through the free relay…');
+  try {
+    const r = await fetch('/api/relay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body, bigJson) });
+    const j = await r.json();
+    if (!j.ok) { log(`The relay said: ${j.error}`); return null; }
+    log(`Sent ${String(j.hash).slice(0, 12)}…, waiting for the block…`);
+    const rc = await client.waitForTransactionReceipt({ hash: j.hash });
+    if (rc.status !== 'success') throw new Error('The transaction reverted on chain.');
+    log(`Confirmed in block ${rc.blockNumber}. You paid no gas.`);
+    return { hash: j.hash, rc };
+  } catch (e: any) { log(`The relay could not be reached (${String(e?.message ?? e).slice(0, 80)}).`); return null; }
+}
+
 async function send(wc: WalletClient, fn: string, args: unknown[], log: Log) {
   const account = wc.account!;
   log(`Checking ${fn} against current chain state…`);
@@ -35,6 +53,11 @@ export async function signOn(wc: WalletClient, vesselId: bigint, i: number, bert
   const a = { vesselId, berthIndex: i, crew: wc.account!.address, monthlyWage: berth.monthlyWage as bigint, fare: berth.fare as bigint, termDays: Number(berth.termDays), termsHash: berth.termsHash ?? TERMS_HASH };
   log('Your wallet will ask you to sign your Articles, which is your sign-on agreement: vessel, berth, wage and term. The wallet may call it an Unknown Signature Type because it is a structured message, not a payment. Nothing is spent by signing.');
   const sig = await wc.signTypedData({ account: wc.account!, domain: dom(), types: articlesTypes, primaryType: 'Articles', message: a });
+  if (relayOn()) {
+    const r = await viaRelay({ kind: 'signOn', vesselId, berthIndex: i, articles: { crew: a.crew, monthlyWage: a.monthlyWage, fare: a.fare, termDays: a.termDays, termsHash: a.termsHash }, sig }, log);
+    if (r) return r;
+    log('Falling back to sending it yourself. This needs a little OKB for gas.');
+  }
   return send(wc, 'signOn', [vesselId, i, a, sig], log);
 }
 export const settle = (wc: WalletClient, vesselId: bigint, log: Log, maxDays = 1) => send(wc, 'settle', [vesselId, maxDays], log);
@@ -52,7 +75,14 @@ export const signOff = async (wc: WalletClient, vesselId: bigint, i: number, log
 };
 export const signTestimony = (wc: WalletClient, vesselId: bigint, kind: number, day: number, i: number) =>
   wc.signTypedData({ account: wc.account!, domain: dom(), types: testimonyTypes, primaryType: 'Testimony', message: { vesselId, kind, day, berthIndex: i } });
-export const submitTestimony = (wc: WalletClient, vesselId: bigint, kind: number, day: number, sigs: { berthIndex: number; sig: `0x${string}` }[], log: Log) => send(wc, 'testify', [vesselId, kind, day, sigs], log);
+export const submitTestimony = async (wc: WalletClient, vesselId: bigint, kind: number, day: number, sigs: { berthIndex: number; sig: `0x${string}` }[], log: Log) => {
+  if (relayOn()) {
+    const r = await viaRelay({ kind: 'testify', vesselId, reportKind: kind, day, sigs }, log);
+    if (r) return r;
+    log('Falling back to sending it yourself. This needs a little OKB for gas.');
+  }
+  return send(wc, 'testify', [vesselId, kind, day, sigs], log);
+};
 export const pokeRepatriation = (wc: WalletClient, vesselId: bigint, log: Log) => send(wc, 'pokeRepatriation', [vesselId], log);
 export const withdrawSurplus = (wc: WalletClient, vesselId: bigint, amount: bigint, log: Log) => send(wc, 'withdrawSurplus', [vesselId, amount], log);
 export const claimPending = (wc: WalletClient, account: `0x${string}`, log: Log) => send(wc, 'claim', [account], log);

@@ -82,3 +82,7 @@ table.t td { padding: 10px 12px; border-bottom: 1px solid rgba(23,20,31,.08); ve
 .inp:focus-visible { outline: 2px solid var(--color-lamp); outline-offset: 2px; }
 
 @layer base { .plate, .plate * { overflow-wrap: anywhere; } .plate table, .plate select, .plate option { overflow-wrap: normal; } }
+
+:lang(zh-Hans) h1,:lang(zh-Hans) h2,:lang(zh-Hans) h3{letter-spacing:0;line-height:1.25}
+:lang(zh-Hans) h1{margin-bottom:.6em}
+:lang(zh-Hans) .label,:lang(zh-Hans) .section-mark{letter-spacing:.04em}

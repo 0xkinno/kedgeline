@@ -1,3 +1,4 @@
+import { tr, useLang } from '../i18n';
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { HeroArt, HeroBackdrop } from '../components/Hero';
@@ -37,9 +38,11 @@ function useLatch() {
   return { tick, lit: tick >= 60 };
 }
 
-const HEAD = 'Four months of wages, on board before he signs on.'.split(' ');
+const HEADS = 'Four months of wages, on board before he signs on.';
 
 function Hero() {
+  useLang();
+  const HEAD = tr(HEADS).split(' ').length > 1 ? tr(HEADS).split(' ') : tr(HEADS).split('');
   const sim = F.simulation;
   const reduce = useReducedMotion();
   const { tick, lit } = useLatch();
@@ -52,13 +55,13 @@ function Hero() {
           <motion.div initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="label mb-5 inline-flex items-center gap-2 rounded-full border border-paper/20 bg-paper/5 px-3.5 py-1.5 text-[#CFC5FF] backdrop-blur"><span className="h-1.5 w-1.5 rounded-full bg-flare" />X Layer · TapeOut</motion.div>
           <h1 id="h" className="text-balance text-[40px] leading-[1.05] sm:text-[54px] lg:text-[58px]">
             {HEAD.map((w, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom"><motion.span className="inline-block" initial={reduce ? false : { y: '105%' }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.1 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}>{w}{i < HEAD.length - 1 ? '\u00a0' : ''}</motion.span></span>
+              <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom"><motion.span className="inline-block" initial={reduce ? false : { y: '105%' }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.1 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}>{w}{i < HEAD.length - 1 && HEAD.length < 20 ? '\u00a0' : ''}</motion.span></span>
             ))}
           </h1>
-          <motion.p initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.7 }} className="mx-auto mt-6 max-w-[58ch] text-[18px] leading-[28px] text-paper/80">A shipowner locks four months of each berth's wages and the fare home before anyone signs on. When the abandonment rule is met, a chip on X Layer lights a latch nobody can unlight, and the reserve moves to the crew.</motion.p>
+          <motion.p initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.7 }} className="mx-auto mt-6 max-w-[58ch] text-[18px] leading-[28px] text-paper/80">{tr("A shipowner locks four months of each berth's wages and the fare home before anyone signs on. The Flare chip on X Layer releases them the day the ship is abandoned: it lights a latch nobody can unlight, and the reserve moves to the crew.")}</motion.p>
           <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.85 }} className="mt-8 flex flex-wrap justify-center gap-3">
-            <a className="btn btn-flare" href="#/voyage">Watch a voyage</a>
-            <a className="btn btn-lamp on-dark" href="#/chip">Read the chip</a>
+            <a className="btn btn-flare" href="#/voyage">{tr('Watch a voyage')}</a>
+            <a className="btn btn-lamp on-dark" href="#/chip">{tr('Read the chip')}</a>
           </motion.div>
           <motion.ul initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.1 }} className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-[12px] text-paper/85">
             <li className="num whitespace-nowrap"><b>{nf(F.proof.transitions.matched)} / {nf(F.proof.transitions.total)}</b> transitions match X Layer</li>            <li className="num whitespace-nowrap"><b>{nf(F.cases.replayed)}</b> real cases replayed</li>            <li className="num whitespace-nowrap"><b>{mainnet ? 'Live on mainnet' : 'Mainnet fork rehearsal'}</b></li>
@@ -85,13 +88,13 @@ function Story() {
         <Section n="01" title="Day 63 at anchor" />
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div className="max-w-[56ch] space-y-4 text-[17px] leading-[28px]">
-            <h2 className="mb-5 text-[36px] sm:text-[44px]">The ship is still there. The pay is not.</h2>
-            <p>A wiper signs on for a contract that says wages arrive monthly. In the second month they stop. The ship sits at anchor, the owner stops answering, and the crew buys food from what is left.</p>
-            <p>The Maritime Labour Convention already says what happens next: after two months without pay the crew count as abandoned, and a financial security must cover up to four months of wages and the trip home.</p>
-            <p>The rule exists. The wait is the problem. One insurer in an ITF paper took eight months to accept liability. Kedgeline moves the money before that argument starts: the reserve is locked first, and a chip decides.</p>
+            <h2 className="mb-5 text-[36px] sm:text-[44px]">{tr('The ship is still there. The pay is not.')}</h2>
+            <p>{tr('A wiper signs on for a contract that says wages arrive monthly. In the second month they stop. The ship sits at anchor, the owner stops answering, and the crew buys food from what is left.')}</p>
+            <p>{tr('The Maritime Labour Convention already says what happens next: after two months without pay the crew count as abandoned, and a financial security must cover up to four months of wages and the trip home.')}</p>
+            <p>{tr('The rule exists. The wait is the problem. One insurer in an ITF paper took eight months to accept liability. Kedgeline moves the money before that argument starts: the reserve is locked first, and a chip decides.')}</p>
           </div>
           <Plate><div className="scroll-x p-2 sm:p-4">
-            <table className="t"><thead><tr><th>Fact</th><th className="text-right">Value</th><th>Source</th></tr></thead><tbody>
+            <table className="t"><thead><tr><th>{tr('Fact')}</th><th className="text-right">{tr('Value')}</th><th>{tr('Source')}</th></tr></thead><tbody>
               {rows.map((id) => { const f = S(id); const big = f.value >= 100000; return (<tr key={id}><td>{label[id]}</td><td className="num text-right whitespace-nowrap">{big ? nf(f.value) : f.value}</td><td><a className="link-lamp text-[13px]" href={f.source} target="_blank" rel="noreferrer noopener">source</a></td></tr>); })}
             </tbody></table>
             <p className="px-3 pb-2 pt-3 text-[12px] text-ink/65">Each quote is asserted by a test against the source page. Retrieved {G.sources.retrieved}.</p>
@@ -115,7 +118,7 @@ function Rules() {
         {rules.map((r, i) => (
           <Fade key={r.n}><Plate tone={i === 2 ? 'flare' : 'lamp'} className="h-full"><div className="p-5">
             <div className="mb-4 grid h-[150px] place-items-center rounded-xl bg-[#1d1928]">{r.scene}</div>
-            <div className="label text-brass">{r.n}</div><h3 className="mt-1 text-[26px]">{r.t}</h3><p className="mt-2 text-[15px] leading-[24px] text-ink/80">{r.d}</p>
+            <div className="label text-brass">{tr(r.n)}</div><h3 className="mt-1 text-[26px]">{tr(r.t)}</h3><p className="mt-2 text-[15px] leading-[24px] text-ink/80">{tr(r.d)}</p>
           </div></Plate></Fade>
         ))}
       </div>
@@ -133,11 +136,11 @@ function ChipSection() {
     <section id="chip" className="mx-auto max-w-[1180px] px-5 pb-20">
       <Section n="03" title="The chip" />
       <h2 className="mb-3 text-[36px] sm:text-[44px]">Flare: {F.chips.flare.nand} NAND gates and {F.chips.flare.latch} latches</h2>
-      <p className="mb-8 max-w-[62ch] text-[17px] leading-[28px] text-ink/80">Every cell below is a gate of the Flare chip taped out on X Layer. Move the controls and the cells change. Then ask X Layer to run the same beat and compare.</p>
+      <p className="mb-8 max-w-[62ch] text-[17px] leading-[28px] text-ink/80">{tr('Every cell below is a gate of the Flare chip taped out on X Layer. Move the controls and the cells change. Then ask X Layer to run the same beat and compare.')}</p>
       <Plate><div className="p-4 sm:p-6"><ChipLab /></div></Plate>
       <div className="mt-6 grid gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-center">
         <div className="rounded-2xl bg-[#1d1928] p-2"><ChipDie state={st} input={inp} compact /></div>
-        <p className="text-[15px] leading-[24px] text-ink/80">Day 60 is not a wire. It is a counter, and the counter feeds a latch. Once the latch is set, no input can clear it: that is why a late payment cannot take the reserve back. <a className="link-lamp" href="#/chip">Open the full chip page</a>.</p>
+        <p className="text-[15px] leading-[24px] text-ink/80">Day 60 is not a wire. It is a counter, and the counter feeds a latch. Once the latch is set, no input can clear it: that is why a late payment cannot take the reserve back. <a className="link-lamp" href="#/chip">{tr('Open the full chip page')}</a>.</p>
       </div>
     </section>
   );
@@ -150,8 +153,8 @@ function ProofSection() {
   return (
     <section id="proof" className="bg-ink py-20 text-paper">
       <div className="mx-auto max-w-[1180px] px-5">
-        <div className="section-mark mb-2 text-[#d4b46f]!">04 · Proof</div>
-        <h2 className="mb-8 text-[36px] sm:text-[44px]">Numbers a script wrote</h2>
+        <div className="section-mark mb-2 text-[#d4b46f]!">04 · {tr('Proof')}</div>
+        <h2 className="mb-8 text-[36px] sm:text-[44px]">{tr('Numbers a script wrote')}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Stat big={`${nf(tn.matched)} / ${nf(tn.total)}`} small="chip transitions match step() on X Layer" />
           <Stat big={nf(F.cases.replayed)} small={`real ITF cases replayed, retrieved ${F.cases.retrieved}`} />
@@ -161,11 +164,11 @@ function ProofSection() {
         <div className="mt-10">
           <div className="mb-3 flex flex-wrap items-center gap-3"><h3 className="text-[26px]">Recorded voyage: {v?.vessel ?? 'MV Quiet Tern'}</h3><Pill v={v?.network === 'mainnet' ? 'observed' : 'review'}>{v?.network === 'mainnet' ? 'recorded on X Layer mainnet' : 'recorded on a mainnet fork'}</Pill></div>
           <div className="scroll-x rounded-2xl border border-paper/15 bg-[#1d1928] p-2">
-            <table className="t text-paper!"><thead><tr><th>Step</th><th>Day</th><th>Transaction</th></tr></thead><tbody>
-              {steps.map((s: any, i: number) => (<tr key={i}><td>{kinds[s.kind] ?? s.kind}</td><td className="num">{s.day ?? ''}</td><td>{v.network === 'mainnet' ? <span className="[&_a]:text-[#CFC5FF]!"><TxLink hash={s.tx} /></span> : <span className="num text-[13px] text-paper/70">{s.tx.slice(0, 10)}…{s.tx.slice(-6)} (fork)</span>}</td></tr>))}
+            <table className="t text-paper!"><thead><tr><th>{tr('Step')}</th><th>{tr('Day')}</th><th>{tr('Transaction')}</th></tr></thead><tbody>
+              {steps.map((s: any, i: number) => (<tr key={i}><td>{tr(kinds[s.kind] ?? s.kind)}</td><td className="num">{s.day ?? ''}</td><td>{v.network === 'mainnet' ? <span className="[&_a]:text-[#CFC5FF]!"><TxLink hash={s.tx} /></span> : <span className="num text-[13px] text-paper/70">{s.tx.slice(0, 10)}…{s.tx.slice(-6)} (fork)</span>}</td></tr>))}
             </tbody></table>
           </div>
-          <a className="btn btn-flare mt-6" href="#/proof">Check it yourself</a>
+          <a className="btn btn-flare mt-6" href="#/proof">{tr('Check it yourself')}</a>
         </div>
       </div>
     </section>
@@ -183,15 +186,15 @@ function Who() {
   return (
     <section id="who" className="mx-auto max-w-[1180px] px-5 py-20">
       <Section n="05" title="Who it is for and who pays" />
-      <div className="grid gap-5 md:grid-cols-3">{cols.map((c) => (<Fade key={c.t}><Plate className="h-full"><div className="p-5"><h3 className="text-[26px]">{c.t}</h3><p className="mt-2 text-[15px] leading-[24px] text-ink/80">{c.d}</p></div></Plate></Fade>))}</div>
+      <div className="grid gap-5 md:grid-cols-3">{cols.map((c) => (<Fade key={c.t}><Plate className="h-full"><div className="p-5"><h3 className="text-[26px]">{tr(c.t)}</h3><p className="mt-2 text-[15px] leading-[24px] text-ink/80">{tr(c.d)}</p></div></Plate></Fade>))}</div>
       <Plate className="mt-6"><div className="scroll-x p-3 sm:p-5">
-        <table className="t"><thead><tr><th>Who</th><th>Pays</th><th>For</th></tr></thead><tbody>
+        <table className="t"><thead><tr><th>{tr('Who')}</th><th>{tr('Pays')}</th><th>{tr('For')}</th></tr></thead><tbody>
           <tr><td>Shipowner</td><td className="num">{(w.protocolFeeBps / 100).toFixed(2)}% of the reserve locked</td><td>Locking the reserve and running the chip</td></tr>
-          <tr><td>Seafarer</td><td className="num">0</td><td>Everything, including the notices</td></tr>
+          <tr><td>{tr('Seafarer')}</td><td className="num">0</td><td>Everything, including the notices</td></tr>
           <tr><td>Reserve per berth</td><td className="num">{w.reservePerBerthUsdt0} USD₮0 at demo scale</td><td>Four months at {w.monthlyUsdt0} per month plus a fare of {w.fareUsdt0}</td></tr>
         </tbody></table>
       </div></Plate>
-      <p className="mt-3 text-[13px] text-ink/65">Demo scale keeps the test funds small. The chip and the rules do not change with the amounts.</p>
+      <p className="mt-3 text-[13px] text-ink/65">{tr('Demo scale keeps the test funds small. The chip and the rules do not change with the amounts.')}</p>
     </section>
   );
 }
@@ -200,8 +203,8 @@ function Cta() {
   return (
     <section className="bg-[#17141F] py-16 text-paper">
       <div className="mx-auto flex max-w-[1180px] flex-col items-start justify-between gap-6 px-5 md:flex-row md:items-center">
-        <div><h2 className="text-[34px] sm:text-[44px]">Run a voyage</h2><p className="mt-2 max-w-[50ch] text-paper/75">Replay the recorded voyage, or sign on with your own wallet and watch the latch light. Network: {NETWORK_LABEL}. Last read {stamp(G.voyage?.recordedAt)}.</p></div>
-        <button className="btn btn-flare" onClick={() => go('/voyage')}>Open the voyage</button>
+        <div><h2 className="text-[34px] sm:text-[44px]">{tr('Run a voyage')}</h2><p className="mt-2 max-w-[50ch] text-paper/75">Replay the recorded voyage, or sign on with your own wallet and watch the latch light. Network: {NETWORK_LABEL}. Last read {stamp(G.voyage?.recordedAt)}.</p></div>
+        <button className="btn btn-flare" onClick={() => go('/voyage')}>{tr('Open the voyage')}</button>
       </div>
     </section>
   );

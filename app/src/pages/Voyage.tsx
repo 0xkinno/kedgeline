@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Page, H1, Lede, Plate, Pill, Section, TxLink, Notice, Pending, Meter } from '../components/ui';
+import { Page, H1, Lede, Plate, Pill, Section, TxLink, Notice, Pending, Meter, RelayChoice } from '../components/ui';
 import { G, DEP, CHEST, usd, short, stamp, NETWORK_LABEL, explorer } from '../lib/data';
 import { client, LOG_KIND, PER_BERTH_KINDS, loadBerth } from '../lib/chain';
 import { useVessel, usePoll, vesselLog } from '../lib/hooks';
@@ -109,6 +109,7 @@ function Live() {
               </ul></details>
             <Meter value={Number(v.unpaidDays)} max={th} tone="flare" label="Unpaid days toward the threshold" />
             <div className="flex flex-wrap items-center gap-2">{v.abandoned ? <Pill v="lit">Latch lit</Pill> : <Pill v="notobs">Latch dark</Pill>}<span className="text-[13px] text-ink/70">Ship day is {Number(v.shipDay)} seconds on this vessel.</span></div>
+            {w.account && w.chainOk && mine < 0 && <RelayChoice />}
             <div className="flex flex-wrap gap-3">
               {!w.account ? <button className="btn btn-flare" onClick={() => w.connect()}>Connect wallet</button>
                 : !w.chainOk ? <button className="btn btn-flare" onClick={() => w.switchChain()}>Switch to X Layer</button>
