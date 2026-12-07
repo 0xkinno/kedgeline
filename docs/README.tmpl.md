@@ -1,7 +1,7 @@
 <p align="center"><img src="app/public/mark.svg" width="76" alt="Kedgeline mark: a kedge anchor whose crown is a chip"></p>
 <h1 align="center">Kedgeline</h1>
 <p align="center"><b>Four months of crew wages, on board before a sailor signs on.<br>The Flare chip on X Layer releases them the day the ship is abandoned.</b></p>
-<p align="center">{{NETWORK_BADGE}} · <a href="{{LIVE_URL}}">Live app</a> · <a href="{{LIVE_URL}}/#/voyage">Watch a voyage</a> · <a href="{{LIVE_URL}}/#/proof">Check the proof</a> · <a href="docs/EVIDENCE.md">Evidence</a> · MIT</p>
+<p align="center">{{NETWORK_BADGE}} · <a href="{{LIVE_URL}}">Live app</a> · <a href="{{LIVE_URL}}/#/voyage">Watch a voyage</a> · <a href="{{LIVE_URL}}/#/proof">Check the proof</a> · <a href="https://youtu.be/BDLUMyNJ6zA">Demo video</a> · <a href="docs/EVIDENCE.md">Evidence</a> · MIT</p>
 <p align="center"><img alt="Flare chip against step() on X Layer" src="https://img.shields.io/badge/Flare%20vs%20step()-{{TRANSITIONS_BADGE}}%20match-0E7C66"> <img alt="Real ITF cases replayed" src="https://img.shields.io/badge/ITF%20cases%20replayed-{{CASES_REPLAYED}}-6B4CF6"> <img alt="Refusals recorded on mainnet" src="https://img.shields.io/badge/refusals%20on%20mainnet-{{REFUSALS_BADGE}}-FF5B1A"> <img alt="Foundry tests" src="https://img.shields.io/badge/foundry%20tests-30%20pass-17141F"></p>
 <p align="center"><img src="docs/screens/landing.png" width="100%" alt="The Kedgeline landing page: a ship at anchor under a floating chip die, with cards for a berth, the wage ledger, the Flare readout, a harbour notice and the chip proof"></p>
 
@@ -24,7 +24,7 @@ Three things make it different from a payment app with a timer:
 | Live app (no login) | {{LIVE_URL}} |
 | Watch a voyage, then sign on yourself | {{LIVE_URL}}/#/voyage |
 | Onchain copy of the site (DeWEB) | {{SITE_LINE}} |
-| Demo video (3:00 maximum) | {{VIDEO}} |
+| Demo video | {{VIDEO}} |
 | Wage chest, X Layer mainnet | {{CHEST_LINE}} · {{SOURCIFY}} |
 | Crew module (delegatecall target) | {{CREW_MODULE}} |
 | Chips on processor #212 | Flare circuit #{{FLARE_ID}} ({{FLARE_TX}}) · Gangway circuit #{{GANGWAY_ID}} ({{GANGWAY_TX}}) · harbour circuit #{{HARBOUR_ID}} · {{BERTHS}} berth chips |
@@ -214,7 +214,7 @@ Still open, raised by the same people: the family link chooses what a page shows
 | Innovation | A latch that holds a legal fact no party can reverse; the chip page |
 | Ecosystem Integration | {{COMMUNITY_LINE}} Circuits with memory, `step()` in the money contract, circuit NFT wage accounts, contract-sent TapeSend notices, DeWEB. The gasless relay and the allotment home transfers are on mainnet with hashes in [docs/EVIDENCE.md](docs/EVIDENCE.md) |
 | Product Readiness and User Experience | Voyage, fleet, berth, family and statement pages; wallet and layout tests in [e2e](e2e); live checks at `/api/status` |
-| Demo Video | [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) |
+| Demo Video | [Watch on YouTube](https://youtu.be/BDLUMyNJ6zA) (2:50), script in [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) |
 
 ## What is live, what is designed
 

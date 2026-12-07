@@ -1,5 +1,7 @@
 # Video script
 
+Published: https://youtu.be/BDLUMyNJ6zA
+
 Length 2:50. Voice-over about 2:40 by a synthetic voice (en-US-ChristopherNeural), subtitles on screen, no music. Footage is a screen recording of the live app at kedgeline.vercel.app; motion graphics and generated images are labelled as such in the film. The film is uploaded by the author; this page is the script it follows.
 
 Order: the chip is on screen in the first minute (scene 1 shows the die, scene 3 starts at 0:30).

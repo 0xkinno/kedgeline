@@ -1,7 +1,7 @@
 <p align="center"><img src="app/public/mark.svg" width="76" alt="Kedgeline mark: a kedge anchor whose crown is a chip"></p>
 <h1 align="center">Kedgeline</h1>
 <p align="center"><b>Four months of crew wages, on board before a sailor signs on.<br>The Flare chip on X Layer releases them the day the ship is abandoned.</b></p>
-<p align="center">[X Layer mainnet](https://www.oklink.com/xlayer) · <a href="https://kedgeline.vercel.app">Live app</a> · <a href="https://kedgeline.vercel.app/#/voyage">Watch a voyage</a> · <a href="https://kedgeline.vercel.app/#/proof">Check the proof</a> · <a href="docs/EVIDENCE.md">Evidence</a> · MIT</p>
+<p align="center">[X Layer mainnet](https://www.oklink.com/xlayer) · <a href="https://kedgeline.vercel.app">Live app</a> · <a href="https://kedgeline.vercel.app/#/voyage">Watch a voyage</a> · <a href="https://kedgeline.vercel.app/#/proof">Check the proof</a> · <a href="https://youtu.be/BDLUMyNJ6zA">Demo video</a> · <a href="docs/EVIDENCE.md">Evidence</a> · MIT</p>
 <p align="center"><img alt="Flare chip against step() on X Layer" src="https://img.shields.io/badge/Flare%20vs%20step()-32768%2F32768%20match-0E7C66"> <img alt="Real ITF cases replayed" src="https://img.shields.io/badge/ITF%20cases%20replayed-234-6B4CF6"> <img alt="Refusals recorded on mainnet" src="https://img.shields.io/badge/refusals%20on%20mainnet-17%2F17-FF5B1A"> <img alt="Foundry tests" src="https://img.shields.io/badge/foundry%20tests-30%20pass-17141F"></p>
 <p align="center"><img src="docs/screens/landing.png" width="100%" alt="The Kedgeline landing page: a ship at anchor under a floating chip die, with cards for a berth, the wage ledger, the Flare readout, a harbour notice and the chip proof"></p>
 
@@ -24,7 +24,7 @@ Three things make it different from a payment app with a timer:
 | Live app (no login) | https://kedgeline.vercel.app |
 | Watch a voyage, then sign on yourself | https://kedgeline.vercel.app/#/voyage |
 | Onchain copy of the site (DeWEB) | [`14.2.212.tape`](https://14-2-212.tapekit.org/), 29 files, 77 chunks, read back byte for byte |
-| Demo video (3:00 maximum) | to be linked before submission |
+| Demo video | [youtu.be/BDLUMyNJ6zA](https://youtu.be/BDLUMyNJ6zA), 2:50 |
 | Wage chest, X Layer mainnet | [`0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4`](https://www.oklink.com/xlayer/address/0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4) · [exact match on Sourcify](https://repo.sourcify.dev/196/0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4) |
 | Crew module (delegatecall target) | [`0x2Ce57ee2301c5E269F8be9cB4Ab9e11B878c4fC5`](https://www.oklink.com/xlayer/address/0x2Ce57ee2301c5E269F8be9cB4Ab9e11B878c4fC5) |
 | Chips on processor #212 | Flare circuit #9 ([`0x4fb5afe1…e6522a`](https://www.oklink.com/xlayer/tx/0x4fb5afe144caf17240ef498b80d9a33af3db63cb75b2bc14951c907fd8e6522a)) · Gangway circuit #8 ([`0x7993bdf8…3215b3`](https://www.oklink.com/xlayer/tx/0x7993bdf88bf8881acc77b1fdeb7feda9107d69ddc4067af8c61dc855ab3215b3)) · harbour circuit #10 · 12 berth chips |
@@ -214,7 +214,7 @@ Still open, raised by the same people: the family link chooses what a page shows
 | Innovation | A latch that holds a legal fact no party can reverse; the chip page |
 | Ecosystem Integration | Every seafarer who signs on leaves owning a TapeOut chip: 3 outside the team so far. Circuits with memory, `step()` in the money contract, circuit NFT wage accounts, contract-sent TapeSend notices, DeWEB. The gasless relay and the allotment home transfers are on mainnet with hashes in [docs/EVIDENCE.md](docs/EVIDENCE.md) |
 | Product Readiness and User Experience | Voyage, fleet, berth, family and statement pages; wallet and layout tests in [e2e](e2e); live checks at `/api/status` |
-| Demo Video | [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) |
+| Demo Video | [Watch on YouTube](https://youtu.be/BDLUMyNJ6zA) (2:50), script in [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) |
 
 ## What is live, what is designed
 

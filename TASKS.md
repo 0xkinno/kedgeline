@@ -72,7 +72,7 @@
 ### Phase 12 · Presentation
 - [x] README (Section 12) with 2x2 screenshots from the deployed app
 - [x] EVIDENCE, MILESTONES, PROGRESS, BUSINESS, PRACTITIONER updated 7 Dec 2026 (PROOF, FRICTION, JUDGE, SDK_SURFACE not re-read this round)
-- [ ] Video script; tour render capture for Kinnoski (open until the film is cut)
+- [x] Video script and the 2:50 film, published at https://youtu.be/BDLUMyNJ6zA (a render-mode capture of the guided tour is not separate: the tour is shown in the film)
 - [x] `SUBMISSION_GOOGLEFORM.md` mirroring every form field; elevator pitch = blurb
 - [x] X thread draft for the project account (Kinnoski posts) (docs/X_THREAD.md)
 
