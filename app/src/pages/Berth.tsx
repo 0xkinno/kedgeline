@@ -30,6 +30,7 @@ export default function Berth({ vessel, index }: { vessel: string; index: number
 function BerthView({ vessel, index, wallet: w, name }: { vessel: string; index: number; wallet: ReturnType<typeof useWallet>; name: string }) {
   const d = useBerthData(vessel, index);
   const [lines, setLines] = useState<string[]>([]); const [err, setErr] = useState<string | null>(null); const [busy, setBusy] = useState(false);
+  const [fam, setFam] = useState<Record<string, boolean>>({ b: true, p: true, a: true });
   const [sigs, setSigs] = useState(''); const [mySig, setMySig] = useState<string | null>(null);
   const log = (l: string) => setLines((x) => [...x.slice(-6), l]);
   async function act(fn: () => Promise<unknown>) { setBusy(true); setErr(null); setLines([]); try { await fn(); d.refresh(); } catch (e: any) { setErr(reason(e)); } finally { setBusy(false); } }
@@ -41,15 +42,19 @@ function BerthView({ vessel, index, wallet: w, name }: { vessel: string; index: 
   const th = TH[Number(v.thCode)];
   const isHolder = !!w.account && !!d.holder && d.holder.toLowerCase() === w.account.toLowerCase();
   const need = v.abandoned ? 0 : th - Number(v.unpaidDays);
+  const paidRows = d.logs.filter((r: any) => r.kind === 6);
+  const lastPaid: any = paidRows.reduce((a: any, r: any) => (!a || Number(r.ts) > Number(a.ts) ? r : a), null);
+  const lastPaidText = lastPaid ? new Date(Number(lastPaid.ts) * 1000).toISOString().replace('T', ' ').slice(0, 16) + ' UTC' : 'none yet';
+  const famLink = `${window.location.origin}${window.location.pathname}#/family/${vessel}/${index}?show=${Object.keys(fam).filter((k) => fam[k]).join('') || 'none'}`;
   const today = Math.floor((Date.now() / 1000 - Number(v.created)) / Number(v.shipDay));
   return (
     <Page>
       <div className="section-mark mb-2">Berth {index + 1} · {name}</div>
       <H1>{released ? 'The guarantee was released' : aboard ? 'Four months are on board' : 'This berth is ' + status.toLowerCase()}</H1>
       <Lede>{released ? 'The chip lit and the reserve moved to this berth account.' : aboard ? 'The reserve for this berth is locked in the chest. Wages arrive daily while the vessel keeps paying.' : 'Sign on from the voyage page to take this berth.'}</Lede>
-      <div className="mb-5 grid gap-3 sm:grid-cols-3" aria-label="Your money at a glance">
+      <div className="mb-5 mt-6 grid gap-3 sm:grid-cols-3" aria-label="Your money at a glance">
         <div className="rounded-2xl border border-ink/12 bg-paper p-4"><div className="label text-brass mb-1">What is my money?</div><div className="num text-[15px] leading-6">Secured on board {usd(aboard ? share : 0n)}<br />In your crew account {usd(d.bal)}<br />Ready to send home {usd(d.bal)}</div></div>
-        <div className="rounded-2xl border border-ink/12 bg-paper p-4"><div className="label text-brass mb-1">What am I owed?</div><div className="num text-[15px] leading-6">Unpaid {v.unpaidDays} {Number(v.unpaidDays) === 1 ? 'day' : 'days'}, {usd(BigInt(v.unpaidDays) * b.dayWage)}<br />Daily pay {usd(b.dayWage)}</div></div>
+        <div className="rounded-2xl border border-ink/12 bg-paper p-4"><div className="label text-brass mb-1">What am I owed?</div><div className="num text-[15px] leading-6">Unpaid {v.unpaidDays} {Number(v.unpaidDays) === 1 ? 'day' : 'days'}, {usd(BigInt(v.unpaidDays) * b.dayWage)}<br />Daily pay {usd(b.dayWage)}<br />Last paid {lastPaidText}</div></div>
         <div className="rounded-2xl border border-ink/12 bg-paper p-4"><div className="label text-brass mb-1">What happens next?</div><div className="text-[15px] leading-6">{released ? 'The reserve is in your crew account. Send it home when you are ready.' : v.abandoned ? 'The flare is lit. Release follows.' : aboard ? `Next wage arrives with the next ship day. ${need} more unpaid ${need === 1 ? 'day' : 'days'} lights the flare.` : 'Sign on from the voyage page.'}</div></div>
       </div>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
@@ -75,12 +80,17 @@ function BerthView({ vessel, index, wallet: w, name }: { vessel: string; index: 
             <a className="btn btn-ghost" href={`#/statement/${vessel}/${index}`}>Statement</a>
             <a className="btn btn-ghost" href={`#/family/${vessel}/${index}`}>Family view</a>
           </div>
-          <p className="text-[12.5px] text-ink/65">Allotment home moves the berth account's USD₮0 to your wallet. The first time, the berth account has to be opened, which costs a 0.08 OKB fee set by TapeOut, and every move carries a 0.0013 OKB protocol fee. Wages themselves arrive free of fees.</p>
+          <p className="text-[12.5px] text-ink/65">Cost of sending money home: about 0.0013 OKB per move (the TapeOut protocol fee) plus gas of a few millionths of an OKB, and a one-time 0.08 OKB the first time to open the crew account. Allotment home moves the crew account's USD₮0 to your wallet. The first time, the berth account has to be opened, which costs a 0.08 OKB fee set by TapeOut, and every move carries a 0.0013 OKB protocol fee. Wages themselves arrive free of fees.</p>
           {!w.account && <p className="text-[13px] text-ink/70">Connect the wallet that holds this berth to use the buttons. Everything on this page is public to read.</p>}
           {w.account && !isHolder && <p className="text-[13px] text-ink/70">The connected wallet does not hold this berth, so the action buttons are off.</p>}
           {lines.length > 0 && <ul aria-live="polite" className="num grid gap-1 text-[12.5px]">{lines.map((l, i) => <li key={i}>{l}</li>)}</ul>}
           {err && <Notice kind="error">{err}</Notice>}
           {mySig && <div className="grid gap-2"><div className="label">Your crew report signature (ship day {today})</div><textarea readOnly className="num min-h-[88px] w-full rounded-xl border border-ink/20 bg-paper p-2 text-[11px]" value={JSON.stringify({ vessel, berth: index, kind: 1, day: today, sig: mySig })} aria-label="Your crew report signature" /></div>}
+          <details className="rounded-xl border border-ink/12 p-3"><summary className="min-h-[44px] cursor-pointer text-[14px] font-medium leading-[44px]">Share a family link</summary>
+            <p className="mb-2 text-[13px] text-ink/70">Choose what your family sees. The link opens a read-only page and never needs your keys. The chest is a public ledger, so this chooses what the page shows; it does not hide the chain itself.</p>
+            <div className="mb-2 flex flex-wrap gap-4 text-[14px]">{([['b', 'Balance held'], ['p', 'Wage payments'], ['a', 'Allotments sent']] as const).map(([k, l]) => (<label key={k} className="flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={fam[k]} onChange={(e) => setFam({ ...fam, [k]: e.target.checked })} />{l}</label>))}</div>
+            <textarea readOnly className="num min-h-[60px] w-full rounded-xl border border-ink/20 bg-paper p-2 text-[11px]" aria-label="Family link" value={famLink} onFocus={(e) => e.currentTarget.select()} />
+            <button className="btn btn-ghost btn-sm mt-2" onClick={() => navigator.clipboard?.writeText(famLink)}>Copy link</button></details>
           <details className="rounded-xl border border-ink/12 p-3"><summary className="min-h-[44px] cursor-pointer text-[14px] font-medium leading-[44px]">Submit crew reports from several berths</summary>
             <p className="mb-2 text-[13px] text-ink/70">Paste one signature object per line. The chest lights the flare when more than half of the crew aboard have reporteded.</p>
             <textarea className="num min-h-[100px] w-full rounded-xl border border-ink/20 bg-paper p-2 text-[11px]" aria-label="Crew report signatures" value={sigs} onChange={(e) => setSigs(e.target.value)} />

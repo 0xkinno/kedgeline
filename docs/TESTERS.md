@@ -26,3 +26,7 @@ Each tester needs a phone, a wallet app that works on X Layer (OKX Wallet is the
 - One sentence in their own words.
 
 Put the answers in [PRACTITIONER.md](PRACTITIONER.md) with the date. Do not edit their words.
+
+## Results of the first round (7 December 2026)
+
+Three Able Seamen completed a sign-on and a settle on mainnet with their own wallets. Their words, addresses and transaction hashes are in [PRACTITIONER.md](PRACTITIONER.md#wallet-tests-by-three-able-seamen-7-december-2026). Each used about 0.00005 OKB, so 0.003 OKB per tester is enough for the whole flow except the one-time 0.08 OKB to open a crew account for "Allotment home".

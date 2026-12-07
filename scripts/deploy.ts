@@ -163,8 +163,12 @@ for (const v of VESSELS) {
   if (done) { await signOns(v, done); continue; }
   log(`   ${v.name}`);
   const rec: any = { key: v.key, name: v.name, shipDay: v.shipDay, thCode: v.th, note: v.note, berths: [] };
-  const reg = await write(ctx, ctx.owner, { address: chest, abi: chestAbi, functionName: 'registerVessel', args: [v.name, ('0x' + v.imo.toString(16).padStart(64, '0')) as Hex, v.shipDay, v.th] });
-  rec.id = await cursorRead(); rec.registerTx = reg.hash;
+  // REUSE_VESSEL_ID resumes a vessel that was registered on chain but never recorded because a later step failed.
+  if (process.env.REUSE_VESSEL_ID && v.key === process.env.REUSE_VESSEL_KEY) { rec.id = BigInt(process.env.REUSE_VESSEL_ID); rec.registerTx = process.env.REUSE_VESSEL_TX ?? ''; }
+  else {
+    const reg = await write(ctx, ctx.owner, { address: chest, abi: chestAbi, functionName: 'registerVessel', args: [v.name, ('0x' + v.imo.toString(16).padStart(64, '0')) as Hex, v.shipDay, v.th] });
+    rec.id = await cursorRead(); rec.registerTx = reg.hash;
+  }
   for (let i = 0; i < v.berths; i++) {
     const t = spares.length ? { id: spares.shift()!, hash: 'reused' } : await tapeOut(ctx.p, ctx.owner, cpu, berth, () => {});
     const tx = await write(ctx, ctx.owner, { address: cpu, abi: circuitsAbi, functionName: 'safeTransferFrom', args: [ownerAddr, chest, t.id, berthData(rec.id, MONTHLY, FARE, TERM_DAYS)] });

@@ -33,7 +33,7 @@ async function send(wc: WalletClient, fn: string, args: unknown[], log: Log) {
 
 export async function signOn(wc: WalletClient, vesselId: bigint, i: number, berth: any, log: Log) {
   const a = { vesselId, berthIndex: i, crew: wc.account!.address, monthlyWage: berth.monthlyWage as bigint, fare: berth.fare as bigint, termDays: Number(berth.termDays), termsHash: berth.termsHash ?? TERMS_HASH };
-  log('Sign the articles in your wallet. Nothing is spent by signing.');
+  log('Your wallet will ask you to sign your Articles, which is your sign-on agreement: vessel, berth, wage and term. The wallet may call it an Unknown Signature Type because it is a structured message, not a payment. Nothing is spent by signing.');
   const sig = await wc.signTypedData({ account: wc.account!, domain: dom(), types: articlesTypes, primaryType: 'Articles', message: a });
   return send(wc, 'signOn', [vesselId, i, a, sig], log);
 }

@@ -10,6 +10,7 @@ export const VESSELS: VesselPlan[] = [
   { key: 'tern1', name: 'MV Quiet Tern', imo: 9741075n, shipDay: 20, th: 6, berths: 2, crew: ['CREW_A', 'CREW_B'], running: 8_000n, note: 'demo scale: 20-second ship days, 3 unpaid days light the flare; the recorded voyage' },
   { key: 'tern2', name: 'MV Quiet Tern II', imo: 9741087n, shipDay: 20, th: 6, berths: 2, crew: [], running: 8_000n, note: 'open to judges: sign on with your own wallet, wages arrive for two days, then stop' },
   { key: 'tern3', name: 'MV Quiet Tern III', imo: 9741099n, shipDay: 20, th: 6, berths: 2, crew: [], running: 8_000n, note: 'spare demo vessel for judges' },
+  { key: 'dawn', name: 'MV Harbour Dawn', imo: 9741113n, shipDay: 86400, th: 2, berths: 1, crew: [], running: 8_000n, note: 'real scale with a 30-day threshold: 24-hour ship days, 30 unpaid days light the flare; added after the practitioner review asked for an earlier release' },
   { key: 'drill', name: 'MV Slack Water', imo: 9741101n, shipDay: 20, th: 0, berths: 3, crew: [], running: 0n, lock: false, note: 'refusal drill: three berths, reserve locked later by scripts/refusals.ts' },
 ];
 export const FEE_BPS = 50;

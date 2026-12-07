@@ -16,3 +16,8 @@ The chip is the star of the first minute. The viewer should see it, hear its nam
 | 2:45 to 3:00 | Who it is for and who pays; links: live app, DeWEB copy, processor and circuit ids | "Seafarers are protected. Owners pay a small fee on the reserve." |
 
 Label every accelerated part on screen. Record with `?tour=1&render=1` where it helps. Keep the cursor off the chip while it lights so the viewer watches the latch, not the pointer.
+
+
+## Real footage to cut in (added 7 December 2026)
+
+Use the cropped files listed in [PRACTITIONER.md](PRACTITIONER.md#footage-for-the-demo-video). Suggested placement, after the chip has been shown in the first minute: Engr. Femi's last answer (femi-6) as the closing quote on the crew screen, then tester 3's three screenshots (sign, signed on, day paid) as the proof that a seafarer used it with his own wallet. Say who they are only as Able Seamen and show addresses only as the app shows them.

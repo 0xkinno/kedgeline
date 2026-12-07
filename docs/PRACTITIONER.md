@@ -44,11 +44,60 @@ Owner concerns he lists: working capital tied up for the voyage; whether existin
 | Three questions on the first screen | Done. The berth page opens with "What is my money?", "What am I owed?" and "What happens next?", and splits secured, in the crew account and ready to send home. |
 | "Testimony" replaced by "crew report"; "crew aboard" instead of "berths aboard"; "daily pay"; "crew account" | Done in the app, README and docs. Contract and EIP-712 names are unchanged because the contracts are deployed. |
 | Silence never counts as agreement | Already true in the chest: only signed reports count. Stated in the README. |
-| Day-30 release threshold | The chip already offers a 30-day threshold (pins pick 60, 45, 30, 21, 14, 7, 3 or 1 days). The real-scale demo vessel uses 60 days because the data we replayed starts at two months. A 30-day vessel is a setting at registration, not a code change. His request for a first-missed-payday warning matches the warning notice the chest already sends. |
-| Last wage payment, next payment date, cost of sending home | Partly. Unpaid days, amount owed and the next ship day are shown. The statement page lists every wage payment. A single "last paid" line and a send-home cost line are not built yet. |
-| Family view controlled by the sailor | Not built. The family view is read-only and needs no keys, but the sailor cannot yet restrict who opens it. Listed as a limit. |
-| Fit with P&I and flag state security | Not addressed by code. Listed as a limit in the README: Kedgeline is proposed as a complement to existing financial security, not a replacement. |
+| Day-30 release threshold | Done on mainnet. The chip offers a 30-day threshold, and MV Harbour Dawn (vessel 6) is registered with it: 24-hour ship days, 30 unpaid days light the flare. The coral vessel keeps 60 days because the data we replayed starts at two months. The warning notice the chest already sends covers his first-missed-payday request. |
+| Last wage payment, next payment date, cost of sending home | Done. "What am I owed?" shows the last paid time next to the unpaid days and the amount owed, "What happens next?" says when the next wage arrives, and the berth page states the cost of sending money home (about 0.0013 OKB per move plus gas, and 0.08 OKB once to open the crew account). |
+| Family view controlled by the sailor | Partly. The berth page now has "Share a family link": the sailor picks balance, wage payments and allotments, and the link opens a read-only page showing only those. The chest is a public ledger, so this chooses what the page shows; it cannot hide the chain. Listed as a limit. |
+| Fit with P&I and flag state security | Not integrated, and not claimed. [docs/BUSINESS.md](BUSINESS.md) now sets out how the reserve would sit beside existing security and what an owner, an insurer and a flag administration would each have to accept. |
 
 | Date | Reviewer | How |
 |---|---|---|
 | 2026-12-07 | Engr. Femi, Second Engineer | Telegram message; screenshots kept |
+
+## Wallet tests by three Able Seamen (7 December 2026)
+
+Each tester used their own wallet on X Layer mainnet at https://kedgeline.vercel.app with 0.003 OKB for gas. Words are theirs, as sent. Ranks are as given. Sea-service years were not recorded for any of the three. Screenshots they sent are in [docs/screens/field](screens/field) with the browser tab bar cropped out.
+
+| Tester | Address | Rank | Vessel and berth | Transactions on chain |
+|---|---|---|---|---|
+| 1 | `0xe98ACBD5d8F02A92A5492b5830BA83ffBB684E7f` | Able Seaman | MV Quiet Tern II, berth 2 | sign-on [0x2cf80309…](https://www.oklink.com/xlayer/tx/0x2cf803092d19f87af0ae4cfe33086f46f6ed49ec6bf200e3f80ec6cf7f01b908) block 77868622, settle [0x1a3f1df0…](https://www.oklink.com/xlayer/tx/0x1a3f1df008ea12fae924cfeb814bb7293aeac4dc445d1d91003a4cfe44a89c95) block 77868637 |
+| 2 | `0xe4B713e3cF2E550147f9cc09d751f276E7B9A64e` | Able Seaman | MV Quiet Tern III, berth 1 | sign-on [0x502691b0…](https://www.oklink.com/xlayer/tx/0x502691b0064256b7b62789df96ef9673f96c2bd15d9ebb9f29702cceb096ea3b) block 77868445, settle [0xbc47a919…](https://www.oklink.com/xlayer/tx/0xbc47a91941f71077a795f3450c6b7a70dd4ea848ecfa045b193b8d326ca67c61) block 77868525 |
+| 3 | `0x76213735015Af6f38ddbA4Bce62192AC7a32bEd6` | Able Seaman | MV Quiet Tern II, berth 1 | sign-on [0x99a9f2a0…](https://www.oklink.com/xlayer/tx/0x99a9f2a00161ccc02fbbf4d8b737b4441aa774fcf75fd282be7f4dcf27c4fd48) block 77868160, settle [0xc730bb59…](https://www.oklink.com/xlayer/tx/0xc730bb5940b137fa795da6aeab6510de7356cef0d92c77a920eafad87e43af13) block 77868211 |
+
+The transactions were matched to the three addresses from the chest's event logs and each transaction's sender. Each tester's two transactions cost about 0.00005 OKB in total, from the 0.003 OKB sent. Nobody opened a berth account, so "Allotment home" was not tested, and no release was triggered. Tester 1 sent no screenshots.
+
+**Tester 1.** The sign-on process is straightforward once the correct vessel and berth are selected. He would like the wallet prompt to explain more clearly what he is approving; the word "Articles" may not be obvious to someone unfamiliar with digital signing. No accidental tap was recorded for this session.
+Trust: he would consider trusting it with one month's wages after seeing the reserve properly funded, daily payments confirmed and withdrawals working without complications.
+> "What matters to me is knowing that the money I have worked for is protected, whether the owner is available or not."
+
+**Tester 2.** The voyage progression makes the payment process easy to follow. He would like the difference between the running fund, the reserve and his actual earnings explained more clearly. The 20-second ship day is useful for demonstration, but the real-life payment schedule should be unmistakable.
+Trust: willing to try it with one month's wages, provided the money remains accessible to him and the payment history can be independently checked.
+> "A system like this should make it difficult for anyone to withhold a man's wages after he has done his work."
+
+**Tester 3.** He paused at the wallet notification because it displayed "Unknown Signature Type". The app explained that he was signing the Articles and that nothing would be spent. After signing, the voyage recorded his berth, confirmed the transaction and showed the first daily wage payment, which gave him confidence the process was happening on chain.
+Trust: he would consider putting one month's wages through it after confirming that released money can be withdrawn reliably and that the family can monitor payments without controlling his wallet.
+> "I don't just want to see that my wages have been recorded. I want to know that they are there when I need them."
+
+### What we did with it
+
+| Finding | Status |
+|---|---|
+| "Articles" and "Unknown Signature Type" are unclear (testers 1 and 3) | Done. The sign-on message now says the Articles are the sign-on agreement (vessel, berth, wage, term), that the wallet may call it an Unknown Signature Type because it is a structured message and not a payment, and that nothing is spent. The wallet's own label comes from the deployed contract's typed-data name and cannot change. |
+| Running fund, reserve and earnings are confused (tester 2) | Done. The voyage page has "What do reserve, running fund and earnings mean?" and states that a real ship day is 24 hours. |
+| Real payment schedule must be unmistakable (tester 2) | Done in text. The demo vessels still run 20-second days; MV Coral Meridian runs 24-hour days settled daily by the keeper, and MV Harbour Dawn runs 24-hour days with a 30-day threshold. |
+| Withdrawal must work reliably (testers 1, 3) | Not shown by these sessions. "Allotment home" was proven on mainnet in the recorded voyage and the Flare release, but it needs the one-time 0.08 OKB to open the crew account, which the testers' wallets did not hold. Left for a follow-up test. |
+| The family can monitor without controlling the wallet (tester 3) | Done as a read-only family link the sailor configures, with the limit that the ledger itself is public. |
+| Payment history independently checkable (tester 2) | Already true: the statement page and the oklink links read from the chest's events. |
+
+## Footage for the demo video
+
+All files have the chat list or browser tab bar cropped out, so only the conversation or the app shows.
+
+| File | Shows |
+|---|---|
+| [practitioner/femi-1.png](screens/practitioner/femi-1.png) to [femi-6.png](screens/practitioner/femi-6.png) | The questions sent to Engr. Femi and his six answers, in order |
+| [field/wallet3-sign-articles.png](screens/field/wallet3-sign-articles.png) | Tester 3 asked to sign the Articles on MV Quiet Tern II |
+| [field/wallet3-signed-on.png](screens/field/wallet3-signed-on.png) | The sign-on confirmed in block 77868160 |
+| [field/wallet3-day-paid.png](screens/field/wallet3-day-paid.png) | The first day paid, 0.002 USD₮0, and the settle confirmed in block 77868211 |
+| [field/wallet2-sign-tern3.png](screens/field/wallet2-sign-tern3.png) | Tester 2 asked to sign on to MV Quiet Tern III |
+| [field/wallet2-signed-on.png](screens/field/wallet2-signed-on.png) | That sign-on confirmed in block 77868445 |
+| [field/wallet2-settle-prompt.png](screens/field/wallet2-settle-prompt.png) | Tester 2's settle prompt with three ship days due |

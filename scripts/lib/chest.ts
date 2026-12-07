@@ -12,8 +12,14 @@ export const berthData = (vesselId: bigint, monthly: bigint, fare: bigint, termD
   encodeAbiParameters(parseAbiParameters('uint256, uint128, uint128, uint32, bytes32'), [vesselId, monthly, fare, termDays, TERMS_HASH]);
 
 export async function write(ctx: Ctx, w: WalletClient, args: { address: Addr; abi: unknown; functionName: string; args?: unknown[]; value?: bigint; gas?: bigint }): Promise<{ hash: Hex; status: string; gasUsed: bigint; block: bigint }> {
-  const hash = await w.writeContract({ account: w.account!, chain: w.chain, ...(args as object) } as never);
+  // A public node can answer with the nonce from before the previous transaction landed; wait and send again.
+  let hash: Hex | undefined;
+  for (let i = 0; !hash; i++) {
+    try { hash = await w.writeContract({ account: w.account!, chain: w.chain, ...(args as object) } as never); }
+    catch (e) { if (i >= 6 || !/nonce/i.test(String((e as Error).message))) throw e; await new Promise((r) => setTimeout(r, 2500)); }
+  }
   const rc = await ctx.p.waitForTransactionReceipt({ hash });
+  await new Promise((r) => setTimeout(r, ctx.mode === 'live' ? 2500 : 0));
   return { hash, status: rc.status, gasUsed: rc.gasUsed, block: rc.blockNumber };
 }
 

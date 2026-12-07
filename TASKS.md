@@ -71,7 +71,7 @@
 
 ### Phase 12 · Presentation
 - [x] README (Section 12) with 2x2 screenshots from the deployed app
-- [ ] EVIDENCE, PROOF, MILESTONES, PROGRESS, FRICTION, BUSINESS, JUDGE, SDK_SURFACE, PRACTITIONER
+- [x] EVIDENCE, MILESTONES, PROGRESS, BUSINESS, PRACTITIONER updated 7 Dec 2026 (PROOF, FRICTION, JUDGE, SDK_SURFACE not re-read this round)
 - [ ] Video script; tour render capture for Kinnoski
 - [ ] `SUBMISSION_GOOGLEFORM.md` mirroring every form field; elevator pitch = blurb
 - [ ] X thread draft for the project account (Kinnoski posts)

@@ -26,7 +26,9 @@ export async function tapeOut(p: PublicClient, w: WalletClient, cpu: Addr, c: Ci
   const hash = await w.writeContract({ account, chain: w.chain, address: cpu, abi: circuitsAbi, functionName: 'tapeout', args: [nl, c.nIn, c.nOut], value: fee });
   const rc = await p.waitForTransactionReceipt({ hash });
   if (rc.status !== 'success') throw new Error('tapeout failed');
-  const id = await p.readContract({ address: cpu, abi: circuitsAbi, functionName: 'nextId' });
+  // The id comes from this receipt's mint event: nextId can be stale on a lagging node or already moved on by another user of the shared processor.
+  const mint = rc.logs.find((l) => l.address.toLowerCase() === cpu.toLowerCase() && l.topics[0] === '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef' && /^0x0{64}$/.test(l.topics[1] ?? ''));
+  const id = mint?.topics[3] ? BigInt(mint.topics[3]) : await p.readContract({ address: cpu, abi: circuitsAbi, functionName: 'nextId' });
   const onchain = await p.readContract({ address: cpu, abi: circuitsAbi, functionName: 'netlist', args: [id] });
   if (onchain.toLowerCase() !== nl.toLowerCase()) throw new Error('netlist read-back mismatch');
   log(`  taped out circuit #${id} on ${cpu} (${hash}), netlist read back byte for byte`);

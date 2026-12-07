@@ -109,7 +109,7 @@
   "mainnet": {
     "chest": "0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4",
     "block": "77853960",
-    "vessels": 5,
+    "vessels": 6,
     "circuits": 4
   }
 }

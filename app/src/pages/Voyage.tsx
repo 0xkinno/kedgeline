@@ -100,6 +100,13 @@ function Live() {
               <Fact k="Unpaid days" v={`${v.unpaidDays} / ${th}`} /><Fact k="Aboard" v={`${v.aboard} of ${v.berthCount}`} />
               <Fact k="Reserve" v={usd(v.reserveLocked)} /><Fact k="Running fund" v={usd(v.running)} />
             </div>
+            <details className="rounded-xl border border-ink/12 p-3"><summary className="min-h-[44px] cursor-pointer text-[14px] font-medium leading-[44px]">What do reserve, running fund and earnings mean?</summary>
+              <ul className="grid gap-2 pb-2 text-[13.5px] text-ink/80">
+                <li><b>Reserve:</b> four months of wages plus the fare home, locked per berth before anyone signs on. Only the chip's release or a normal sign-off moves it.</li>
+                <li><b>Running fund:</b> the owner's float that pays each ship day's wage. When it stops being topped up, wages stop and unpaid days begin.</li>
+                <li><b>Your earnings:</b> what has actually arrived in your crew account. Only this is yours to withdraw before a release.</li>
+                <li><b>Time:</b> on real vessels a ship day is 24 hours and wages arrive once a day. The 20-second day on demo vessels is only so you can watch it happen.</li>
+              </ul></details>
             <Meter value={Number(v.unpaidDays)} max={th} tone="flare" label="Unpaid days toward the threshold" />
             <div className="flex flex-wrap items-center gap-2">{v.abandoned ? <Pill v="lit">Latch lit</Pill> : <Pill v="notobs">Latch dark</Pill>}<span className="text-[13px] text-ink/70">Ship day is {Number(v.shipDay)} seconds on this vessel.</span></div>
             <div className="flex flex-wrap gap-3">

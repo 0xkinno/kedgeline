@@ -177,12 +177,16 @@ npx tsx scripts/prove-transitions.ts --live --batch=16 --rpc=https://xlayer.drpc
 
 The Convention already requires financial security for abandonment. A reserve that pays automatically is evidence for port state control, and crews prefer ships with a visible reserve. The cost model is in [docs/BUSINESS.md](docs/BUSINESS.md); the practitioner review plan is in [docs/PRACTITIONER.md](docs/PRACTITIONER.md).
 
-## A serving seafarer read it
+## Seafarers read it and used it
 
 > "A seafarer should not have to wait for a ship to be declared abandoned before the wages he has earned are protected."
 > Engr. Femi, Second Engineer
 
-Engr. Femi reviewed the crew screen and the rules on 7 December 2026. He found the screen clear and the purpose obvious without explanation. He asked for four changes, and three are in the app: the first screen now answers "What is my money? What am I owed? What happens next?", "testimony" became "crew report", and the quorum reads "more than half of the crew aboard". He also pressed for a 30-day release threshold. The chip already supports 30 days; the real-scale demo vessel uses 60 because the case data we replayed starts at two months. His full answers, and what is still open, are in [docs/PRACTITIONER.md](docs/PRACTITIONER.md).
+**A serving Second Engineer reviewed it.** Engr. Femi found the crew screen clear and asked for changes. They are in the app: the first screen answers "What is my money? What am I owed? What happens next?" with the last wage paid and the cost of sending money home; "testimony" became "crew report"; the quorum reads "more than half of the crew aboard"; the sailor can share a family link that shows only the figures they choose; and MV Harbour Dawn is registered on mainnet with the 30-day release threshold he asked for.
+
+**Three Able Seamen signed on with their own wallets on mainnet** and each settled a ship day. Two said "Articles" and the wallet's "Unknown Signature Type" label were unclear, so the sign-on step now explains both, and a plain note on the voyage page separates reserve, running fund and earnings. Each said they would consider trusting one month's wages after seeing withdrawals work, which no tester has yet tried because opening a crew account costs 0.08 OKB. The three transaction pairs, their words and what we changed are in [docs/PRACTITIONER.md](docs/PRACTITIONER.md).
+
+Still open, raised by the same people: the family link chooses what a page shows and cannot hide a public ledger, and Kedgeline is not integrated with P&I cover or recognised by a flag administration ([docs/BUSINESS.md](docs/BUSINESS.md)).
 
 ## Judging criteria map
 
@@ -213,7 +217,7 @@ Engr. Femi reviewed the crew screen and the rules on 7 December 2026. He found t
 - A berth account has to be opened once (TapeOut charges 0.08 OKB), and each move out carries a 0.0013 OKB protocol fee. Wages themselves arrive free of fees. See [docs/FRICTION.md](docs/FRICTION.md).
 - If USD₮0 ever freezes a sailor's address, the amount waits as pull credit in the chest.
 - The chest has no owner, no pause and no upgrade path. The keys used here are test keys.
-- The family view cannot yet be restricted by the sailor, and the screen has no single "last paid" line yet (both raised by Engr. Femi).
+- The family link chooses what a page shows; the chest is a public ledger, so it cannot hide the chain. Raised by Engr. Femi and tester 3.
 - Existing financial security (P&I, flag rules) is not integrated. Kedgeline is proposed as a complement to it.
 - A crew report is a human signal. The chest needs more than half of the crew aboard to report, and silence never counts as agreement.
 
