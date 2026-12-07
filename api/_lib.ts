@@ -4,7 +4,7 @@ import { createPublicClient, http, parseAbi, keccak256, type PublicClient } from
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const RPCS = ['https://rpc.xlayer.tech', 'https://xlayer.drpc.org', 'https://196.rpc.thirdweb.com'];
+const RPCS = ['https://rpc.xlayer.tech', 'https://xlayer.drpc.org', 'https://xlayerrpc.okx.com'];
 export const PROCESSOR = '0xAa13ae45b0B2D52f210Ad7Ef12997113a0ebAF21' as const;
 export const USDT0 = '0x779Ded0c9e1022225f8E0630b35a9b54bE713736' as const;
 export const OPENER = '0x536adD8F30f03b69f6fbF29d425A816A0dC50106' as const;

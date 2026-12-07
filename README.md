@@ -109,8 +109,8 @@ Every number comes from [docs/FACTS.json](docs/FACTS.json), written by `scripts/
 
 | Check | Result | Where |
 |---|---|---|
-| Flare against `step()` on X Layer | 32,768 of 32,768 match | [data/proof-transitions-fork.json](data/proof-transitions-fork.json) |
-| Gangway against `eval()` on X Layer | 64 of 64 match | [data/proof-gangway-fork.json](data/proof-gangway-fork.json) |
+| Flare against `step()` on X Layer | 32,768 of 32,768 match | [data/proof-transitions-xlayer.json](data/proof-transitions-xlayer.json) |
+| Gangway against `eval()` on X Layer | 64 of 64 match | [data/proof-gangway-xlayer.json](data/proof-gangway-xlayer.json) |
 | Independent reference (Python) | 32,768 compared, 0 mismatches | [scripts/crosscheck-reference.py](scripts/crosscheck-reference.py) |
 | Real ITF cases replayed | 234 of 246 listed (2,914 seafarers, 14,845 crew-months owed) | [data/replay.json](data/replay.json) |
 | Share of owed crew-months inside four months of cover | 64.2% | same |

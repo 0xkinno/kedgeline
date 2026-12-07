@@ -1,0 +1,22 @@
+{
+  "mode": "live",
+  "chip": "flare",
+  "processor": "0xAa13ae45b0B2D52f210Ad7Ef12997113a0ebAF21",
+  "circuitId": "9",
+  "netlistHash": "0x6fe7efa6158e9765546ca22a88972c3cea54d7c20244583119e65ed44461df32",
+  "pairs": 32768,
+  "matched": 32768,
+  "mismatches": [],
+  "mismatchCount": 0,
+  "blocks": [
+    77857065,
+    77857109
+  ],
+  "blocksUsed": 12,
+  "batchSize": 16,
+  "rpcs": 1,
+  "rpcFailures": 0,
+  "startedAt": "2026-12-07T06:48:21.626Z",
+  "seconds": 49,
+  "note": "Each batch is one eth_call of Multicall3.aggregate3 over step(circuitId, state, inputs) at the latest block when it ran; the netlist hash is re-read at the end."
+}

@@ -1,7 +1,7 @@
 // Fixed X Layer (chain 196) addresses of the TapeOut ecosystem. Deployed Kedgeline addresses live in deployments/xlayer.json.
 export const XLAYER = {
   chainId: 196,
-  rpcs: ['https://rpc.xlayer.tech', 'https://xlayer.drpc.org', 'https://196.rpc.thirdweb.com'],
+  rpcs: ['https://rpc.xlayer.tech', 'https://xlayer.drpc.org', 'https://xlayerrpc.okx.com'],
   explorer: 'https://www.oklink.com/xlayer',
   factory: '0x1f09DAeFA827f02CBb40967cc91b259763760761',
   circuitBeacon: '0xf70d1ed4f62CF3780157B0b421b7E2F45bD0991C',

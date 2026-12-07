@@ -60,7 +60,7 @@ a { color: inherit; }
 .btn-ghost { background: transparent; border-color: rgba(23,20,31,.2); color: var(--color-ink); }
 .btn-sm { min-height: 44px; padding: 0 14px; font-size: 14px; }
 
-.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid currentColor; line-height: 16px; white-space: nowrap; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid currentColor; line-height: 16px; white-space: normal; max-width: 100%; }
 .pill.observed { color: var(--color-signal); } .pill.review { color: #7a5f27; } .pill.notobs { color: rgba(23,20,31,.6); } .pill.refused { color: var(--color-mayday); } .pill.lit { color: #a83a00; background: rgba(255,91,26,.12); }
 
 .rule-h { height: 1px; background: rgba(23,20,31,.14); border: 0; margin: 0; }

@@ -39,7 +39,10 @@
       "matched": 32768,
       "mismatches": 0,
       "where": "fork of X Layer at block 77853406",
-      "onMainnet": null
+      "onMainnet": {
+        "total": 32768,
+        "matched": 32768
+      }
     },
     "gangway": {
       "inputs": 64,

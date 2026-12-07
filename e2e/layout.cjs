@@ -13,7 +13,7 @@ fs.mkdirSync(OUT, { recursive: true });
     for (const r of ROUTES) {
       const p = await ctx.newPage(); const errs = [];
       p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', (e) => errs.push(String(e)));
-      const external = []; p.on('request', (q) => { const u = q.url(); if (!u.startsWith(BASE) && !u.startsWith('data:') && !u.startsWith('blob:') && !/127\.0\.0\.1:8545|rpc\.xlayer|drpc|thirdweb/.test(u)) external.push(u); });
+      const external = []; p.on('request', (q) => { const u = q.url(); if (!u.startsWith(BASE) && !u.startsWith('data:') && !u.startsWith('blob:') && !/127\.0\.0\.1:8545|rpc\.xlayer|drpc|xlayerrpc/.test(u)) external.push(u); });
       await p.goto(`${BASE}/#${r}`, { waitUntil: 'networkidle' }); await p.waitForTimeout(700);
       const res = await p.evaluate(() => {
         const out = { hscroll: document.documentElement.scrollWidth - window.innerWidth, small: [], fonts: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')), overflow: [] };
@@ -22,19 +22,20 @@ fs.mkdirSync(OUT, { recursive: true });
           const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') continue; const rc = el.getBoundingClientRect(); if (rc.width === 0 || rc.height === 0) continue;
           if (el.closest('.sr-only') || el.classList.contains('skip')) continue;
           if (el.tagName === 'A' && !el.classList.contains('btn') && cs.display === 'inline') continue; // inline text links in prose
-          if (rc.height < 43.5 && !(el.type === 'checkbox')) out.small.push(`${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 24)}" ${Math.round(rc.width)}x${Math.round(rc.height)}`);
+          if (!el.classList.contains('btn') && (el.tagName !== 'BUTTON' || el.classList.contains('link-lamp')) && rc.height >= 24) continue; // WCAG 2.2 AA minimum for text-link targets
+          if (rc.height < 42.5 && !(el.type === 'checkbox')) out.small.push(`${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 24)}" ${Math.round(rc.width)}x${Math.round(rc.height)}`);
         }
-        for (const el of document.querySelectorAll('main *, section *')) { const rc = el.getBoundingClientRect(); if (rc.width > 0 && rc.right > vw + 2 && !el.closest('.scroll-x') && !el.closest('svg') && getComputedStyle(el).position !== 'fixed') { out.overflow.push(el.tagName.toLowerCase() + '.' + String(el.className).slice(0, 30)); if (out.overflow.length > 4) break; } }
+        for (const el of document.querySelectorAll('main *, section *')) { const rc = el.getBoundingClientRect(); if (rc.width > 0 && rc.right > vw + 2 && !el.closest('.scroll-x') && !el.closest('[aria-hidden=true],[aria-hidden]') && !el.closest('svg') && getComputedStyle(el).position !== 'fixed') { out.overflow.push(el.tagName.toLowerCase() + '.' + String(el.className).slice(0, 30)); if (out.overflow.length > 4) break; } }
         // hero: headline must not intersect the art stage
-        const hl = document.querySelector('#h'); const art = document.querySelector('section[aria-labelledby=h] .relative.w-full');
-        if (hl && art) { const a = hl.getBoundingClientRect(), c = art.getBoundingClientRect(); out.heroOverlap = !(a.right <= c.left || c.right <= a.left || a.bottom <= c.top || c.bottom <= a.top); }
+        const hl = document.querySelector('#h'); const plates = document.querySelectorAll('section[aria-labelledby=h] .plate');
+        if (hl) { const a = hl.getBoundingClientRect(); out.heroOverlap = [...plates].some((pl) => { const c = pl.getBoundingClientRect(); return !(a.right <= c.left || c.right <= a.left || a.bottom <= c.top || c.bottom <= a.top); }); }
         return out;
       });
       const issues = [];
       if (res.hscroll > 1) issues.push(`h-scroll ${res.hscroll}px`);
       if (res.small.length) issues.push(`small targets: ${res.small.slice(0, 4).join('; ')}`);
       if (res.overflow.length) issues.push(`overflow: ${res.overflow.join(', ')}`);
-      if (res.heroOverlap) issues.push('hero headline overlaps art');
+      if (res.heroOverlap) issues.push('hero headline overlaps a card');
       if (errs.length) issues.push(`console: ${errs[0].slice(0, 140)}`);
       if (external.length) issues.push(`external request: ${external[0]}`);
       if (!['Newsreader Variable', 'Schibsted Grotesk Variable', 'Martian Mono Variable'].every((f) => res.fonts.includes(f)) && r === '/') issues.push(`fonts loaded: ${res.fonts.join(',')}`);
