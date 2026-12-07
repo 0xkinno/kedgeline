@@ -1,7 +1,7 @@
 <p align="center"><img src="app/public/mark.svg" width="72" alt="Kedgeline mark: a kedge anchor whose crown is a chip"></p>
 <h1 align="center">Kedgeline</h1>
 <p align="center"><b>Four months of crew wages, on board before a sailor signs on.<br>A TapeOut chip on X Layer releases them the day he is abandoned.</b></p>
-<p align="center"><a href="https://kedgeline.vercel.app">Live app</a> · <a href="https://github.com/0xkinno/kedgeline/actions">CI</a> · X Layer mainnet (deployment pending) · MIT</p>
+<p align="center"><a href="https://kedgeline.vercel.app">Live app</a> · <a href="https://github.com/0xkinno/kedgeline/actions">CI</a> · [X Layer mainnet](https://www.oklink.com/xlayer) · MIT</p>
 <p align="center"><img src="docs/screens/landing.png" width="100%" alt="The Kedgeline landing page: a chip die in three-quarter view with mooring lines to a ship at anchor and plates showing a berth, a wage ledger, the Flare readout, a harbour notice and the chip proof"></p>
 
 Kedgeline is a wage guarantee for seafarers. A shipowner locks four months of each berth's wages and the fare home before anyone signs on. Wages arrive every ship day in a berth account the sailor owns. When the Maritime Labour Convention's abandonment rule is met, a TapeOut chip lights a latch nobody can unlight, and the whole reserve moves to the crew.
@@ -12,12 +12,20 @@ Kedgeline is a wage guarantee for seafarers. A shipowner locks four months of ea
 | Watch a voyage (judges) | https://kedgeline.vercel.app/#/voyage |
 | Onchain copy (DeWEB) | not published yet; see the truth table |
 | Demo video (3:00 maximum) | to be linked before submission |
-| Processor and circuits | Processor #212 `0xAa13ae45b0B2D52f210Ad7Ef12997113a0ebAF21` (hub compatible) · Flare circuit #pending · Gangway circuit #pending · harbour circuit #pending and berth circuits on the same processor |
-| Wage chest | pending mainnet deployment |
+| Processor and circuits | Processor #212 `0xAa13ae45b0B2D52f210Ad7Ef12997113a0ebAF21` (hub compatible) · Flare circuit #9 · Gangway circuit #8 · harbour circuit #10 and berth circuits on the same processor |
+| Wage chest | [`0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4`](https://www.oklink.com/xlayer/address/0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4) |
 | TapeOut features used | circuits (NAND, LATCH), `step()`, circuit NFTs and their ERC-6551 containers, TapeSend, TapeKit; DeWEB when the site is published (see the truth table) |
 
-<table><tr><td><img src="docs/screens/voyage.png" alt="The voyage page with a recorded voyage as a timeline of transactions"></td><td><img src="docs/screens/berth-phone.png" alt="A sailor's berth page on a phone: reserve on board, unpaid days and the action buttons"></td></tr>
-<tr><td><img src="docs/screens/chip.png" alt="The Flare chip die with every gate drawn as a cell"></td><td><img src="docs/screens/proof.png" alt="The proof page with the browser checks and the transaction list"></td></tr></table>
+<table>
+<tr>
+<td width="50%"><img src="docs/screens/voyage.png" width="100%" alt="The voyage page with a recorded voyage as a timeline of transactions"></td>
+<td width="50%"><img src="docs/screens/berth.png" width="100%" alt="A sailor's berth page: reserve on board, unpaid days and the action buttons"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screens/chip.png" width="100%" alt="The Flare chip die with every gate drawn as a cell"></td>
+<td width="50%"><img src="docs/screens/proof.png" width="100%" alt="The proof page with the browser checks and the transaction list"></td>
+</tr>
+</table>
 
 ## The problem: day 63 at anchor
 
@@ -108,7 +116,7 @@ Every number comes from [docs/FACTS.json](docs/FACTS.json), written by `scripts/
 | Share of owed crew-months inside four months of cover | 64.2% | same |
 | Simulated voyages, both error directions | 20,000 voyages, 0 false lights, 0 missed lights | [data/voyages-sim.json](data/voyages-sim.json) |
 | Contract tests | 30 Foundry tests including fuzz and a fork run against X Layer | [contracts/test](contracts/test) |
-| Mainnet voyage and refusals | recorded on a mainnet fork; mainnet record follows deployment | [docs/EVIDENCE.md](docs/EVIDENCE.md) |
+| Mainnet voyage and refusals | recorded on X Layer mainnet, every transaction listed | [docs/EVIDENCE.md](docs/EVIDENCE.md) |
 
 **Finding from the replay.** All 234 replayed cases reach the 60-day threshold by counter alone, because the ITF list only holds ships owing two months or more; the smallest listed figure is two months. 115 of them owe four months or less, so the reserve would have covered every wage owed. 11 listed rows have no months figure and one has no crew count; they are shown in the app and left out of the totals.
 
@@ -136,9 +144,9 @@ Why they pay and stay: the Convention already requires financial security for ab
 
 | Item | State |
 |---|---|
-| Flare and Gangway circuits taped out on processor #212 | Rehearsed on a mainnet fork, mainnet pending |
-| Wage chest, reserve, sign-on, daily settle, release | Rehearsed on a mainnet fork, mainnet pending |
-| Berth accounts and TapeSend notices | Rehearsed on a mainnet fork, mainnet pending |
+| Flare and Gangway circuits taped out on processor #212 | Live on X Layer mainnet |
+| Wage chest, reserve, sign-on, daily settle, release | Live on X Layer mainnet |
+| Berth accounts and TapeSend notices | Live on X Layer mainnet |
 | Keeper that settles each ship day | GitHub Actions workflow, needs the `KEEPER_PRIVATE_KEY` secret |
 | DeWEB copy of the site | Not published |
 | Testimony quorum from several berths | Contract and tests live; the UI collects pasted signatures |
@@ -147,7 +155,7 @@ Why they pay and stay: the Convention already requires financial security for ab
 
 ## Safety and limits
 
-- Demo scale: wages are 0.30 USD₮0 per berth per month so test funds stay small. The chip and the rules do not change with the amounts.
+- Demo scale: wages are 0.06 USD₮0 per berth per month so test funds stay small. The chip and the rules do not change with the amounts.
 - The berth account has to be opened once (TapeOut charges 0.08 OKB), and each move out carries a 0.0013 OKB protocol fee. Wages themselves arrive free of fees. See [docs/FRICTION.md](docs/FRICTION.md).
 - If USD₮0 ever freezes a sailor's address, the amount waits as pull credit in the chest.
 - The chest has no owner, no pause and no upgrade path. The keys used here are test keys.

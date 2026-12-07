@@ -1,0 +1,171 @@
+{
+  "mode": "live",
+  "vessel": "MV Quiet Tern",
+  "vesselId": "2",
+  "recordedAt": "2026-12-07T06:24:07.638Z",
+  "chainTime": 1796624647,
+  "chest": "0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4",
+  "steps": [
+    {
+      "kind": "reserve-locked",
+      "tx": "0x67b4825f84c7d435d11474d34c6cf3981c5e059217ec9d5bc6bb9ccd50aaa62a"
+    },
+    {
+      "kind": "signed-on",
+      "berth": 0,
+      "crew": "0x0c7f4B241cdF72D99d9fF3748F8906cA10fDf513",
+      "tx": "0x69a98374579258340cde39fcc3c0c5b17f3bfb25f452937716a198678262c797"
+    },
+    {
+      "kind": "signed-on",
+      "berth": 1,
+      "crew": "0x939997645e5c439DF57b32188DC843898B0E9787",
+      "tx": "0x6eae1c472039d2d31bedacc8e5d2a3a927cadca9bf5319c20a8c1d0a78d83b99"
+    },
+    {
+      "kind": "running-funded",
+      "tx": "0xfea6679d50ae1420acd87dd3b7d55a63ffb2c514c4994c8faf3053e43d7bfafd"
+    },
+    {
+      "kind": "day-paid",
+      "day": 1,
+      "tx": "0x443e300df05620ff5cc845e6a4d6ef63a17cef26011ade9868a79f0408c1e96f",
+      "block": "77855589",
+      "gasUsed": "1611016",
+      "events": [
+        "DayPaid"
+      ],
+      "unpaidDays": 0,
+      "abandoned": false,
+      "running": "4000",
+      "reserveLocked": "504000",
+      "balances": [
+        "2000",
+        "2000"
+      ]
+    },
+    {
+      "kind": "day-paid",
+      "day": 2,
+      "tx": "0x73aaf2c16117aa413e83c413c94736c457c9e861dc1bdd3606f7f985871f1e0e",
+      "block": "77855594",
+      "gasUsed": "1572016",
+      "events": [
+        "DayPaid"
+      ],
+      "unpaidDays": 0,
+      "abandoned": false,
+      "running": "0",
+      "reserveLocked": "504000",
+      "balances": [
+        "4000",
+        "4000"
+      ]
+    },
+    {
+      "kind": "day-unpaid",
+      "day": 3,
+      "tx": "0x1b5d0b5ed3fd7d9bb12f7c4cf3c3794d9a6cdf59d04576a802193b42330a6f32",
+      "block": "77855599",
+      "gasUsed": "1532148",
+      "events": [
+        "DayUnpaid"
+      ],
+      "unpaidDays": 1,
+      "abandoned": false,
+      "running": "0",
+      "reserveLocked": "504000",
+      "balances": [
+        "4000",
+        "4000"
+      ]
+    },
+    {
+      "kind": "warned",
+      "day": 4,
+      "tx": "0x744cdba23d082aa15e6f8dcdb8b1a14d1534c290c85fb2611e4a7c7c04c25f29",
+      "block": "77855603",
+      "gasUsed": "1854692",
+      "events": [
+        "DayUnpaid",
+        "Warned"
+      ],
+      "unpaidDays": 2,
+      "abandoned": false,
+      "running": "0",
+      "reserveLocked": "504000",
+      "balances": [
+        "4000",
+        "4000"
+      ]
+    },
+    {
+      "kind": "released",
+      "day": 5,
+      "tx": "0xc48dbe42b77420ccac6fb890a5ab96bad8cc54fcfa304ce0cf173fcb7c58042b",
+      "block": "77855607",
+      "gasUsed": "1865489",
+      "events": [
+        "DayUnpaid",
+        "FlareLit",
+        "Released"
+      ],
+      "unpaidDays": 3,
+      "abandoned": true,
+      "running": "0",
+      "reserveLocked": "0",
+      "balances": [
+        "256000",
+        "256000"
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "berth": 0,
+      "account": "0x574a74aAa6409AaD1955c6268E2A50E4bc81a10F",
+      "endpoint": "0x0000000000000000000000c4574a74aaa6409aad1955c6268e2a50e4bc81a10f",
+      "count": 2,
+      "entries": [
+        {
+          "index": 0,
+          "from": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
+          "block": "77855603",
+          "ts": 1796624639,
+          "digest": "0x01b4ff0f76e3071f3b994c71b102dfc5e5c649d2c5995c72aa4be68c91117af4"
+        },
+        {
+          "index": 1,
+          "from": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
+          "block": "77855607",
+          "ts": 1796624643,
+          "digest": "0xec38edf4059ccb1b1f8019320ed13f37f9cd0ac6ee236a248d1a3be048a1c040"
+        }
+      ],
+      "status": 4
+    },
+    {
+      "berth": 1,
+      "account": "0x5894A462725533d00304cB40E5f7E9B230aC95F6",
+      "endpoint": "0x0000000000000000000000c45894a462725533d00304cb40e5f7e9b230ac95f6",
+      "count": 2,
+      "entries": [
+        {
+          "index": 0,
+          "from": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
+          "block": "77855603",
+          "ts": 1796624639,
+          "digest": "0xf53569d7a74623106b8b7e5b5152d2bf42ca86d295d901b712224225f60fafd5"
+        },
+        {
+          "index": 1,
+          "from": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
+          "block": "77855607",
+          "ts": 1796624643,
+          "digest": "0x51e946c3e1b4895cfc6b4963becf929f3c3aa53164b73a23114295b033991df7"
+        }
+      ],
+      "status": 4
+    }
+  ]
+}

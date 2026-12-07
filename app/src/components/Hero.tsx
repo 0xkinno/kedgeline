@@ -28,7 +28,7 @@ function Scene({ lit, sx, sy, reduce, crop }: { lit: boolean; sx: MotionValue<nu
   const bob = reduce ? undefined : { y: [0, -4, 0, 3, 0], rotate: [0, 0.25, 0, -0.25, 0] };
   const draw = (i: number) => reduce ? {} : { initial: { pathLength: 0, opacity: 0 }, animate: { pathLength: 1, opacity: 1 }, transition: { duration: 1.3, delay: 0.9 + i * 0.09, ease: [0.22, 1, 0.36, 1] as const } };
   return (
-    <svg viewBox={crop ? '290 300 600 480' : `0 0 ${SW} ${SH}`} className="absolute inset-0 h-full w-full" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+    <svg viewBox={crop ? '290 300 600 480' : `0 0 ${SW} ${SH}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a2350" /><stop offset=".55" stopColor="#15112b" /><stop offset="1" stopColor="#0a0816" /></linearGradient>
         <linearGradient id="deckhouse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#F4F2EC" /><stop offset="1" stopColor="#CFC5FF" /></linearGradient>

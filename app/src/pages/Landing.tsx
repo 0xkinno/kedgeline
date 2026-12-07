@@ -60,8 +60,8 @@ function Hero() {
             <a className="btn btn-flare" href="#/voyage">Watch a voyage</a>
             <a className="btn btn-lamp on-dark" href="#/chip">Read the chip</a>
           </motion.div>
-          <motion.ul initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.1 }} className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] text-paper/85">
-            <li className="num whitespace-nowrap sm:[&:not(:first-child)]:before:mr-3 sm:[&:not(:first-child)]:before:text-paper/30 sm:[&:not(:first-child)]:before:content-['·']"><b>{nf(F.proof.transitions.matched)} / {nf(F.proof.transitions.total)}</b> transitions match X Layer</li>            <li className="num whitespace-nowrap sm:[&:not(:first-child)]:before:mr-3 sm:[&:not(:first-child)]:before:text-paper/30 sm:[&:not(:first-child)]:before:content-['·']"><b>{nf(F.cases.replayed)}</b> real cases replayed</li>            <li className="num whitespace-nowrap sm:[&:not(:first-child)]:before:mr-3 sm:[&:not(:first-child)]:before:text-paper/30 sm:[&:not(:first-child)]:before:content-['·']"><b>{mainnet ? 'Live on mainnet' : 'Mainnet fork rehearsal'}</b></li>
+          <motion.ul initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.1 }} className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-[12px] text-paper/85">
+            <li className="num whitespace-nowrap"><b>{nf(F.proof.transitions.matched)} / {nf(F.proof.transitions.total)}</b> transitions match X Layer</li>            <li className="num whitespace-nowrap"><b>{nf(F.cases.replayed)}</b> real cases replayed</li>            <li className="num whitespace-nowrap"><b>{mainnet ? 'Live on mainnet' : 'Mainnet fork rehearsal'}</b></li>
           </motion.ul>
           <p className="sr-only">Simulation: {sim.voyages} voyages, {sim.falseLights} false lights, {sim.missedLights} missed lights.</p>
         </div>

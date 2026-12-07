@@ -227,5 +227,17 @@
     "tapeoutFee": "1300000000000000",
     "openerFee": "80000000000000000"
   },
-  "block": "77853960"
+  "block": "77853960",
+  "sourcify": {
+    "chest": {
+      "address": "0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4",
+      "status": "exact_match",
+      "url": "https://repo.sourcify.dev/196/0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4"
+    },
+    "crew": {
+      "address": "0x2Ce57ee2301c5E269F8be9cB4Ab9e11B878c4fC5",
+      "status": "exact_match",
+      "url": "https://repo.sourcify.dev/196/0x2Ce57ee2301c5E269F8be9cB4Ab9e11B878c4fC5"
+    }
+  }
 }

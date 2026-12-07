@@ -38,13 +38,16 @@
       "total": 32768,
       "matched": 32768,
       "mismatches": 0,
-      "where": "fork of X Layer at block 77831931",
+      "where": "fork of X Layer at block 77853406",
       "onMainnet": null
     },
     "gangway": {
       "inputs": 64,
       "matched": 64,
-      "onMainnet": null
+      "onMainnet": {
+        "inputs": 64,
+        "matched": 64
+      }
     },
     "referenceCrosscheck": {
       "flare": {
@@ -79,9 +82,9 @@
     "missedLights": 0
   },
   "wages": {
-    "monthlyUsdt0": "0.30",
-    "fareUsdt0": "0.06",
-    "reservePerBerthUsdt0": "1.26",
+    "monthlyUsdt0": "0.06",
+    "fareUsdt0": "0.01",
+    "reservePerBerthUsdt0": "0.25",
     "termDays": 330,
     "protocolFeeBps": 50,
     "coverMonths": 4
@@ -100,5 +103,10 @@
     "mlc_security_wage_months": 4
   },
   "sourcedRetrieved": "2026-12-06",
-  "mainnet": null
+  "mainnet": {
+    "chest": "0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4",
+    "block": "77853960",
+    "vessels": 5,
+    "circuits": 4
+  }
 }

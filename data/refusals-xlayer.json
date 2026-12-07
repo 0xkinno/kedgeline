@@ -1,0 +1,170 @@
+{
+  "mode": "live",
+  "vessel": "MV Slack Water",
+  "vesselId": "5",
+  "chest": "0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4",
+  "recordedAt": "2026-12-07T06:25:15.227Z",
+  "results": [
+    {
+      "label": "sign-on without a locked reserve",
+      "expected": "SignOnRefused(1)",
+      "reason": "SignOnRefused(1)",
+      "tx": "0x6db00a6e9c9ab703bf72644a72309a841088bf5b39a95944152f76c98340776a",
+      "block": "77855628",
+      "status": "reverted",
+      "ok": true
+    },
+    {
+      "label": "reserve locked for the drill vessel",
+      "tx": "0xb516a9555e18db5e6ac3041083d24472c9811798b36774948a68ecbdc4014ea9",
+      "block": "77855631",
+      "status": "success",
+      "ok": true
+    },
+    {
+      "label": "sign-on with terms that differ from the berth",
+      "expected": "SignOnRefused(2)",
+      "reason": "SignOnRefused(2)",
+      "tx": "0xeb052f7fc63c6da87c1d1f20e79b9c4996468f35a1ca84745a274eeb7599a4ae",
+      "block": "77855633",
+      "status": "reverted",
+      "ok": true
+    },
+    {
+      "label": "sign-on signed by the wrong key",
+      "expected": "SignOnRefused(6)",
+      "reason": "SignOnRefused(6)",
+      "tx": "0xfec279924e09dbb0fbaaa45e8cf0c5f8dd801be285fd69b7f94a3dbd6910b3a6",
+      "block": "77855635",
+      "status": "reverted",
+      "ok": true
+    },
+    {
+      "label": "berth 0 signs on",
+      "tx": "0xec9fd2f019a001aef0edc8f03ed212c76b660abee2228ba3e9ad95b1ed57690b",
+      "block": "77855638",
+      "status": "success",
+      "ok": true
+    },
+    {
+      "label": "berth 1 signs on",
+      "tx": "0xf916d2f0725790c82cd9609bca22becf3892e2e3e55444616857e3ad43097460",
+      "block": "77855641",
+      "status": "success",
+      "ok": true
+    },
+    {
+      "label": "sign-on to a berth already taken",
+      "expected": "SignOnRefused(4)",
+      "reason": "SignOnRefused(4)",
+      "tx": "0x4d6896d5ee85020caeafcb59bf4bc591bf9897bd54e78ad36be56501c80d0b6d",
+      "block": "77855644",
+      "status": "reverted",
+      "ok": true
+    },
+    {
+      "label": "berth 2 signs on",
+      "tx": "0x107d00fb92abc32504dec9423f7cf751dc7bd7eba6be0af765e9c27cd85c1425",
+      "block": "77855647",
+      "status": "success",
+      "ok": true
+    },
+    {
+      "label": "testimony from 1 of 3 berths aboard",
+      "expected": "TestimonyQuorum(1, 2)",
+      "reason": "TestimonyQuorum(1, 2)",
+      "tx": "0xc81a3d8de621498b4b5e198d74b3d8aeda1b1cd305bf459f6f7864553d258a33",
+      "block": "77855651",
+      "status": "reverted",
+      "ok": true
+    },
+    {
+      "label": "register a vessel with threshold code 8 (90 days)",
+      "expected": "BadThreshold(8)",
+      "reason": "BadThreshold(8)",
+      "tx": "0x69673801692008cbef80f85bd500822d48e496bcfa709804eb9ab28c5a783395",
+      "block": "77855654",
+      "status": "reverted",
+      "ok": true
+    },
+    {
+      "label": "release on chip drift when the chip has not drifted",
+      "expected": "NotDrifted",
+      "reason": "NotDrifted()",
+      "tx": "0x175824ef34c2928f12b211257d6ddcdea3b2474c37cbe426be9a22ed89ee86db",
+      "block": "77855657",
+      "status": "reverted",
+      "ok": true
+    },
+    {
+      "label": "repatriation light with no overdue request",
+      "expected": "RepatNotPending",
+      "reason": "RepatNotPending()",
+      "tx": "0x031ee5abe54426a8e4f39429dc1481ffff3bef93003358d1bb6301df2ad186b6",
+      "block": "77855660",
+      "status": "reverted",
+      "ok": true
+    },
+    {
+      "label": "testimony from 2 of 3 berths lights the flare (unpaid days 0)",
+      "tx": "0xd443f8c442ebeafe621075aeed00ba6eaae3f8aeb05010f16a1eef5cd633e393",
+      "block": "77855663",
+      "status": "success",
+      "ok": true
+    },
+    {
+      "label": "owner withdraws surplus after the light",
+      "expected": "SurplusForbidden",
+      "reason": "SurplusForbidden()",
+      "tx": "0xbe6695a847f9b4ab8ee1c198cebd96b4c8b5d027286175ff0f08d4cb08150052",
+      "block": "77855666",
+      "status": "reverted",
+      "ok": true
+    },
+    {
+      "label": "owner funds wages to cure after the light",
+      "expected": "Abandoned",
+      "reason": "Abandoned()",
+      "tx": "0x3ba335de14a6b02d858161588db623d97be2ded04283be049fd8d839ff190010",
+      "block": "77855668",
+      "status": "reverted",
+      "ok": true
+    },
+    {
+      "label": "owner locks more reserve after the light",
+      "expected": "Abandoned",
+      "reason": "Abandoned()",
+      "tx": "0x7ea816fed82d16a80828c97d52843f2c9e60162855ec36f5307aa499672e181f",
+      "block": "77855671",
+      "status": "reverted",
+      "ok": true
+    },
+    {
+      "label": "settle after the light changes nothing; the latch stays lit",
+      "tx": "0x6555bb294d2f86bb36df7224a4b7d9a070726aeadd3367da4d47e18cad9e1383",
+      "block": "77855674",
+      "status": "success",
+      "ok": true
+    }
+  ],
+  "balances": [
+    {
+      "berth": 0,
+      "account": "0x266214B9F3559813241FC9bfd4b709CBe5Dd41F0",
+      "balance": "252000",
+      "notices": 1
+    },
+    {
+      "berth": 1,
+      "account": "0x18bdEC970612c1e7FdfCFD099dA7c28493aD53Ac",
+      "balance": "252000",
+      "notices": 1
+    },
+    {
+      "berth": 2,
+      "account": "0x0a30014BCD819e028A4B61723Be8c638d77745A5",
+      "balance": "252000",
+      "notices": 1
+    }
+  ]
+}
