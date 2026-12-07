@@ -269,72 +269,72 @@
     "host": "14",
     "container": "0xD3EA2fe1a657913438E01A4daB9F55Bb105bd662",
     "files": 29,
-    "bytes": 1376707,
-    "chunks": 76,
+    "bytes": 1415985,
+    "chunks": 77,
     "live": true,
     "bindTx": "",
-    "spentOkb": "0.004787603604",
-    "publishedAt": "2026-12-07T10:45:48.702Z",
+    "spentOkb": "0.004969858845",
+    "publishedAt": "2026-12-07T15:22:39.719Z",
     "tree": [
       {
-        "path": "assets/actions-DIRz766J.js",
-        "bytes": 5447,
-        "sha256": "b8bfeacb72e6136227bc7e7a2a3dd062f61aa4be956109ca1f6b2dab9fd15aee"
+        "path": "assets/Berth-M8zjRCHS.js",
+        "bytes": 12845,
+        "sha256": "7f9690097483d4cf8aeb5cd8d3877ee2e6c3ec61619ca6b3e1ff7d983d132d27"
       },
       {
-        "path": "assets/Berth-JsrBbLBr.js",
-        "bytes": 12773,
-        "sha256": "49439bb320e67fde4ab59bb3d0ce57b58cdf37b7b4149a339565cbf03117950c"
+        "path": "assets/Cases-BrBYhTfh.js",
+        "bytes": 6513,
+        "sha256": "2262310dddb71f605cc87ac2bb49734970f2aefb082612fdfd70a16cc4e52347"
       },
       {
-        "path": "assets/Cases-C9cwRv_x.js",
-        "bytes": 6510,
-        "sha256": "d15d979bde3ba8eb9168d078f6fb5f91baff73ca260929f673c7966001e60cae"
-      },
-      {
-        "path": "assets/ccip-CANcuM4B.js",
+        "path": "assets/ccip-Bf60_Jlb.js",
         "bytes": 4423,
-        "sha256": "6cf867d44cfb19717092fe0869b752d1cd4b7cc0376487c60be403804b6595c7"
+        "sha256": "435f8f819320c87ed61860fbe436d2abe0a6093e1b2dcc7d93d3f8c89044c884"
       },
       {
-        "path": "assets/Chip-DwMIlqlB.js",
-        "bytes": 6919,
-        "sha256": "f4a5a5b4fa8e11f3a4eab4afe25e9eb0419d6f25f6348a999e0e7e29ee5ef0fc"
+        "path": "assets/Chip-CP6scP-8.js",
+        "bytes": 8558,
+        "sha256": "8ac053e72ce324eacc3722c69a8645a8faf8ba90849aa5801c2e45f29d13c8c5"
       },
       {
-        "path": "assets/Docs-DX1Sh8ZA.js",
-        "bytes": 5591,
-        "sha256": "87f027cbabbf08e8a3296917875113ca0d15ecf1bfe21126eaaf53e5a4b6bc4e"
+        "path": "assets/Docs-Co5NVx_2.js",
+        "bytes": 5604,
+        "sha256": "d06912e7c51b1b69047613ee3d3e4c5a0b812f9c33f0459a6ab5e779551df7c6"
       },
       {
-        "path": "assets/drag-measure-CDX2rxha.js",
+        "path": "assets/drag-measure-BDNX0AP6.js",
         "bytes": 14772,
-        "sha256": "7070ab24ab2f999aa339e54dd45af70d8f9545bd14c3813fd3c24dcd0e2b5d15"
+        "sha256": "806f796f4b6a991f573e197e37d34d03c577bc86b72b34fccd10527ed80d047e"
       },
       {
-        "path": "assets/Family-Djv-mQY5.js",
-        "bytes": 2687,
-        "sha256": "df067c9640dc740c0e1c1053d79aa820179ecff864b3fdead2962a6a8e27beb2"
+        "path": "assets/Family-BeXq0qUp.js",
+        "bytes": 2699,
+        "sha256": "4db7ae0543238f10db6f39858892e0349e6954f75bff6412b4c0e2a6760aa5ca"
       },
       {
-        "path": "assets/Fleet-DxlHTo39.js",
-        "bytes": 10023,
-        "sha256": "cfda7b8ad61219928334e889202d2a43ac9649149a625b810524afecb8ae5364"
+        "path": "assets/Fleet-DFdRuJsW.js",
+        "bytes": 10030,
+        "sha256": "ba78b1efeec18db1f060060e12d771ed5fc61ae2a467dd2fad52fd3ec7e2343c"
       },
       {
-        "path": "assets/index-D3qf3TMQ.css",
-        "bytes": 49324,
-        "sha256": "960704ea345f958e27cde384becf406cb6deaebb33207d8edf1867117d90fcbe"
+        "path": "assets/hooks-ChIel5cN.js",
+        "bytes": 863,
+        "sha256": "132f9126e439af4b2f0c5555b6a5d2228e8f1305e8804080afd8f37b838a8483"
       },
       {
-        "path": "assets/index-lGAUVtiO.js",
-        "bytes": 797271,
-        "sha256": "cf1c817e04cf9b9c7035e9761644fc6e6b628edb4f9f08f1fea19b815cad62c6"
+        "path": "assets/index-BJWWzJXy.css",
+        "bytes": 50114,
+        "sha256": "63e467166b887f80f507b1c8f41cdcb2264942390ca524c99a3a836694bd1c07"
       },
       {
-        "path": "assets/layout-fetched-Cb8h91DU.js",
-        "bytes": 36526,
-        "sha256": "2e1c73d3d1d43bb961717d503062af2408bd28341e4ca3b319939f91ec88c7da"
+        "path": "assets/index-CIy7QezQ.js",
+        "bytes": 835141,
+        "sha256": "1bfbff9228a3e3d36a5917d92c66e00ff18fa647bddadb0625d4d1df91e956a5"
+      },
+      {
+        "path": "assets/layout-fetched-XXgLp_93.js",
+        "bytes": 36527,
+        "sha256": "466a9694291e0626b5cb9fe096823419f53b14a0b4cd40e7c868f41f0056271f"
       },
       {
         "path": "assets/martian-mono-cyrillic-wght-normal-B84CD5C_.woff2",
@@ -352,9 +352,9 @@
         "sha256": "d0be3a78a854bcea53a9dc26b6620ba322eaa515ccbd92bb4b6ec20a3c91b291"
       },
       {
-        "path": "assets/measure-CddTQp7B.js",
+        "path": "assets/measure-BKvao6MV.js",
         "bytes": 2846,
-        "sha256": "431f4090321f832cb173d763dab58524ffb5670e612c4b88b423f4d83375fa20"
+        "sha256": "2e157f0dc9bd321da8796a5f48cef4f427d4190fa0ebd68bfeb9addc797599d7"
       },
       {
         "path": "assets/newsreader-latin-ext-opsz-normal-BQn1nviT.woff2",
@@ -372,9 +372,9 @@
         "sha256": "6d0543f06b9d5393afe5baaeb040817e85af372bf5609d5d55746b1eb56b4010"
       },
       {
-        "path": "assets/Proof-Dd49X7bE.js",
-        "bytes": 8092,
-        "sha256": "fdfbbb0528866c6880fe8481fa523c70d3d469d4b821546e8c3960a9d20835ca"
+        "path": "assets/Proof-DEa_NcHu.js",
+        "bytes": 10322,
+        "sha256": "8627e20224726a8a3c109ee4bd47aa2d49085801dceeaaff386028c4a6908da9"
       },
       {
         "path": "assets/schibsted-grotesk-latin-ext-wght-normal-hsMS0n0O.woff2",
@@ -387,14 +387,14 @@
         "sha256": "4c8b93f431d462c696e12b9d6a033feb3394d36e66e781357c496b95d8a75e05"
       },
       {
-        "path": "assets/Statement-CEYtHHFA.js",
-        "bytes": 27385,
-        "sha256": "6603321f6cb9084db159aab1444760900cbcdb4fca70bb0bed243e1e5ba0a723"
+        "path": "assets/Statement-BDznkcPq.js",
+        "bytes": 27394,
+        "sha256": "09b297af5171ce243ca8fdca4d8eeb2e088b69171894f7bfc6137881e77db18c"
       },
       {
-        "path": "assets/Voyage-Ck6BJuWI.js",
-        "bytes": 9967,
-        "sha256": "5999e9e425109868ed2c5fa24afafeb7eaaf9262c86c7d90f3e4ed76fae2a03c"
+        "path": "assets/Voyage-f1cGO3lu.js",
+        "bytes": 11183,
+        "sha256": "a3cba0e8d1e80a76313e336f04b5431564e39e6d799ca9ff797c2df8254a85f6"
       },
       {
         "path": "favicon.svg",
@@ -419,7 +419,7 @@
       {
         "path": "index.html",
         "bytes": 903,
-        "sha256": "f58e610017251834a5588c5f3af095a256ce7147b146812b99805ecef1685e2b"
+        "sha256": "bce02603172a95fd9ef81af36d0f40969f1bce7e920b9e3bc053d88b8a971a50"
       }
     ]
   },

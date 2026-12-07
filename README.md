@@ -23,7 +23,7 @@ Three things make it different from a payment app with a timer:
 |---|---|
 | Live app (no login) | https://kedgeline.vercel.app |
 | Watch a voyage, then sign on yourself | https://kedgeline.vercel.app/#/voyage |
-| Onchain copy of the site (DeWEB) | [`14.2.212.tape`](https://14-2-212.tapekit.org/), 29 files, 76 chunks, read back byte for byte |
+| Onchain copy of the site (DeWEB) | [`14.2.212.tape`](https://14-2-212.tapekit.org/), 29 files, 77 chunks, read back byte for byte |
 | Demo video (3:00 maximum) | to be linked before submission |
 | Wage chest, X Layer mainnet | [`0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4`](https://www.oklink.com/xlayer/address/0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4) · [exact match on Sourcify](https://repo.sourcify.dev/196/0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4) |
 | Crew module (delegatecall target) | [`0x2Ce57ee2301c5E269F8be9cB4Ab9e11B878c4fC5`](https://www.oklink.com/xlayer/address/0x2Ce57ee2301c5E269F8be9cB4Ab9e11B878c4fC5) |
