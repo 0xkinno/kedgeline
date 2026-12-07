@@ -17,7 +17,7 @@ const conc = Number(arg('concurrency', mode === 'live' ? '6' : '4'));
 const dep = JSON.parse(readFileSync(`deployments/${mode === 'live' ? 'xlayer' : 'fork'}.json`, 'utf8'));
 const cpu = dep.processor as Addr; const id = BigInt(dep.circuits.flare.id);
 void loadKeys;
-const clients: PublicClient[] = rpcs.map((u) => createPublicClient({ chain: xlayer, transport: http(u, { timeout: 120_000, retryCount: 3 }) }) as PublicClient);
+const clients: PublicClient[] = rpcs.map((u) => createPublicClient({ chain: xlayer, transport: http(u, { timeout: 20_000, retryCount: 1 }) }) as PublicClient);
 const pairs: Array<[number, number]> = [];
 for (let s = 0; s < 128; s++) for (let i = 0; i < 256; i++) pairs.push([s, i]);
 
@@ -46,6 +46,7 @@ async function runChunk(ci: number) {
       });
       return;
     } catch (e) {
+      if (attempt < 2) process.stderr.write(`\nchunk ${ci} attempt ${attempt}: ${String((e as Error).message).slice(0, 120)}\n`);
       if (attempt === 7) { failures.push({ chunk: ci, error: String((e as Error).message).slice(0, 160) }); chunk.forEach(([s, i]) => mismatches.push({ state: s, input: i, error: 'rpc' })); }
       await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
     }
@@ -56,7 +57,7 @@ await Promise.all(Array.from({ length: conc }, async () => {
   while (true) {
     const ci = next++; if (ci >= chunks.length) return;
     await runChunk(ci); done++;
-    if (done % 50 === 0 || done === chunks.length) process.stdout.write(`\r${done}/${chunks.length} chunks, ${matched} matched, ${mismatches.length} mismatches`);
+    if (done % 20 === 0 || done === chunks.length) process.stdout.write(`\r${done}/${chunks.length} chunks, ${matched} matched, ${mismatches.length} mismatches`);
   }
 }));
 console.log();
