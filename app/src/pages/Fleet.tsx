@@ -95,7 +95,7 @@ function VesselPanel({ id, v, refresh }: { id: bigint; v: any; refresh: () => vo
 
 function Berths({ id, v, berths, done }: { id: bigint; v: any; berths: any[]; done: () => void }) {
   const w = useWallet(); const a = useAct();
-  const [monthly, setMonthly] = useState('0.30'); const [fare, setFare] = useState('0.06'); const [term, setTerm] = useState('330');
+  const [monthly, setMonthly] = useState('0.06'); const [fare, setFare] = useState('0.012'); const [term, setTerm] = useState('330');
   const addBerth = async () => {
     const m = parseUnits(monthly, 6), f = parseUnits(fare, 6);
     const cpu = XLAYER.hubProcessor212 as `0x${string}`; const wc = w.wc!; const owner = wc.account!.address;

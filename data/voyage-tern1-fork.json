@@ -2,53 +2,53 @@
   "mode": "fork",
   "vessel": "MV Quiet Tern",
   "vesselId": "2",
-  "recordedAt": "2026-12-06T23:48:23.069Z",
-  "chainTime": 1796600900,
+  "recordedAt": "2026-12-07T05:48:30.554Z",
+  "chainTime": 1796622564,
   "chest": "0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4",
   "steps": [
     {
       "kind": "reserve-locked",
-      "tx": "0xe53cc17380b14bf94d5d71d4dbbc62860af75e53ca24b32fa69177ff4ec45a17"
+      "tx": "0x3a411a40f4c390e335fde109c0d721ba0f7964b95ca31672e09fd489ebaf5c05"
     },
     {
       "kind": "signed-on",
       "berth": 0,
       "crew": "0x0c7f4B241cdF72D99d9fF3748F8906cA10fDf513",
-      "tx": "0x90ae4c625fb23920f06849acac060014020532de76a65cd5843113e006afa31a"
+      "tx": "0x98831f1c33612b31b8aff1ecfa9593a1015bf77b7cba460f824b3952276b8784"
     },
     {
       "kind": "signed-on",
       "berth": 1,
       "crew": "0x939997645e5c439DF57b32188DC843898B0E9787",
-      "tx": "0x8d85282cbf0dcdc08e91cd572d86c8a068c76488d8efdafbec95d23b80c02ff6"
+      "tx": "0x45480c07424c6a7653513906d82c822bc0cffd73b0027dc3dd6d76d855e12256"
     },
     {
       "kind": "running-funded",
-      "tx": "0x2df5ddcdbf936c310746d93ad48f486125514d529f99bde5a8ad723eb065062d"
+      "tx": "0x0b796a258f2a08132275e651aef388cf230fa4eaa87b7ab6872122aba729ac13"
     },
     {
       "kind": "day-paid",
       "day": 1,
-      "tx": "0x2dfb784185a6773997cf86bb5c2771a7b1088bd31f2485397928fd57eaa95122",
-      "block": "77831845",
+      "tx": "0xdfab9f86da5609e43508356579058474e2c3af81ef7921970deb9197a552c8b1",
+      "block": "77853407",
       "gasUsed": "1611016",
       "events": [
         "DayPaid"
       ],
       "unpaidDays": 0,
       "abandoned": false,
-      "running": "20000",
-      "reserveLocked": "2520000",
+      "running": "4000",
+      "reserveLocked": "504000",
       "balances": [
-        "10000",
-        "10000"
+        "2000",
+        "2000"
       ]
     },
     {
       "kind": "day-paid",
       "day": 2,
-      "tx": "0x25ff21e4329f2cc59d58335c2b172d926369e9e923125339557a3381e3f389e2",
-      "block": "77831849",
+      "tx": "0xd537e929a6aaad5b4a1b25ae076830b26d9c00be9b1701de3bf1a23801350a1b",
+      "block": "77853409",
       "gasUsed": "1572016",
       "events": [
         "DayPaid"
@@ -56,17 +56,17 @@
       "unpaidDays": 0,
       "abandoned": false,
       "running": "0",
-      "reserveLocked": "2520000",
+      "reserveLocked": "504000",
       "balances": [
-        "20000",
-        "20000"
+        "4000",
+        "4000"
       ]
     },
     {
       "kind": "day-unpaid",
       "day": 3,
-      "tx": "0xb2b789b08dce15e66497e7b38f30a11a2c2d250f4c52aa302212d460ea0f9fc4",
-      "block": "77831850",
+      "tx": "0x3fde358fd21240a1b35bbed046e4e103a84b6864da85be116cde91b022cfc082",
+      "block": "77853411",
       "gasUsed": "1532148",
       "events": [
         "DayUnpaid"
@@ -74,17 +74,17 @@
       "unpaidDays": 1,
       "abandoned": false,
       "running": "0",
-      "reserveLocked": "2520000",
+      "reserveLocked": "504000",
       "balances": [
-        "20000",
-        "20000"
+        "4000",
+        "4000"
       ]
     },
     {
       "kind": "warned",
       "day": 4,
-      "tx": "0xb81a6286f82db48984827f4000248e028e563613267fd35258a6c3ef5878a2a0",
-      "block": "77831858",
+      "tx": "0xb4b968d020d5d3475b979827046b93cb5f374a84a3c2d37adf362f4f5b8f8ac2",
+      "block": "77853413",
       "gasUsed": "1854692",
       "events": [
         "DayUnpaid",
@@ -93,17 +93,17 @@
       "unpaidDays": 2,
       "abandoned": false,
       "running": "0",
-      "reserveLocked": "2520000",
+      "reserveLocked": "504000",
       "balances": [
-        "20000",
-        "20000"
+        "4000",
+        "4000"
       ]
     },
     {
       "kind": "released",
       "day": 5,
-      "tx": "0xd099790d2480da3ce84ccde35bd7114d3a5288fa3f65e0f04b3e0513ecafa1f9",
-      "block": "77831864",
+      "tx": "0x7b1772cf85bf406d7c6c6aa1000aba1d90464d5874926c5c2e534339e50e0fa6",
+      "block": "77853415",
       "gasUsed": "1865489",
       "events": [
         "DayUnpaid",
@@ -115,8 +115,8 @@
       "running": "0",
       "reserveLocked": "0",
       "balances": [
-        "1280000",
-        "1280000"
+        "256000",
+        "256000"
       ]
     }
   ],
@@ -130,16 +130,16 @@
         {
           "index": 0,
           "from": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
-          "block": "77831858",
-          "ts": 1796600894,
-          "digest": "0x70586d9f15bb5171cf53508632334d21d8f495c962b01e428210a8be7b1126fd"
+          "block": "77853413",
+          "ts": 1796622547,
+          "digest": "0x0022a4fb2a6a4c72d4a17f12f3fb041aa2a790fbd5a6ef26f81b05158bf31616"
         },
         {
           "index": 1,
           "from": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
-          "block": "77831864",
-          "ts": 1796600900,
-          "digest": "0xf4cc3cf87131a943c2e1d9f44b5ccf049cb290355eb454c954611e251acd7aa2"
+          "block": "77853415",
+          "ts": 1796622564,
+          "digest": "0x1e2bdb972ff2d2fe9c78320e3e0433cf1e933901f412eaa968b3d57ecd8323de"
         }
       ],
       "status": 4
@@ -153,16 +153,16 @@
         {
           "index": 0,
           "from": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
-          "block": "77831858",
-          "ts": 1796600894,
-          "digest": "0x51d9db6327b0b49381a7398a64a40f5f04cee6c55c62c3ee7bc03d3bb794e4f1"
+          "block": "77853413",
+          "ts": 1796622547,
+          "digest": "0x3d4401a62dc9b785185f20431f2f02decde4b13bec33a10f1b6dbd533e4d6962"
         },
         {
           "index": 1,
           "from": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
-          "block": "77831864",
-          "ts": 1796600900,
-          "digest": "0x46b38a7dc69126bea98a54457c3461e4960263551822f1e9862ff721e95a8965"
+          "block": "77853415",
+          "ts": 1796622564,
+          "digest": "0x9f907f8f8e14d51ee543e0ca32417f92d7d8d5de319cdca8dcaef2edbef8b26d"
         }
       ],
       "status": 4

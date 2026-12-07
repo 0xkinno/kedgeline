@@ -16,8 +16,16 @@ Kedgeline is a wage guarantee for seafarers. A shipowner locks four months of ea
 | Wage chest | {{CHEST_LINE}} |
 | TapeOut features used | circuits (NAND, LATCH), `step()`, circuit NFTs and their ERC-6551 containers, TapeSend, TapeKit; DeWEB when the site is published (see the truth table) |
 
-<table><tr><td><img src="docs/screens/voyage.png" alt="The voyage page with a recorded voyage as a timeline of transactions"></td><td><img src="docs/screens/berth-phone.png" alt="A sailor's berth page on a phone: reserve on board, unpaid days and the action buttons"></td></tr>
-<tr><td><img src="docs/screens/chip.png" alt="The Flare chip die with every gate drawn as a cell"></td><td><img src="docs/screens/proof.png" alt="The proof page with the browser checks and the transaction list"></td></tr></table>
+<table>
+<tr>
+<td width="50%"><img src="docs/screens/voyage.png" width="100%" alt="The voyage page with a recorded voyage as a timeline of transactions"></td>
+<td width="50%"><img src="docs/screens/berth.png" width="100%" alt="A sailor's berth page: reserve on board, unpaid days and the action buttons"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screens/chip.png" width="100%" alt="The Flare chip die with every gate drawn as a cell"></td>
+<td width="50%"><img src="docs/screens/proof.png" width="100%" alt="The proof page with the browser checks and the transaction list"></td>
+</tr>
+</table>
 
 ## The problem: day 63 at anchor
 
@@ -147,7 +155,7 @@ Why they pay and stay: the Convention already requires financial security for ab
 
 ## Safety and limits
 
-- Demo scale: wages are 0.30 USD₮0 per berth per month so test funds stay small. The chip and the rules do not change with the amounts.
+- Demo scale: wages are 0.06 USD₮0 per berth per month so test funds stay small. The chip and the rules do not change with the amounts.
 - The berth account has to be opened once (TapeOut charges 0.08 OKB), and each move out carries a 0.0013 OKB protocol fee. Wages themselves arrive free of fees. See [docs/FRICTION.md](docs/FRICTION.md).
 - If USD₮0 ever freezes a sailor's address, the amount waits as pull credit in the chest.
 - The chest has no owner, no pause and no upgrade path. The keys used here are test keys.

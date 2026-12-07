@@ -7,7 +7,7 @@
     "gangway": {
       "id": "8",
       "hash": "0x2381203a21f608f121d9ae70ba3aa64d1f1f1dfad9694a15883235f0e991258a",
-      "tx": "0xd4cc3de50573b9263d893822b0cee33900667b95dcf11109908887287ffacec5",
+      "tx": "0x2324c4501a687d82ccd53bc306919ca8ea2f1fa7593d10b7979577c579a8b74a",
       "nIn": 6,
       "nOut": 4,
       "nState": 0,
@@ -16,7 +16,7 @@
     "flare": {
       "id": "9",
       "hash": "0x6fe7efa6158e9765546ca22a88972c3cea54d7c20244583119e65ed44461df32",
-      "tx": "0xb9ddf627b7a4eb1ef1bdd0450ce110eaf88d1eea6f59919189f0525336231181",
+      "tx": "0xa571f2ad85ee3a4afd0f61afb19352bb8732e15b43ca25e505f0082174c5dace",
       "nIn": 8,
       "nOut": 6,
       "nState": 7,
@@ -25,19 +25,19 @@
     "harbour": {
       "id": "10",
       "hash": "0x30df9b0a79f2a5dada743a27e819951da9caac8b4d5aea14835f70994a3b15b9",
-      "tx": "0x75b6983cbcdaffeb2ca86b20a78881438a45a175cb762e8f82bf5b7f9133c0ad",
+      "tx": "0xa2ca165e9f93532f416bbde3bb25cb8ab93282a4208c6a7daa6fd34d20e7acbe",
       "nIn": 1,
       "nOut": 1,
       "nState": 0,
       "gateCount": 1,
-      "openTx": "0x876cfc70dd8a43a36b863652872ca69976bdca809d7cbfa1502011a7b68c151f",
+      "openTx": "0x747b65a33ed3c2579de923b6f27ac4a1357649233bf066e25649d571b26603a2",
       "container": "0x31Ad52d555FCD9c1e96f65DE010ED6BbcDc070c2",
-      "toChestTx": "0x31dab194130f955a4e7e056e20329e046fb75de9d41c707d5d8f1bbd36257336"
+      "toChestTx": "0x262f999d5f30eb1ba891dcfbf7ff661075067b625dd12d504b8e7d98cb5fdb23"
     },
     "site": {
       "id": "11",
       "hash": "0x30df9b0a79f2a5dada743a27e819951da9caac8b4d5aea14835f70994a3b15b9",
-      "tx": "0x992045027cc13eba3c56d10ff043f8e561aa7d43cca5b06c3fcc2fc888bb3550",
+      "tx": "0xc286cd08ffeb1d1375e6548cc9da1c0c8a27eab4ebf20251b7633237f71b515e",
       "nIn": 1,
       "nOut": 1,
       "nState": 0,
@@ -47,8 +47,8 @@
   "chest": {
     "address": "0xa90bf4aee08d7faf98faac3e7c0eff5f720819b4",
     "crewModule": "0x2Ce57ee2301c5E269F8be9cB4Ab9e11B878c4fC5",
-    "tx": "0x8650ed243f2c37a9e9c1c4d4092ffa884d45e1be31ad410026d839a70318094d",
-    "block": "77831538",
+    "tx": "0xb8a9f3575be4c52dc560f0e6a6b78db83c00ad28d9fc3557c303261320dba3a3",
+    "block": "77853365",
     "gasUsed": "7589960",
     "pins": {
       "factory": "0x1f09DAeFA827f02CBb40967cc91b259763760761",
@@ -82,25 +82,25 @@
           "index": 0,
           "circuitId": "12",
           "account": "0x679fb76ba705Fea518284D7ebD18b4676E3acFa6",
-          "tapeTx": "0x9044a29abf8a5913a015e08ab99cda99b9955f65cfc50361c7aa67be73cc4c77",
-          "toChestTx": "0x1a17e37dc9e7fc208730c58d556cd68e5b3c3432200e0cb515a6d9052773c04b",
+          "tapeTx": "0x67d2611db37293391e3fa767740d7174b7c324a4c495f6a973a46160d864c8d7",
+          "toChestTx": "0x61d9c93b6f49d4dfc96f5aed2981bcfedb4ecaf3933a51a98420cb80ea31d7f2",
           "crew": "0x0c7f4B241cdF72D99d9fF3748F8906cA10fDf513",
-          "signOnTx": "0xc55ef22835d4866029577ac1eef1933b3f715d4d0d1407026f2ae5c718d9b709"
+          "signOnTx": "0xe3b72d8207a9b34701b6cd0888dc95776a3490fffb4a0b74204d3c0d130829d0"
         },
         {
           "index": 1,
           "circuitId": "13",
           "account": "0x278aD85E005B3D7029415B53825b9Bd0Fb9DE5a4",
-          "tapeTx": "0x31f5e4096c5a1db52df6438ab698be0a2f36a9916eef5c7728ebe4e8f23dde60",
-          "toChestTx": "0xe0b6b8210be3d6fcd7a7c1bcdebc7a323daff6e6e166f849b7ef0f9575785e38",
+          "tapeTx": "0x45ce3ae6c59712ac17509b5ffc3add347810faed7ae4a5b6b2c2d2c1f3dab4da",
+          "toChestTx": "0x9567a90b6d1abceb47269d9f7c845c47252f414fd393538ecdfff6cc1b72bfdb",
           "crew": "0x939997645e5c439DF57b32188DC843898B0E9787",
-          "signOnTx": "0x68f42e5b919730e0ae9b7fa64e2bcfff3a88264b1b998ca3624fed6db32d3797"
+          "signOnTx": "0xb47ec947f38430c5457bb254114f24df7dd56932e99ebbab19fabb0c256aa538"
         }
       ],
       "id": "1",
-      "registerTx": "0xefb80d7c6f17f5791dfcef0a2de1a3b9a75071c11b34f645fe841050a0f5118d",
-      "lockTx": "0xf191caf587a3bcba2220841553ec5a10b156fdcc469aaa72d5b91677191ff38b",
-      "fundTx": "0x71473d46c97c25b68361ba0dbb956d8e7aedcea7d61e92316f78ef795d47a832"
+      "registerTx": "0x50f958bcb634080f237e534da7b70ad1b9dfae36f8f4d1cdeb3b1506e089d74f",
+      "lockTx": "0x0d6e2269daa7dd908c3ce11893911da6b864f4d012237320461e569c69713ff5",
+      "fundTx": "0x3d2b1da8226d39b9cea2c3f11a0d7455e7a1d392f4aa66ea1ce6d597ca57b777"
     },
     {
       "key": "tern1",
@@ -113,25 +113,25 @@
           "index": 0,
           "circuitId": "14",
           "account": "0xD3EA2fe1a657913438E01A4daB9F55Bb105bd662",
-          "tapeTx": "0x8154aa7cac422f91a21705658233ad8f3f6635c800e55cafc2673d9699c4d09e",
-          "toChestTx": "0x74bd09672a7503fb46e0deba7e4279c1c37c5a52f723d615bfbececfca8fbc15",
+          "tapeTx": "0x5379f6611b82130bdb0a380968a02d3762a8b4b7b560b487fae0a7564901bf92",
+          "toChestTx": "0x76f6631cf113b5dd775ae97206df89aa416bc0d8ea86194a986ba7997d6aa17d",
           "crew": "0x0c7f4B241cdF72D99d9fF3748F8906cA10fDf513",
-          "signOnTx": "0x90ae4c625fb23920f06849acac060014020532de76a65cd5843113e006afa31a"
+          "signOnTx": "0x98831f1c33612b31b8aff1ecfa9593a1015bf77b7cba460f824b3952276b8784"
         },
         {
           "index": 1,
           "circuitId": "15",
           "account": "0x80c6d090633759618A49706C4b051963Feb86d06",
-          "tapeTx": "0xcf929443e3aa6d5275541cb3403a486678eddcefb8ee865799d89dd92dd07caa",
-          "toChestTx": "0x9e537ab95d05ca58c18af28c875c05d75e38653022f667a75685238d5b9489da",
+          "tapeTx": "0x131c9fd2759522790b9446668cb856fc38c1869f95737c9f902a2fcaf09b968a",
+          "toChestTx": "0x6b34f3bdd298077560b0d5c603f1d44e248663a1bce63ca8a612f228fdb82b77",
           "crew": "0x939997645e5c439DF57b32188DC843898B0E9787",
-          "signOnTx": "0x8d85282cbf0dcdc08e91cd572d86c8a068c76488d8efdafbec95d23b80c02ff6"
+          "signOnTx": "0x45480c07424c6a7653513906d82c822bc0cffd73b0027dc3dd6d76d855e12256"
         }
       ],
       "id": "2",
-      "registerTx": "0xd4712eca50873a296bc835171e7d72e2a4c172c85eb190565dbdf76d60bde29f",
-      "lockTx": "0xe53cc17380b14bf94d5d71d4dbbc62860af75e53ca24b32fa69177ff4ec45a17",
-      "fundTx": "0x2df5ddcdbf936c310746d93ad48f486125514d529f99bde5a8ad723eb065062d"
+      "registerTx": "0xc5a02e7461011fdc506a2ac61aa4b787dad907b97f721e9179208969e143cb9e",
+      "lockTx": "0x3a411a40f4c390e335fde109c0d721ba0f7964b95ca31672e09fd489ebaf5c05",
+      "fundTx": "0x0b796a258f2a08132275e651aef388cf230fa4eaa87b7ab6872122aba729ac13"
     },
     {
       "key": "tern2",
@@ -144,21 +144,21 @@
           "index": 0,
           "circuitId": "16",
           "account": "0x5894A462725533d00304cB40E5f7E9B230aC95F6",
-          "tapeTx": "0x7bcb2ed6a576c85beb8d5fc5a4dd065251f207b9f2721b1dd43134b3ef052d53",
-          "toChestTx": "0x18e8181664ca6304d9e4ddf47aab5dbf042ef79ba52b8d54df62fa1f90d067db"
+          "tapeTx": "0x7294bacca49595ac9c5e31293d15baae9f8368d9fa8cb33630798d5d3733e2bd",
+          "toChestTx": "0x015d1c9356464ce070a3377fd0ad9825bfa60b9432ca7c928f3a67b7a026b8d5"
         },
         {
           "index": 1,
           "circuitId": "17",
           "account": "0xfe1D5f84dedD071ad5318A15aE50361Ed86F826F",
-          "tapeTx": "0xcc4206bf0e2c86c61a87033f7ff3de52618b437d360ed45119e35419840e42b2",
-          "toChestTx": "0x3a79ee40ddef1caa394ac50c1ad44724366c0cd7f338173afabd93972f1a0ebf"
+          "tapeTx": "0xca1747bac684ee296da94ad412e88c60ac45c60426c692fa06c7c028826c807b",
+          "toChestTx": "0x0db45b3383ef4398a338d6d218f3f92a62bfa018acdaf1371eada150fef7021a"
         }
       ],
       "id": "3",
-      "registerTx": "0xbf2124d8242d0ec4824ab787ca44171a73df733b58d833584935c0226445d09d",
-      "lockTx": "0xfe2f29ad011e23b9c2445a51e3194f87bd9e850d0a8ee3556b038b72fb608ac9",
-      "fundTx": "0x084ead8ae0d46aa03f1576e37836971a861fae4022098b2f899d8d31f9a8f00e"
+      "registerTx": "0xe236bd399887c674796a1b85ea89060beda828381817bd69a7e7ccef7f95692c",
+      "lockTx": "0x51b580714cdb46245e8bcbc56b13d4f10ec85cf55ab3c969a38f116a20382742",
+      "fundTx": "0xf413cc980bac3861360cb86acc5b7b8cb2a191465d0a71dd7b4d5372ec1661aa"
     },
     {
       "key": "tern3",
@@ -171,21 +171,21 @@
           "index": 0,
           "circuitId": "18",
           "account": "0x3f8F7C4b4fAd37d468e3BE868a9b42E4Ee5C8D99",
-          "tapeTx": "0xd8aa7bcc2b33c97c8a1758a28b87d2450ac8542e4ac2763f6dd95ea759743da3",
-          "toChestTx": "0x0c5efaf06d941b7f5685e4918588314d4d706814b5422964b76caba0110a3250"
+          "tapeTx": "0x7d40a9fde581092bcd7ab78a80535ad4df47db31ad4515941f6fda870e5906e3",
+          "toChestTx": "0xc8fb4e0df76742bd7aa82060168af5ae36346078631dd6422d875f26bfcbb34d"
         },
         {
           "index": 1,
           "circuitId": "19",
           "account": "0x5893c7Dea056DFcbD47A8C9383E4Df5ca8486716",
-          "tapeTx": "0x0b12f2f48c004bd43f0536a954005e2ba40f0a10ecf2a410bd443ac265935777",
-          "toChestTx": "0x3e7d628c8d344211ef96eb55df493aab7e184d19e72c63efacc8aa60072208a1"
+          "tapeTx": "0x5018c57c3b518caf7747d0447fc625bcac70534966bb0413bf504bcb6dd082e3",
+          "toChestTx": "0x5b5f24c1baadf74cf9694bcc821b1ec1843dafa47b393caaa3b863fd8e43809b"
         }
       ],
       "id": "4",
-      "registerTx": "0xedfac5dcc5710bc07c54715fd2fb60961a755bcce829245121feab386ba9e2d9",
-      "lockTx": "0xf7113e63bb12310a1578e55090494a68b382de83d295352555565a8c3722134e",
-      "fundTx": "0x3c5ca09e0981708ab2bfdb40bdb923bbf2162ff0a01d7ad3a65da39599d7f031"
+      "registerTx": "0x7a0bff418ab167048f15509f886abdd12ce0addf6e9e0ff70d533109f2e4785e",
+      "lockTx": "0xc98e1863f2137d102402642383d9cababd9d7f5ce104c7bff5f0ee8e9136c6c2",
+      "fundTx": "0xe10fb316416fbe73b603499c48aa80b934ce23f961f051a24c23ac3e9d2ea840"
     },
     {
       "key": "drill",
@@ -198,34 +198,34 @@
           "index": 0,
           "circuitId": "20",
           "account": "0x4b303fa231e1EE8DB0D8c1162E99c649E7D24C36",
-          "tapeTx": "0x173693bd5e5798a71abb7d7d0ffafc595c938c611b0199a4a61ea6cb83e00ae3",
-          "toChestTx": "0x0eddeb096274755c8183b4dda84fee4a7c5f66fe576bff3791cb88f13a72d9b8"
+          "tapeTx": "0x95f8d49efb6a58cd3c49c6efdf18939b247c64928f627666e92ba82b8f1f6774",
+          "toChestTx": "0x82fbee22a885d613bba7fd889d944381623c34dec0066a49b5c0a8eea85a184c"
         },
         {
           "index": 1,
           "circuitId": "21",
           "account": "0xd7bF1F5F86Ff97A748b84d6A903A481d5aed7161",
-          "tapeTx": "0x84a59dd11607524fbb2b80383fac8cd71701b97e631b874562865e8f203802e3",
-          "toChestTx": "0x7c0720b98ac1f67f2e2023c45a188553c7777dd69ee75872863f44210070567f"
+          "tapeTx": "0x52245244274fa2528742f38316fc42156a974774fca0dc6a830a9059b1da870d",
+          "toChestTx": "0x6a0d8bcc86f5f6fa46a0a106bf84151b534060ba727bde42fa18ea4f3422e03b"
         },
         {
           "index": 2,
           "circuitId": "22",
           "account": "0x6b73231bCFdf8a386dE34314E1120Ea83Da00254",
-          "tapeTx": "0xd493f99bd979e097b392d7e8f54bfff3a3e560cfa57c545c058fc164f6062d8c",
-          "toChestTx": "0x0e67db2f592052a0a1943ecdc2b2554f6587eb93bf677573f578439d23e6f3b0"
+          "tapeTx": "0x00d53631d953581f41032ca7bda47cd1af6df03674d80bf7d573799811aed49d",
+          "toChestTx": "0x5e0893294fb9081db4efe4fa5f8c1dfad1152ae3580b9c24aede71a67f15a4d4"
         }
       ],
       "id": "5",
-      "registerTx": "0x19d9f8d80c03f076f53886592b4a8e9f3416bab5bd250d5f8c6eee65bf2c50aa"
+      "registerTx": "0x0312bcd483292446539a6bde72b4c688c435a0c0c1a0afe5c161c8a20e553c3b"
     }
   ],
-  "deployedAt": "2026-12-06T23:45:34.175Z",
+  "deployedAt": "2026-12-07T05:48:03.410Z",
   "fees": {
     "mintPrice": "0",
     "protocolFee": "660000000000000",
     "tapeoutFee": "1300000000000000",
     "openerFee": "80000000000000000"
   },
-  "block": "77831695"
+  "block": "77853406"
 }

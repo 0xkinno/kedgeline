@@ -24,7 +24,8 @@ const ctx = await context(mode);
 const cpu = XLAYER.hubProcessor212 as Addr;
 const outFile = `deployments/${mode === 'live' ? 'xlayer' : 'fork'}.json`;
 mkdirSync('deployments', { recursive: true });
-const state: Record<string, any> = existsSync(outFile) && args.includes('--resume') ? JSON.parse(readFileSync(outFile, 'utf8')) : {};
+const state: Record<string, any> = existsSync(outFile) && !args.includes('--fresh') ? JSON.parse(readFileSync(outFile, 'utf8')) : {};
+const spares: bigint[] = (process.env.SPARE_BERTH_IDS ?? '').split(',').filter(Boolean).map(BigInt); // already taped with the berth netlist, held by the deployer
 const save = () => writeFileSync(outFile, JSON.stringify(state, jsonSafe, 2) + '\n');
 
 const berthChips = VESSELS.reduce((n, v) => n + v.berths, 0);
@@ -51,7 +52,7 @@ async function costPlan() {
   let reserve = 0n, running = 0n, fees = 0n;
   for (const v of VESSELS) { const r = reserveToLock(v); reserve += r; fees += feeOn(r); running += v.running; }
   // the refusal drill locks its reserve later (scripts/refusals.ts), plan for it now
-  { const r = drillReserve(); reserve += r; fees += feeOn(r); running += 30_000n; }
+  { const r = drillReserve(); reserve += r; fees += feeOn(r); running += 6_000n; }
   const plan = {
     processor: cpu, mintPrice: mp, protocolFeePerMintCall: pf, tapeoutFee: tf, openerFee: openFee,
     transistors: { nand: nandNeeded, latch: latchNeeded, mintCalls: 2 }, circuits,
@@ -79,7 +80,7 @@ log('1. minting transistors');
 {
   const tr = await ctx.p.readContract({ address: cpu, abi: circuitsAbi, functionName: 'transistors' }) as Addr;
   const mp = plan.mintPrice, pf = plan.protocolFeePerMintCall;
-  for (const [id, need] of [[0n, nandNeeded], [1n, latchNeeded]] as const) {
+  for (const [id, need] of (state.chest ? [] : [[0n, nandNeeded], [1n, latchNeeded]]) as [bigint, bigint][]) {
     const have = await ctx.p.readContract({ address: tr, abi: transistorsAbi, functionName: 'balanceOf', args: [ownerAddr, id] });
     if (have >= need) continue;
     const r = await write(ctx, ctx.owner, { address: tr, abi: transistorsAbi, functionName: 'mint', args: [id, need - have], value: (need - have) * mp + pf });
@@ -147,28 +148,32 @@ state.vessels = state.vessels ?? [];
   if (allowance < approveFor) await write(ctx, ctx.owner, { address: XLAYER.usdt0, abi: erc20Abi, functionName: 'approve', args: [chest, approveFor] });
 }
 const cursorRead = async () => (await ctx.p.readContract({ address: chest, abi: chestAbi, functionName: 'vesselCount' })) as bigint;
+const signOns = async (v: (typeof VESSELS)[number], rec: any) => {
+  for (let i = 0; i < v.crew.length; i++) {
+    if (rec.berths[i].signOnTx) continue;
+    const who = v.crew[i]; const w = who === 'CREW_A' ? ctx.crewA : ctx.crewB;
+    const a = { vesselId: BigInt(rec.id), berthIndex: i, crew: ctx.keys[who].address, monthlyWage: MONTHLY, fare: FARE, termDays: TERM_DAYS, termsHash: TERMS_HASH };
+    const sig = await w.signTypedData({ account: w.account!, domain: domain(chest), types: articlesTypes, primaryType: 'Articles', message: a });
+    const so = await write(ctx, w, { address: chest, abi: chestAbi, functionName: 'signOn', args: [BigInt(rec.id), i, a, sig] });
+    rec.berths[i].crew = ctx.keys[who].address; rec.berths[i].signOnTx = so.hash; save();
+  }
+};
 for (const v of VESSELS) {
-  if (state.vessels.find((x: any) => x.key === v.key)) continue;
+  const done = state.vessels.find((x: any) => x.key === v.key);
+  if (done) { await signOns(v, done); continue; }
   log(`   ${v.name}`);
   const rec: any = { key: v.key, name: v.name, shipDay: v.shipDay, thCode: v.th, note: v.note, berths: [] };
   const reg = await write(ctx, ctx.owner, { address: chest, abi: chestAbi, functionName: 'registerVessel', args: [v.name, ('0x' + v.imo.toString(16).padStart(64, '0')) as Hex, v.shipDay, v.th] });
   rec.id = await cursorRead(); rec.registerTx = reg.hash;
   for (let i = 0; i < v.berths; i++) {
-    const t = await tapeOut(ctx.p, ctx.owner, cpu, berth, () => {});
+    const t = spares.length ? { id: spares.shift()!, hash: 'reused' } : await tapeOut(ctx.p, ctx.owner, cpu, berth, () => {});
     const tx = await write(ctx, ctx.owner, { address: cpu, abi: circuitsAbi, functionName: 'safeTransferFrom', args: [ownerAddr, chest, t.id, berthData(rec.id, MONTHLY, FARE, TERM_DAYS)] });
     const acct = await ctx.p.readContract({ address: XLAYER.opener, abi: openerAbi, functionName: 'accountOf', args: [cpu, t.id] });
     rec.berths.push({ index: i, circuitId: t.id, account: acct, tapeTx: t.hash, toChestTx: tx.hash });
   }
   if (v.lock !== false) { const lock = await write(ctx, ctx.owner, { address: chest, abi: chestAbi, functionName: 'lockReserve', args: [rec.id, reserveFor(v.berths)] }); rec.lockTx = lock.hash; }
   if (v.running > 0n) { const f = await write(ctx, ctx.owner, { address: chest, abi: chestAbi, functionName: 'fundRunning', args: [rec.id, v.running] }); rec.fundTx = f.hash; }
-  // team crew sign on with their own keys
-  for (let i = 0; i < v.crew.length; i++) {
-    const who = v.crew[i]; const w = who === 'CREW_A' ? ctx.crewA : ctx.crewB;
-    const a = { vesselId: rec.id, berthIndex: i, crew: ctx.keys[who].address, monthlyWage: MONTHLY, fare: FARE, termDays: TERM_DAYS, termsHash: TERMS_HASH };
-    const sig = await w.signTypedData({ account: w.account!, domain: domain(chest), types: articlesTypes, primaryType: 'Articles', message: a });
-    const so = await write(ctx, w, { address: chest, abi: chestAbi, functionName: 'signOn', args: [rec.id, i, a, sig] });
-    rec.berths[i].crew = ctx.keys[who].address; rec.berths[i].signOnTx = so.hash;
-  }
+  await signOns(v, rec);
   state.vessels.push(rec); save();
 }
 state.deployedAt = new Date().toISOString();

@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { HeroArt } from '../components/Hero';
+import { HeroArt, HeroBackdrop } from '../components/Hero';
 import { ChipDie, ChipLab } from '../components/Chip';
 import { Plate, Pill, TxLink, Section } from '../components/ui';
 import { F, G, DEP, nf, stamp, NETWORK_LABEL } from '../lib/data';
@@ -26,28 +26,46 @@ export default function Landing() {
   );
 }
 
+function useLatch() {
+  const reduce = useReducedMotion();
+  const [tick, setTick] = useState(reduce ? 60 : 56);
+  useEffect(() => {
+    if (reduce) { setTick(60); return; }
+    let t = 56; const id = window.setInterval(() => { t += 1; setTick(t); if (t >= 60) window.clearInterval(id); }, 900);
+    return () => window.clearInterval(id);
+  }, [reduce]);
+  return { tick, lit: tick >= 60 };
+}
+
+const HEAD = 'Four months of wages, on board before he signs on.'.split(' ');
+
 function Hero() {
   const sim = F.simulation;
+  const reduce = useReducedMotion();
+  const { tick, lit } = useLatch();
   return (
-    <section aria-labelledby="h" className="relative">
-      <div aria-hidden className="absolute inset-0 bg-[#17141F]" style={{ backgroundImage: 'radial-gradient(900px 400px at 85% 100%, rgba(255,91,26,.22), transparent 70%), radial-gradient(800px 380px at 10% 0%, rgba(107,76,246,.28), transparent 70%)' }} />
-      <div className="relative mx-auto grid max-w-[1180px] items-center gap-10 px-5 pb-16 pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,640px)] lg:pt-36">
-        <div className="min-w-0 text-paper">
-          <div className="label mb-5 text-[#CFC5FF]">X Layer · TapeOut</div>
-          <h1 id="h" className="text-[44px] leading-[1.02] sm:text-[64px] lg:text-[76px]">Four months of wages, on board before he signs on.</h1>
-          <p className="mt-6 max-w-[52ch] text-[18px] leading-[28px] text-paper/80">A shipowner locks four months of each berth's wages and the fare home before anyone signs on. When the abandonment rule is met, a chip on X Layer lights a latch nobody can unlight, and the reserve moves to the crew.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+    <section aria-labelledby="h" className="relative overflow-hidden">
+      <HeroBackdrop lit={lit} />
+      <div className="relative mx-auto max-w-[1180px] px-5 pb-10 pt-24">
+        <HeroArt lit={lit} tick={tick}>
+        <div className="mx-auto max-w-[690px] text-center text-paper">
+          <motion.div initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="label mb-5 inline-flex items-center gap-2 rounded-full border border-paper/20 bg-paper/5 px-3.5 py-1.5 text-[#CFC5FF] backdrop-blur"><span className="h-1.5 w-1.5 rounded-full bg-flare" />X Layer · TapeOut</motion.div>
+          <h1 id="h" className="text-balance text-[40px] leading-[1.05] sm:text-[54px] lg:text-[58px]">
+            {HEAD.map((w, i) => (
+              <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom"><motion.span className="inline-block" initial={reduce ? false : { y: '105%' }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.1 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}>{w}{i < HEAD.length - 1 ? '\u00a0' : ''}</motion.span></span>
+            ))}
+          </h1>
+          <motion.p initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.7 }} className="mx-auto mt-6 max-w-[58ch] text-[18px] leading-[28px] text-paper/80">A shipowner locks four months of each berth's wages and the fare home before anyone signs on. When the abandonment rule is met, a chip on X Layer lights a latch nobody can unlight, and the reserve moves to the crew.</motion.p>
+          <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.85 }} className="mt-8 flex flex-wrap justify-center gap-3">
             <a className="btn btn-flare" href="#/voyage">Watch a voyage</a>
             <a className="btn btn-lamp on-dark" href="#/chip">Read the chip</a>
-          </div>
-          <ul className="mt-8 flex max-w-[60ch] flex-col gap-2 text-[13px] text-paper/85 sm:flex-row sm:flex-wrap sm:gap-x-6">
-            <li className="num"><b>{nf(F.proof.transitions.matched)} / {nf(F.proof.transitions.total)}</b> chip transitions match X Layer</li>
-            <li className="num"><b>{nf(F.cases.replayed)}</b> real cases replayed</li>
-            <li className="num"><b>{mainnet ? 'Live on mainnet' : 'Mainnet fork rehearsal'}</b></li>
-          </ul>
+          </motion.div>
+          <motion.ul initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.1 }} className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] text-paper/85">
+            <li className="num whitespace-nowrap sm:[&:not(:first-child)]:before:mr-3 sm:[&:not(:first-child)]:before:text-paper/30 sm:[&:not(:first-child)]:before:content-['·']"><b>{nf(F.proof.transitions.matched)} / {nf(F.proof.transitions.total)}</b> transitions match X Layer</li>            <li className="num whitespace-nowrap sm:[&:not(:first-child)]:before:mr-3 sm:[&:not(:first-child)]:before:text-paper/30 sm:[&:not(:first-child)]:before:content-['·']"><b>{nf(F.cases.replayed)}</b> real cases replayed</li>            <li className="num whitespace-nowrap sm:[&:not(:first-child)]:before:mr-3 sm:[&:not(:first-child)]:before:text-paper/30 sm:[&:not(:first-child)]:before:content-['·']"><b>{mainnet ? 'Live on mainnet' : 'Mainnet fork rehearsal'}</b></li>
+          </motion.ul>
           <p className="sr-only">Simulation: {sim.voyages} voyages, {sim.falseLights} false lights, {sim.missedLights} missed lights.</p>
         </div>
-        <div className="min-w-0"><HeroArt /></div>
+        </HeroArt>
       </div>
     </section>
   );
