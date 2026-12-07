@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
 import { createWalletClient, http, createPublicClient, formatEther } from 'viem';
-import handler from '../api/relay.ts';
+import handler from '../api/relay';
 import { MONTHLY, FARE, TERM_DAYS } from './lib/plan';
 import { TERMS_HASH, articlesTypes, testimonyTypes, domain } from './lib/chest';
 
