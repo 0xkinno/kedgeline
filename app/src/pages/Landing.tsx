@@ -175,7 +175,7 @@ const Stat = ({ big, small }: { big: string; small: string }) => (<div className
 
 function Who() {
   const cols = [
-    { t: 'Seafarer', d: 'Signs on only when the reserve is locked. Owns the berth account the wages land in. Can testify, ask for repatriation and print a statement.' },
+    { t: 'Seafarer', d: 'Signs on only when the reserve is locked. Owns the crew account the wages land in. Can send a crew report, ask for repatriation and print a statement.' },
     { t: 'Shipowner or manning agent', d: 'Locks four months of wages and the fare per berth once, funds the running days, and gets surplus back only while no one is abandoned.' },
     { t: 'Flag registry or union', d: 'Reads the same public record. One address shows every vessel, every day paid and every release, with no private ledger.' },
   ];

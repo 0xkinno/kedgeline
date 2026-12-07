@@ -70,7 +70,7 @@ export function ChipLab() {
         <label className="grid gap-1.5"><span className="label">Threshold</span>
           <select aria-label="Threshold" className="min-h-[44px] rounded-xl border border-ink/20 bg-sheet px-3 text-[15px]" value={code} onChange={(e) => { setChain(null); const c = +e.target.value; setCode(c); setDays((d) => Math.min(d, TH[c])); }}>
             {TH.map((t, i) => <option key={i} value={i}>{t} unpaid days (code {i})</option>)}</select></label>
-        <div className="grid gap-2 sm:grid-cols-2">{T('Wage paid today', paid, setPaid)}{T('Crew aboard', aboard, setAboard)}{T('Testimony quorum', testimony, setTestimony)}{T('Repatriation overdue', repat, setRepat)}</div>
+        <div className="grid gap-2 sm:grid-cols-2">{T('Wage paid today', paid, setPaid)}{T('Crew aboard', aboard, setAboard)}{T('Crew report quorum', testimony, setTestimony)}{T('Repatriation overdue', repat, setRepat)}</div>
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <button className="btn btn-lamp btn-sm" onClick={ask} disabled={busy}>{busy ? 'Asking X Layer…' : 'Ask X Layer'}</button>
           {chain && <Pill v={chain.match ? 'observed' : 'refused'}>{chain.match ? 'match' : 'no match'}</Pill>}

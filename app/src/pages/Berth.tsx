@@ -47,6 +47,11 @@ function BerthView({ vessel, index, wallet: w, name }: { vessel: string; index: 
       <div className="section-mark mb-2">Berth {index + 1} · {name}</div>
       <H1>{released ? 'The guarantee was released' : aboard ? 'Four months are on board' : 'This berth is ' + status.toLowerCase()}</H1>
       <Lede>{released ? 'The chip lit and the reserve moved to this berth account.' : aboard ? 'The reserve for this berth is locked in the chest. Wages arrive daily while the vessel keeps paying.' : 'Sign on from the voyage page to take this berth.'}</Lede>
+      <div className="mb-5 grid gap-3 sm:grid-cols-3" aria-label="Your money at a glance">
+        <div className="rounded-2xl border border-ink/12 bg-paper p-4"><div className="label text-brass mb-1">What is my money?</div><div className="num text-[15px] leading-6">Secured on board {usd(aboard ? share : 0n)}<br />In your crew account {usd(d.bal)}<br />Ready to send home {usd(d.bal)}</div></div>
+        <div className="rounded-2xl border border-ink/12 bg-paper p-4"><div className="label text-brass mb-1">What am I owed?</div><div className="num text-[15px] leading-6">Unpaid {v.unpaidDays} {Number(v.unpaidDays) === 1 ? 'day' : 'days'}, {usd(BigInt(v.unpaidDays) * b.dayWage)}<br />Daily pay {usd(b.dayWage)}</div></div>
+        <div className="rounded-2xl border border-ink/12 bg-paper p-4"><div className="label text-brass mb-1">What happens next?</div><div className="text-[15px] leading-6">{released ? 'The reserve is in your crew account. Send it home when you are ready.' : v.abandoned ? 'The flare is lit. Release follows.' : aboard ? `Next wage arrives with the next ship day. ${need} more unpaid ${need === 1 ? 'day' : 'days'} lights the flare.` : 'Sign on from the voyage page.'}</div></div>
+      </div>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <Plate tone={released || v.abandoned ? 'flare' : 'lamp'}><div className="grid gap-5 p-5 sm:p-7">
           <div>
@@ -56,17 +61,17 @@ function BerthView({ vessel, index, wallet: w, name }: { vessel: string; index: 
             <div className="mt-1.5 flex justify-between text-[13px]"><span className="num">{aboard || released ? '4 / 4' : '0 / 4'} months</span><span>{released ? <Pill v="lit">Released</Pill> : <Pill v={aboard ? 'observed' : 'notobs'}>{status}</Pill>}</span></div>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Tile k="Today's wage" v={usd(b.dayWage)} /><Tile k="Days aboard" v={b.signedOn > 0 ? String(Math.max(0, Math.floor((Date.now() / 1000 - Number(b.signedOn)) / Number(v.shipDay)))) : '0'} />
+            <Tile k="Daily pay" v={usd(b.dayWage)} /><Tile k="Days aboard" v={b.signedOn > 0 ? String(Math.max(0, Math.floor((Date.now() / 1000 - Number(b.signedOn)) / Number(v.shipDay)))) : '0'} />
             <Tile k="Unpaid days" v={`${v.unpaidDays} / ${th}`} /><Tile k="Latch" v={v.abandoned ? 'Lit' : 'Dark'} />
           </div>
           {!v.abandoned && aboard && <p className="text-[14px] text-ink/75">{need} more unpaid ship {need === 1 ? 'day' : 'days'} would light the flare. Ship day {today} of the vessel.</p>}
-          <div className="grid gap-1 text-[13px]"><div className="flex flex-wrap items-baseline gap-2"><span className="label w-[110px] text-ink/60">Berth account</span><AddrLink a={b.account} label={short(b.account, 8)} /></div>
+          <div className="grid gap-1 text-[13px]"><div className="flex flex-wrap items-baseline gap-2"><span className="label w-[110px] text-ink/60">Crew account</span><AddrLink a={b.account} label={short(b.account, 8)} /></div>
             <div className="flex flex-wrap items-baseline gap-2"><span className="label w-[110px] text-ink/60">Crew</span>{b.crew === '0x0000000000000000000000000000000000000000' ? <span>none yet</span> : <AddrLink a={b.crew} label={short(b.crew, 8)} />}</div>
             <div className="flex flex-wrap items-baseline gap-2"><span className="label w-[110px] text-ink/60">In account</span><span className="num">{usd(d.bal)}</span></div></div>
           <div className="flex flex-wrap gap-3 no-print">
             <button className="btn btn-flare" disabled={busy || !isHolder || d.bal === 0n || !w.chainOk} onClick={() => act(() => allotmentHome(w.wc!, b.circuits, b.tokenId, b.account, w.account!, d.bal, log))}>Allotment home</button>
             <button className="btn btn-lamp" disabled={busy || !isHolder || !aboard || !w.chainOk} onClick={() => act(() => requestRepatriation(w.wc!, d.id, index, log))}>Request repatriation</button>
-            <button className="btn btn-lamp" disabled={busy || !isHolder || !aboard || !w.chainOk} onClick={() => act(async () => { setMySig(await signTestimony(w.wc!, d.id, 1, today, index)); log('Signed. Share this signature with the other berths.'); })}>Testify</button>
+            <button className="btn btn-lamp" disabled={busy || !isHolder || !aboard || !w.chainOk} onClick={() => act(async () => { setMySig(await signTestimony(w.wc!, d.id, 1, today, index)); log('Signed. Share this signature with the other crew.'); })}>Send crew report</button>
             <a className="btn btn-ghost" href={`#/statement/${vessel}/${index}`}>Statement</a>
             <a className="btn btn-ghost" href={`#/family/${vessel}/${index}`}>Family view</a>
           </div>
@@ -75,11 +80,11 @@ function BerthView({ vessel, index, wallet: w, name }: { vessel: string; index: 
           {w.account && !isHolder && <p className="text-[13px] text-ink/70">The connected wallet does not hold this berth, so the action buttons are off.</p>}
           {lines.length > 0 && <ul aria-live="polite" className="num grid gap-1 text-[12.5px]">{lines.map((l, i) => <li key={i}>{l}</li>)}</ul>}
           {err && <Notice kind="error">{err}</Notice>}
-          {mySig && <div className="grid gap-2"><div className="label">Your testimony signature (ship day {today})</div><textarea readOnly className="num min-h-[88px] w-full rounded-xl border border-ink/20 bg-paper p-2 text-[11px]" value={JSON.stringify({ vessel, berth: index, kind: 1, day: today, sig: mySig })} aria-label="Your testimony signature" /></div>}
-          <details className="rounded-xl border border-ink/12 p-3"><summary className="min-h-[44px] cursor-pointer text-[14px] font-medium leading-[44px]">Submit testimony from several berths</summary>
-            <p className="mb-2 text-[13px] text-ink/70">Paste one signature object per line. The chest lights the flare when more than half of the berths aboard have testified.</p>
-            <textarea className="num min-h-[100px] w-full rounded-xl border border-ink/20 bg-paper p-2 text-[11px]" aria-label="Testimony signatures" value={sigs} onChange={(e) => setSigs(e.target.value)} />
-            <button className="btn btn-ghost btn-sm mt-2" disabled={busy || !w.account || !sigs.trim()} onClick={() => act(async () => { const rows = sigs.trim().split('\n').map((l) => JSON.parse(l)); await submitTestimony(w.wc!, d.id, rows[0].kind, rows[0].day, rows.map((r) => ({ berthIndex: r.berth, sig: r.sig })), log); })}>Submit testimony</button></details>
+          {mySig && <div className="grid gap-2"><div className="label">Your crew report signature (ship day {today})</div><textarea readOnly className="num min-h-[88px] w-full rounded-xl border border-ink/20 bg-paper p-2 text-[11px]" value={JSON.stringify({ vessel, berth: index, kind: 1, day: today, sig: mySig })} aria-label="Your crew report signature" /></div>}
+          <details className="rounded-xl border border-ink/12 p-3"><summary className="min-h-[44px] cursor-pointer text-[14px] font-medium leading-[44px]">Submit crew reports from several berths</summary>
+            <p className="mb-2 text-[13px] text-ink/70">Paste one signature object per line. The chest lights the flare when more than half of the crew aboard have reporteded.</p>
+            <textarea className="num min-h-[100px] w-full rounded-xl border border-ink/20 bg-paper p-2 text-[11px]" aria-label="Crew report signatures" value={sigs} onChange={(e) => setSigs(e.target.value)} />
+            <button className="btn btn-ghost btn-sm mt-2" disabled={busy || !w.account || !sigs.trim()} onClick={() => act(async () => { const rows = sigs.trim().split('\n').map((l) => JSON.parse(l)); await submitTestimony(w.wc!, d.id, rows[0].kind, rows[0].day, rows.map((r) => ({ berthIndex: r.berth, sig: r.sig })), log); })}>Submit crew reports</button></details>
           {d.preview && Number(d.preview[0]) === 0 && d.bal === 0n && <span />}
         </div></Plate>
         <div className="grid content-start gap-5">

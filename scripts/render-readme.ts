@@ -24,7 +24,7 @@ const m: Record<string, string> = {
   SITE_GATEWAY: dep?.site?.gateway ?? '', FLARE_TX: tx(dep?.circuits?.flare?.tx), GANGWAY_TX: tx(dep?.circuits?.gangway?.tx), CHEST_TX: tx(dep?.chest?.tx),
   LIVE_URL: live, VIDEO: video,
   NETWORK_BADGE: dep ? '[X Layer mainnet](https://www.oklink.com/xlayer)' : 'X Layer mainnet (deployment pending)',
-  SITE_LINE: site ? `\`${site}\`` : 'not published yet; see the truth table',
+  SITE_LINE: site ? `[\`${site}\`](${dep.site.gateway}), ${dep.site.files} files, ${dep.site.chunks} chunks, read back byte for byte` : 'not published yet; see the truth table',
   FLARE_ID: dep?.circuits?.flare?.id ?? 'pending', GANGWAY_ID: dep?.circuits?.gangway?.id ?? 'pending', HARBOUR_ID: dep?.circuits?.harbour?.id ?? 'pending',
   CHEST_LINE: dep ? `[\`${dep.chest.address}\`](${ex}/address/${dep.chest.address})` : 'pending mainnet deployment',
   ITF_SEAFARERS: nf(S.itf_2025_seafarers_abandoned), ITF_SHIPS: nf(S.itf_2025_ships), ITF_OWED: nf(S.itf_2025_owed_usd), ITF_RECOVERED: nf(S.itf_2025_recovered_usd),

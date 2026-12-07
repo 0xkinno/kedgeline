@@ -17,6 +17,7 @@ const pub = createPublicClient({ chain: bsc, transport: http('https://bsc-datase
 const wal = createWalletClient({ account: acct, chain: bsc, transport: http('https://bsc-dataseed.bnbchain.org') });
 
 for (const t of targets) {
+  if (!Number(t.amt)) continue;
   const body = { user: acct.address, recipient: acct.address, originChainId: 56, destinationChainId: 196, originCurrency: BSC_USDT, destinationCurrency: t.cur, amount: parseUnits(t.amt, 18).toString(), tradeType: 'EXACT_INPUT' };
   const q: any = await (await fetch('https://api.relay.link/quote/v2', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).json();
   if (!q.steps) throw new Error(`${t.name}: ${JSON.stringify(q)}`);

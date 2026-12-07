@@ -80,6 +80,8 @@ if (dry) process.exit(0);
 const log: Array<Record<string, string>> = [];
 const bal0 = await ctx.p.getBalance({ address: owner });
 if (!opened) { const r = await write(ctx, ctx.owner, { address: XLAYER.opener, abi: openerAbi, functionName: 'open', args: [cpu, host], value: openFee }); console.log(`  opened container ${r.hash}`); }
+// Public RPC nodes can lag a block behind a transaction that just landed, which shows up as a stale nonce or a failed gas estimate. Retry after a pause.
+const wr = async (a: Parameters<typeof write>[2]) => { for (let i = 0; ; i++) { try { return await write(ctx, ctx.owner, a); } catch (e) { if (i >= 8) throw e; await new Promise((r) => setTimeout(r, 2500)); } } };
 for (const f of files) {
   const hash = ('0x' + createHash('sha256').update(f.data).digest('hex')) as Hex;
   const have = await ctx.p.readContract({ address: SITES, abi: sitesAbi, functionName: 'fileInfo', args: [container, f.path] }).catch(() => null) as readonly [number, string, Hex, number, bigint] | null;
@@ -88,21 +90,29 @@ for (const f of files) {
     for (let c = 0; c < chunks; c++) {
       const part = bytesToHex(f.data.subarray(c * CHUNK, (c + 1) * CHUNK)) as Hex;
       const r = c === 0
-        ? await write(ctx, ctx.owner, { address: SITES, abi: sitesAbi, functionName: 'putFile', args: [container, f.path, f.type, hash, part] })
-        : await write(ctx, ctx.owner, { address: SITES, abi: sitesAbi, functionName: 'appendChunk', args: [container, f.path, BigInt(c), part] });
+        ? await wr({ address: SITES, abi: sitesAbi, functionName: 'putFile', args: [container, f.path, f.type, hash, part] })
+        : await wr({ address: SITES, abi: sitesAbi, functionName: 'appendChunk', args: [container, f.path, BigInt(c), part] });
       log.push({ file: f.path, chunk: `${c + 1}/${chunks}`, tx: r.hash });
     }
   }
-  const info = (await ctx.p.readContract({ address: SITES, abi: sitesAbi, functionName: 'fileInfo', args: [container, f.path] })) as readonly [number, string, Hex, number, bigint];
-  let back = '0x';
-  for (let off = 0; off < f.data.length; off += 64_000) back += ((await ctx.p.readContract({ address: SITES, abi: sitesAbi, functionName: 'readRange', args: [container, f.path, BigInt(off), 64_000n] })) as Hex).slice(2);
-  if (info[0] !== f.data.length || info[2] !== hash || back.toLowerCase() !== bytesToHex(f.data)) throw new Error(`${f.path}: read-back differs`);
+  // A node can lag a block behind the write that just landed, so the read-back is retried before it counts as a failure.
+  const readAll = async () => { let back = '0x'; for (let off = 0; off < f.data.length; off += 64_000) back += ((await ctx.p.readContract({ address: SITES, abi: sitesAbi, functionName: 'readRange', args: [container, f.path, BigInt(off), BigInt(Math.min(64_000, f.data.length - off))] })) as Hex).slice(2); return back.toLowerCase(); };
+  let ok = false;
+  for (let i = 0; i < 10 && !ok; i++) {
+    if (i) await new Promise((r) => setTimeout(r, 2000));
+    try {
+      const info = (await ctx.p.readContract({ address: SITES, abi: sitesAbi, functionName: 'fileInfo', args: [container, f.path] })) as readonly [number, string, Hex, number, bigint];
+      ok = info[0] === f.data.length && info[2] === hash && (await readAll()) === bytesToHex(f.data);
+    } catch { ok = false; }
+  }
+  if (!ok) throw new Error(`${f.path}: read-back differs`);
   console.log(`  ${f.path} ${f.data.length} bytes, read back identical`);
 }
 const live0 = await ctx.p.readContract({ address: BINDING, abi: bindingAbi, functionName: 'isLive', args: [name, container] });
 let bindTx = '';
 if (!live0) { const r = await write(ctx, ctx.owner, { address: BINDING, abi: bindingAbi, functionName: 'bind', args: [name, container, 1n], value: monthly }); bindTx = r.hash; }
-const live = await ctx.p.readContract({ address: BINDING, abi: bindingAbi, functionName: 'isLive', args: [name, container] });
+let live = false;
+for (let i = 0; i < 8 && !live; i++) { if (i) await new Promise((r) => setTimeout(r, 2500)); live = (await ctx.p.readContract({ address: BINDING, abi: bindingAbi, functionName: 'isLive', args: [name, container] })) as boolean; }
 const spent = bal0 - (await ctx.p.getBalance({ address: owner }));
 const site = { name, gateway: `https://${host}-2-${proc}.tapekit.org/`, host: host.toString(), container, files: files.length, bytes, chunks: chunkTotal, live, bindTx, spentOkb: formatEther(spent), publishedAt: new Date().toISOString(), tree: files.map((f) => ({ path: f.path, bytes: f.data.length, sha256: createHash('sha256').update(f.data).digest('hex') })) };
 dep.site = site; writeFileSync(depFile, JSON.stringify(dep, (_, v) => (typeof v === 'bigint' ? v.toString() : v), 2) + '\n');

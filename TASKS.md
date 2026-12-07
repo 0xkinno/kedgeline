@@ -62,7 +62,7 @@
 - [x] `facts.ts` → `docs/FACTS.json`; CI fails on mismatch
 
 ### Phase 10 · DeWEB (ASK BEFORE OPENING THE SITE CONTAINER)
-- [ ] `deweb-publish.ts`: putFile/appendChunk every file of the build, setFallback, read back SHA-256, `DomainBinding.bind`; open via TapeKit gateway; no external requests (TapeKit status shows on-chain only)
+- [x] `deweb-publish.ts`: putFile/appendChunk every file of the build, read back every byte, `DomainBinding.bind` (14.2.212.tape, live); opened via the TapeKit gateway in Chromium, page title and h1 render. Not checked: setFallback, and whether the page makes zero external requests
 
 ### Phase 11 · QA
 - [ ] Layout matrix (Section 14) all routes all viewports: 0 overlaps, 0 horizontal scroll, axe clean, 0 console errors

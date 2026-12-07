@@ -8,7 +8,7 @@ const STEPS: Step[] = [
   { route: '/?s=how', target: '#how', title: 'Three rules', text: 'No reserve, no sign-on. Wages arrive daily. The latch lights once and the reserve is released.' },
   { route: '/?s=chip', target: '#chip', title: 'Chip lab', text: 'Move the controls and every gate of the Flare chip changes. Ask X Layer to run the same beat and compare.' },
   { route: '/voyage', target: '#main', title: 'A voyage', text: 'A finished voyage with each step tied to a transaction, then your own: sign on and watch the latch.' },
-  { route: first ? `/berth/${first.id}/0` : '/fleet', target: '#main', title: 'A berth', text: 'The sailor sees the reserve on board, the unpaid days and the buttons for allotment, testimony and repatriation.' },
+  { route: first ? `/berth/${first.id}/0` : '/fleet', target: '#main', title: 'A berth', text: 'The sailor sees the reserve on board, the unpaid days and the buttons for allotment, crew report and repatriation.' },
   { route: '/proof', target: '#main', title: 'Proof', text: 'Run the checks in your browser: two RPCs agree, the netlist hash matches, the canary beat returns the pinned answer.' },
   { route: '/cases', target: '#main', title: 'Real cases', text: 'Every abandonment case on the ITF list with a known figure, replayed through the chip.' },
 ];

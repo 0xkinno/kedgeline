@@ -14,7 +14,7 @@ A shipowner locks **four months of wages plus the fare home, per berth,** before
 Three things make it different from a payment app with a timer:
 
 1. **The chip makes the decision.** The wage chest contains no function that releases the reserve on its own say-so. It asks the chip, with the chip's stored state, every ship day. Delete the chip and nothing can release the money. The one other path is a drift guard that pays the crew if the chip ever stops answering as pinned. The chest has no owner, no pause and no upgrade path.
-2. **A human stays in the loop.** The day counter is not the only way to light the latch. More than half of the berths aboard can testify, and an overdue repatriation request lights it too. The mainnet record includes a release with the unpaid-day counter at zero ({{TESTIMONY_TX}}).
+2. **A human stays in the loop.** The day counter is not the only way to light the latch. More than half of the crew aboard can send a crew report, and an overdue repatriation request lights it too. The mainnet record includes a release with the unpaid-day counter at zero ({{TESTIMONY_TX}}).
 3. **Everything is checkable.** All {{TRANSITIONS}} state and input pairs of the chip were compared with X Layer's own `step()`: {{TRANSITIONS_MATCHED}} matched. {{CASES_REPLAYED}} real abandonment cases from the ITF list were replayed through the chip, and {{REFUSALS_OK}} refusals were recorded as mainnet transactions with their decoded errors.
 
 | | |
@@ -102,7 +102,7 @@ stateDiagram-v2
   Counting --> Counting: day unpaid, counter + 1
   Counting --> Warned: half the threshold
   Warned --> Lit: threshold reached
-  Counting --> Lit: testimony quorum or repatriation overdue
+  Counting --> Lit: crew report quorum or repatriation overdue
   Lit --> Lit: any input, the latch stays lit
 ```
 
@@ -118,7 +118,7 @@ After the latch is set no input pattern clears it, and the exhaustive table chec
 
 A counter alone is a machine's opinion. Kedgeline lets the crew speak:
 
-- **Testimony.** Each sailor signs an EIP-712 statement. When more than half of the berths aboard have testified, the TESTIMONY pin goes high and the chip lights the latch even if the counter reads zero. The mainnet drill lit the flare at "testimony 2 of 3, unpaid days 0" and then refused a testimony from 1 of 3 berths ({{TESTIMONY_TX}}).
+- **Crew report.** Each sailor signs an EIP-712 crew report. When more than half of the crew aboard have reported, the TESTIMONY pin goes high and the chip lights the latch even if the counter reads zero. The mainnet drill lit the flare at "testimony 2 of 3, unpaid days 0" and then refused a testimony from 1 of 3 berths ({{TESTIMONY_TX}}).
 - **Repatriation.** A sailor can request the trip home and the owner can confirm it. If the request goes overdue, the REPAT pin lights the latch.
 - **Sign-off.** At the end of the contract, or after a confirmed repatriation, the sailor signs "paid in full". Only then does that berth's share of the reserve unlock for the owner, and only if no wages are owed.
 
@@ -155,7 +155,7 @@ Every number comes from [docs/FACTS.json](docs/FACTS.json), written by `scripts/
 | Refusals recorded on mainnet | {{REFUSALS_OK}}, each with its decoded error | [data/refusals-{{PROOF_NET}}.json](data/refusals-{{PROOF_NET}}.json) |
 | Wallet and layout tests | Fork wallet run; 9 viewports across every route | [e2e](e2e) |
 
-**Finding from the replay.** All {{CASES_REPLAYED}} replayed cases reach the 60-day threshold by counter alone, because the ITF list only holds ships owing two months or more; the smallest listed figure is two months. {{CASES_FULL}} of them owe four months or less, so the reserve would have covered every wage owed. {{CASES_NODATA}} listed rows have no months figure and one has no crew count; they are shown in the app and left out of the totals. The list does not record cases below two months, so the human path (testimony, repatriation) is tested on chain rather than claimed from this data.
+**Finding from the replay.** All {{CASES_REPLAYED}} replayed cases reach the 60-day threshold by counter alone, because the ITF list only holds ships owing two months or more; the smallest listed figure is two months. {{CASES_FULL}} of them owe four months or less, so the reserve would have covered every wage owed. {{CASES_NODATA}} listed rows have no months figure and one has no crew count; they are shown in the app and left out of the totals. The list does not record cases below two months, so the human path (crew report, repatriation) is tested on chain rather than claimed from this data.
 
 **What the simulation does and does not show.** It runs the compiled netlist over seeded voyages. The on-chain behaviour is covered by the exhaustive transition table and the recorded voyage, not by this simulation.
 
@@ -177,6 +177,13 @@ npx tsx scripts/prove-transitions.ts --live --batch=16 --rpc=https://xlayer.drpc
 
 The Convention already requires financial security for abandonment. A reserve that pays automatically is evidence for port state control, and crews prefer ships with a visible reserve. The cost model is in [docs/BUSINESS.md](docs/BUSINESS.md); the practitioner review plan is in [docs/PRACTITIONER.md](docs/PRACTITIONER.md).
 
+## A serving seafarer read it
+
+> "A seafarer should not have to wait for a ship to be declared abandoned before the wages he has earned are protected."
+> Engr. Femi, Second Engineer
+
+Engr. Femi reviewed the crew screen and the rules on 7 December 2026. He found the screen clear and the purpose obvious without explanation. He asked for four changes, and three are in the app: the first screen now answers "What is my money? What am I owed? What happens next?", "testimony" became "crew report", and the quorum reads "more than half of the crew aboard". He also pressed for a 30-day release threshold. The chip already supports 30 days; the real-scale demo vessel uses 60 because the case data we replayed starts at two months. His full answers, and what is still open, are in [docs/PRACTITIONER.md](docs/PRACTITIONER.md).
+
 ## Judging criteria map
 
 | Criterion | Where to look |
@@ -196,7 +203,7 @@ The Convention already requires financial security for abandonment. A reserve th
 | Berth accounts and TapeSend notices | {{LIVE_CHEST}} |
 | Keeper that settles each ship day | GitHub Actions workflow, needs the `KEEPER_PRIVATE_KEY` secret |
 | DeWEB copy of the site | {{LIVE_SITE}} |
-| Testimony quorum from several berths | Contract, tests and a mainnet drill live; the UI collects pasted signatures |
+| Crew report quorum from several crew | Contract, tests and a mainnet drill live; the UI collects pasted signatures |
 | Sailor wage statement | Page live; data is chest events |
 | Flag registry integration, per-berth-month fee | Designed, not built |
 
@@ -206,7 +213,9 @@ The Convention already requires financial security for abandonment. A reserve th
 - A berth account has to be opened once (TapeOut charges 0.08 OKB), and each move out carries a 0.0013 OKB protocol fee. Wages themselves arrive free of fees. See [docs/FRICTION.md](docs/FRICTION.md).
 - If USD₮0 ever freezes a sailor's address, the amount waits as pull credit in the chest.
 - The chest has no owner, no pause and no upgrade path. The keys used here are test keys.
-- Crew testimony is a human signal. The chest needs more than half of the berths aboard to agree.
+- The family view cannot yet be restricted by the sailor, and the screen has no single "last paid" line yet (both raised by Engr. Femi).
+- Existing financial security (P&I, flag rules) is not integrated. Kedgeline is proposed as a complement to it.
+- A crew report is a human signal. The chest needs more than half of the crew aboard to report, and silence never counts as agreement.
 
 ## Disclosures
 

@@ -180,7 +180,7 @@ function Ledger() {
     <div className="p-3.5">
       <div className="label text-[9.5px]! text-brass mb-2">Wage ledger · last 7 days</div>
       <div className="grid grid-cols-7 gap-1">{days.map((d, i) => <div key={i} className="text-center"><div className={`mx-auto grid h-7 w-7 place-items-center rounded-md border ${i === missing ? 'border-mayday/60 text-mayday' : 'border-signal/50 text-signal'}`} aria-label={i === missing ? `${d}: missed` : `${d}: paid`}>{i === missing ? '×' : '✓'}</div><div className="label text-[9px]! text-ink/55 mt-0.5">{d}</div></div>)}</div>
-      <Row k="Day wage" v="0.002 USD₮0" />
+      <Row k="Daily pay" v="0.002 USD₮0" />
     </div>
   );
 }
