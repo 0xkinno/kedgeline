@@ -1,6 +1,6 @@
 # Test it with three seafarers
 
-Each tester needs a phone, a wallet app that works on X Layer (OKX Wallet is the one tested) and about 15 minutes. They do not need any OKB or USD₮0 to sign on; wages arrive free of fees.
+Each tester needs a phone, a wallet app that works on X Layer (OKX Wallet is the one tested) and about 15 minutes. They do not need any OKB or USD₮0 to sign on or to send a crew report: the app asks them to sign, and the relay sends it (3 per address per day). Wages arrive free of fees.
 
 ## Before they start (you, once)
 
@@ -30,3 +30,18 @@ Put the answers in [PRACTITIONER.md](PRACTITIONER.md) with the date. Do not edit
 ## Results of the first round (7 December 2026)
 
 Three Able Seamen completed a sign-on and a settle on mainnet with their own wallets. Their words, addresses and transaction hashes are in [PRACTITIONER.md](PRACTITIONER.md#wallet-tests-by-three-able-seamen-7-december-2026). Each used about 0.00005 OKB, so 0.003 OKB per tester is enough for the whole flow except the one-time 0.08 OKB to open a crew account for "Allotment home".
+
+
+## One-page kit for the next 5 to 10 seafarers or cadets
+
+Link: https://kedgeline.vercel.app (English and 中文 toggle at the top right). Needs a phone with OKX Wallet. No OKB needed.
+
+1. Open the link, tap **Voyage**, connect the wallet, choose **Sign only. We send it, free.** and sign on to a vessel with a free berth.
+2. Open **My berth**. Read the first screen: is it clear what your money is, what you are owed and what happens next?
+3. Tell us in one or two sentences what you did not understand.
+
+What to send back: your role (for example Able Seaman, cadet, officer), one sentence in your own words, and your wallet address so we can match your sign-on to the chest log. Only answers people really give are recorded, with their consent; nothing is invented.
+
+## Payer-side voice
+
+Questions for a manning agent, crewing officer, ship manager or maritime school instructor: Would you lock a reserve like this? At what fee? What stops you? Recorded word for word in [PRACTITIONER.md](PRACTITIONER.md) with exact scope. No payer-side answer has been received yet, so the README quotes none.

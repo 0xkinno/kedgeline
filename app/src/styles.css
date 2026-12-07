@@ -11,7 +11,7 @@
   --color-lamp: #6B4CF6;
   --color-signal: #0E7C66;
   --color-mayday: #C2361A;
-  --color-brass: #9A7A3E;
+  --color-brass: #7D6128;
   --font-display: "Newsreader Variable", Georgia, serif;
   --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
   --font-mono: "Martian Mono Variable", ui-monospace, monospace;
@@ -86,3 +86,8 @@ table.t td { padding: 10px 12px; border-bottom: 1px solid rgba(23,20,31,.08); ve
 :lang(zh-Hans) h1,:lang(zh-Hans) h2,:lang(zh-Hans) h3{letter-spacing:0;line-height:1.25}
 :lang(zh-Hans) h1{margin-bottom:.6em}
 :lang(zh-Hans) .label,:lang(zh-Hans) .section-mark{letter-spacing:.04em}
+
+/* contrast on dark panels */
+footer .link-lamp,.bg-ink .link-lamp,.bg-\[\#17141F\] .link-lamp,.bg-\[\#1d1928\] .link-lamp{color:#CFC5FF}
+.bg-ink .pill.observed,footer .pill.observed{color:#5FD3B7}
+.bg-ink .text-brass,.bg-\[\#1d1928\] .text-brass,.bg-\[\#1d1928\].text-brass{color:#D4B46F}

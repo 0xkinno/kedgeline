@@ -1,4 +1,4 @@
-import { tr, useLang } from '../i18n';
+import { tr, trf, useLang } from '../i18n';
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { HeroArt, HeroBackdrop } from '../components/Hero';
@@ -66,6 +66,7 @@ function Hero() {
           <motion.ul initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.1 }} className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-[12px] text-paper/85">
             <li className="num whitespace-nowrap"><b>{nf(F.proof.transitions.matched)} / {nf(F.proof.transitions.total)}</b> transitions match X Layer</li>            <li className="num whitespace-nowrap"><b>{nf(F.cases.replayed)}</b> real cases replayed</li>            <li className="num whitespace-nowrap"><b>{mainnet ? 'Live on mainnet' : 'Mainnet fork rehearsal'}</b></li>
           </motion.ul>
+          <p className="mt-3 text-[12.5px] text-paper/80">{trf('Every seafarer who signs on leaves owning a TapeOut chip: {0} outside the team so far.', F.community?.outsideTeam ?? 0)}</p>
           <p className="sr-only">Simulation: {sim.voyages} voyages, {sim.falseLights} false lights, {sim.missedLights} missed lights.</p>
         </div>
         </HeroArt>

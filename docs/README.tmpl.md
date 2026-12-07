@@ -11,6 +11,8 @@
 
 A shipowner locks **four months of wages plus the fare home, per berth,** before anyone signs on. Wages then arrive every ship day in a berth account the sailor owns. A **Flare chip taped out on X Layer** counts the days nobody was paid. When the count reaches the abandonment rule, the chip lights a **latch that no input can clear**, and the whole reserve moves to the crew in the same transaction.
 
+A sailor never needs OKB: sign-on and crew reports are signatures; anyone, including our relay, can submit them.
+
 Three things make it different from a payment app with a timer:
 
 1. **The chip makes the decision.** The wage chest contains no function that releases the reserve on its own say-so. It asks the chip, with the chip's stored state, every ship day. Delete the chip and nothing can release the money. The one other path is a drift guard that pays the crew if the chip ever stops answering as pinned. The chest has no owner, no pause and no upgrade path.
@@ -29,6 +31,16 @@ Three things make it different from a payment app with a timer:
 | Server-side check, no keys | `curl {{LIVE_URL}}/api/status` |
 
 ---
+
+## 中文简介
+
+- **Kedgeline** 是面向船员的工资保障：船东在任何人签约上船之前，为每个铺位锁定四个月的工资和回家的旅费。
+- 船舶被弃的当天，X Layer 上的 **Flare 芯片**（TapeOut 流片，{{FLARE_NAND}} 个与非门加 {{FLARE_LATCH}} 个锁存器）点亮一个无人能再熄灭的锁闩，工资储备随即转入船员账户。
+- 《海事劳工公约》规定连续两个月不发工资即为弃船，担保须覆盖最多四个月的工资和遣返。链上没有任何超过 60 天的编码，比公约更宽松的规则无法接线。
+- 工资每个船日自动发到船员自己的账户。船员也可以提交“船员报告”，船员过半或遣返逾期同样会点亮锁闩。
+- 水手无需持有 OKB：签约上船和船员报告都只是签名，任何人（包括我们的中继）都可以代为提交。
+- 所有数据可自行核对：芯片的 {{TRANSITIONS}} 种状态与输入组合已与 X Layer 上的 `step()` 逐一比对，全部一致。
+- 应用与说明支持英文和中文，导航栏右上角可切换。
 
 ## Day 63 at anchor
 
@@ -112,6 +124,8 @@ The chest keeps the chip's state byte (the format has no call that stores state 
 
 {{FLARE_NAND}} NAND gates and {{FLARE_LATCH}} latches. Inputs: TICK, PAID, ABOARD, TESTIMONY, REPAT and three threshold pins that pick 60, 45, 30, 21, 14, 7, 3 or 1 unpaid days. **There is no code for anything above 60 days: a rule looser than the Convention's two months cannot be wired.** Outputs: PAY_DAY, ACCRUE, ABANDONED, RELEASE, WARN, SURPLUS_OK. State is a six-bit saturating counter and latch A.
 
+**What the chip guarantees, checked on all {{TRANSITIONS}} state and input pairs** (the `/chip` page recomputes these in your browser, and every pair was matched against X Layer's `step()`): (1) once the latch is lit, no pair clears it; (2) RELEASE is high only on the beat the latch turns on; (3) with no crew report or repatriation input, the latch never lights before the chosen threshold; (4) no threshold code allows more than 60 days.
+
 After the latch is set no input pattern clears it, and the exhaustive table checks that over all {{TRANSITIONS}} state and input pairs. The gate count is measured from the compiled netlist, not typed: the threshold decoder and the saturating counter are written out in plain gates, which is why the chip is larger than the first estimate of 120 to 260.
 
 ### The human in the loop
@@ -153,6 +167,8 @@ Every number comes from [docs/FACTS.json](docs/FACTS.json), written by `scripts/
 | Contract tests | 30 Foundry tests including fuzz and a fork run against X Layer | [contracts/test](contracts/test) |
 | Recorded voyage to the light | 9 transactions on mainnet, release at {{RELEASE_TX}} | [docs/EVIDENCE.md](docs/EVIDENCE.md) |
 | Refusals recorded on mainnet | {{REFUSALS_OK}}, each with its decoded error | [data/refusals-{{PROOF_NET}}.json](data/refusals-{{PROOF_NET}}.json) |
+| One mainnet allotment home | The berth account was opened (0.08 OKB set by TapeOut) and {{ALLOT_AMOUNT}} USD₮0 moved to the crew wallet: open {{ALLOT_OPEN}}, transfer {{ALLOT_TRANSFER}} | [data/allotment-xlayer.json](data/allotment-xlayer.json) |
+| Gasless sign-on and crew report on mainnet | A new wallet with 0 OKB signed on and sent a crew report; the relay paid: sign-on {{RELAY_SIGNON}}, crew report {{RELAY_TESTIFY}} | [data/relay-xlayer.json](data/relay-xlayer.json) |
 | Wallet and layout tests | Fork wallet run; 9 viewports across every route | [e2e](e2e) |
 
 **Finding from the replay.** All {{CASES_REPLAYED}} replayed cases reach the 60-day threshold by counter alone, because the ITF list only holds ships owing two months or more; the smallest listed figure is two months. {{CASES_FULL}} of them owe four months or less, so the reserve would have covered every wage owed. {{CASES_NODATA}} listed rows have no months figure and one has no crew count; they are shown in the app and left out of the totals. The list does not record cases below two months, so the human path (crew report, repatriation) is tested on chain rather than claimed from this data.
@@ -186,6 +202,8 @@ The Convention already requires financial security for abandonment. A reserve th
 
 **Three Able Seamen signed on with their own wallets on mainnet** and each settled a ship day. Two said "Articles" and the wallet's "Unknown Signature Type" label were unclear, so the sign-on step now explains both, and a plain note on the voyage page separates reserve, running fund and earnings. Each said they would consider trusting one month's wages after seeing withdrawals work, which no tester has yet tried because opening a crew account costs 0.08 OKB. The three transaction pairs, their words and what we changed are in [docs/PRACTITIONER.md](docs/PRACTITIONER.md).
 
+**Seafarers outside the team who hold a berth chip: {{COMMUNITY_N}}** (read from the chest, team wallets listed in [data/team-wallets.json](data/team-wallets.json)).
+
 Still open, raised by the same people: the family link chooses what a page shows and cannot hide a public ledger, and Kedgeline is not integrated with P&I cover or recognised by a flag administration ([docs/BUSINESS.md](docs/BUSINESS.md)).
 
 ## Judging criteria map
@@ -194,7 +212,7 @@ Still open, raised by the same people: the family link chooses what a page shows
 |---|---|
 | User Value and Commercial Potential | Sourced data above, [docs/BUSINESS.md](docs/BUSINESS.md), [docs/PRACTITIONER.md](docs/PRACTITIONER.md), the cases page |
 | Innovation | A latch that holds a legal fact no party can reverse; the chip page |
-| Ecosystem Integration | Circuits with memory, `step()` in the money contract, circuit NFT wage accounts, contract-sent TapeSend notices, DeWEB |
+| Ecosystem Integration | {{COMMUNITY_LINE}} Circuits with memory, `step()` in the money contract, circuit NFT wage accounts, contract-sent TapeSend notices, DeWEB |
 | Product Readiness and User Experience | Voyage, fleet, berth, family and statement pages; wallet and layout tests in [e2e](e2e); live checks at `/api/status` |
 | Demo Video | [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) |
 
@@ -205,11 +223,13 @@ Still open, raised by the same people: the family link chooses what a page shows
 | Flare and Gangway circuits taped out on processor #212 | {{LIVE_CIRCUITS}} |
 | Wage chest, reserve, sign-on, daily settle, release | {{LIVE_CHEST}} ({{VESSELS}} vessels, {{BERTHS}} berths) |
 | Berth accounts and TapeSend notices | {{LIVE_CHEST}} |
+| Gasless crew relay | `api/relay.ts` is deployed; the mainnet sign-on and crew report above were sent through the same handler with the relayer wallet, from a sailor wallet holding 0 OKB. The production function needs the relayer key set as a Vercel variable before the app's default "Sign only, we send it" works; until then the app falls back to sending from the sailor's wallet. Caps: 3 per address per day, 30 per day overall. Per-address counters are kept in memory unless a Redis-compatible store is attached, so the chain-derived global cap is the hard limit. | 
 | Keeper that settles each ship day | Workflow ready and the secret is set. The scheduled workflow has run unattended on GitHub Actions; no ship day on a real-scale vessel has fallen due yet, so no settle by the keeper is recorded. Anyone can call `settle`. |
 | DeWEB copy of the site | {{LIVE_SITE}} |
 | Crew report quorum from several crew | Contract, tests and a mainnet drill live; the UI collects pasted signatures |
 | Sailor wage statement | Page live; data is chest events |
 | Flag registry integration, per-berth-month fee | Designed, not built |
+| Next tape-out | Compose Flare from shared counter and comparator cells (REF) instead of one flat netlist; our own processor is deferred because the factory fee is priced in BEM ([docs/FRICTION.md](docs/FRICTION.md)) |
 
 ## Safety and limits
 

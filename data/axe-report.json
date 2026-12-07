@@ -1,0 +1,368 @@
+{
+ "at": "2026-12-07T13:36:58.805Z",
+ "tags": "wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa",
+ "pages": 60,
+ "violations": 98,
+ "rows": [
+  {
+   "lang": "en",
+   "w": 390,
+   "route": "/",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 390,
+   "route": "/voyage",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 390,
+   "route": "/chip",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 390,
+   "route": "/proof",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 390,
+   "route": "/cases",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 390,
+   "route": "/docs",
+   "violations": 2
+  },
+  {
+   "lang": "en",
+   "w": 390,
+   "route": "/fleet",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 390,
+   "route": "/berth/2/0",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 390,
+   "route": "/family/2/0",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 390,
+   "route": "/statement/2/0",
+   "violations": 2
+  },
+  {
+   "lang": "en",
+   "w": 768,
+   "route": "/",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 768,
+   "route": "/voyage",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 768,
+   "route": "/chip",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 768,
+   "route": "/proof",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 768,
+   "route": "/cases",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 768,
+   "route": "/docs",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 768,
+   "route": "/fleet",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 768,
+   "route": "/berth/2/0",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 768,
+   "route": "/family/2/0",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 768,
+   "route": "/statement/2/0",
+   "violations": 2
+  },
+  {
+   "lang": "en",
+   "w": 1280,
+   "route": "/",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 1280,
+   "route": "/voyage",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 1280,
+   "route": "/chip",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 1280,
+   "route": "/proof",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 1280,
+   "route": "/cases",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 1280,
+   "route": "/docs",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 1280,
+   "route": "/fleet",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 1280,
+   "route": "/berth/2/0",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 1280,
+   "route": "/family/2/0",
+   "violations": 1
+  },
+  {
+   "lang": "en",
+   "w": 1280,
+   "route": "/statement/2/0",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 390,
+   "route": "/",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 390,
+   "route": "/voyage",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 390,
+   "route": "/chip",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 390,
+   "route": "/proof",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 390,
+   "route": "/cases",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 390,
+   "route": "/docs",
+   "violations": 3
+  },
+  {
+   "lang": "zh",
+   "w": 390,
+   "route": "/fleet",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 390,
+   "route": "/berth/2/0",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 390,
+   "route": "/family/2/0",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 390,
+   "route": "/statement/2/0",
+   "violations": 3
+  },
+  {
+   "lang": "zh",
+   "w": 768,
+   "route": "/",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 768,
+   "route": "/voyage",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 768,
+   "route": "/chip",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 768,
+   "route": "/proof",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 768,
+   "route": "/cases",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 768,
+   "route": "/docs",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 768,
+   "route": "/fleet",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 768,
+   "route": "/berth/2/0",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 768,
+   "route": "/family/2/0",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 768,
+   "route": "/statement/2/0",
+   "violations": 3
+  },
+  {
+   "lang": "zh",
+   "w": 1280,
+   "route": "/",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 1280,
+   "route": "/voyage",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 1280,
+   "route": "/chip",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 1280,
+   "route": "/proof",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 1280,
+   "route": "/cases",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 1280,
+   "route": "/docs",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 1280,
+   "route": "/fleet",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 1280,
+   "route": "/berth/2/0",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 1280,
+   "route": "/family/2/0",
+   "violations": 2
+  },
+  {
+   "lang": "zh",
+   "w": 1280,
+   "route": "/statement/2/0",
+   "violations": 3
+  }
+ ]
+}

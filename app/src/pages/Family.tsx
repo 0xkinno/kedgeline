@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Page, H1, Lede, Plate, Pill, Notice, Pending } from '../components/ui';
 import { CHEST, vesselById, usd } from '../lib/data';
 import { useBerthData } from './Berth';
@@ -24,7 +25,7 @@ function FamilyView({ vessel, index }: { vessel: string; index: number }) {
       <H1>{released ? 'The guarantee has been released to the crew' : aboard ? 'Four months of wages are on board' : 'This berth is ' + STATUS[Number(b.status)].toLowerCase()}</H1>
       <Lede>No wallet is needed to read this page. It shows what the chest holds for one berth.</Lede>
       <Plate tone={released ? 'flare' : 'lamp'}><div className="grid gap-6 p-6 sm:p-10">
-        {sB ? <div><div className="label text-brass">Held for this crew member</div><div className="num text-[44px] font-semibold leading-tight sm:text-[60px]">{usd(aboard || released ? share : 0n)}</div></div> : <div className="text-[16px] text-ink/70">The sailor has chosen not to show the balance on this link.</div>}
+        {sB ? <div><div className="label text-brass">Held for this crew member</div><div className="num text-[44px] font-semibold leading-tight sm:text-[60px]">{usd(aboard || released ? share : 0n)}</div></div> : <div className="text-[16px] text-ink/70">{tr("The sailor has chosen not to show the balance on this link.")}</div>}
         <div className="grid gap-4 sm:grid-cols-3">
           {sP && <Big k="Last wage received" v={lastPaid ? new Date(Number(lastPaid.ts) * 1000).toISOString().slice(0, 10) : 'none yet'} />}
           <Big k="Missed days now" v={String(v.unpaidDays)} />

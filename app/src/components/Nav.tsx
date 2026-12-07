@@ -35,8 +35,8 @@ export function Nav({ onTour }: { onTour: () => void }) {
           {LINKS.map(([t, p]) => (<li key={p}><a className="flex min-h-[44px] items-center rounded-lg px-3 text-[14px] font-medium text-ink/80 hover:bg-ink/5 hover:text-ink" href={'#' + p}>{tr(t)}</a></li>))}
         </ul>
         <div className="flex items-center gap-2">
-          <button className="btn btn-ghost btn-sm num" onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')} aria-label={lang === 'zh' ? 'Switch language to English' : '切换为中文'} title="EN / 中文" lang={lang === 'zh' ? 'en' : 'zh-Hans'}>{lang === 'zh' ? 'EN' : '中文'}</button>
-          <button className="btn btn-ghost btn-sm hidden xl:inline-flex" onClick={onTour} aria-label="Start the guided tour"><Compass size={16} />{tr('Guided tour')}</button>
+          <button className="btn btn-ghost btn-sm num" onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')} aria-label={lang === 'zh' ? 'EN, English' : '中文, 切换为中文'} title="EN / 中文" lang={lang === 'zh' ? 'en' : 'zh-Hans'}>{lang === 'zh' ? 'EN' : '中文'}</button>
+          <button className="btn btn-ghost btn-sm hidden xl:inline-flex" onClick={onTour} aria-label={tr('Start the guided tour')}><Compass size={16} />{tr('Guided tour')}</button>
           <div className="hidden sm:block">{walletBtn}</div>
           <button className="btn btn-ghost btn-sm px-3! lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>

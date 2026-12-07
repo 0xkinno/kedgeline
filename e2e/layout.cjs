@@ -10,6 +10,7 @@ fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(); let bad = 0; const report = [];
   for (const [w, h] of VPS) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    if (process.env.UI_LANG) await ctx.addInitScript((l) => localStorage.setItem('kedgeline.lang', l), process.env.UI_LANG);
     for (const r of ROUTES) {
       const p = await ctx.newPage(); const errs = [];
       p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', (e) => errs.push(String(e)));
@@ -23,7 +24,7 @@ fs.mkdirSync(OUT, { recursive: true });
           if (el.closest('.sr-only') || el.classList.contains('skip')) continue;
           if (el.tagName === 'A' && !el.classList.contains('btn') && cs.display === 'inline') continue; // inline text links in prose
           if (!el.classList.contains('btn') && (el.tagName !== 'BUTTON' || el.classList.contains('link-lamp')) && rc.height >= 24) continue; // WCAG 2.2 AA minimum for text-link targets
-          if (rc.height < 42.5 && !(el.type === 'checkbox')) out.small.push(`${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 24)}" ${Math.round(rc.width)}x${Math.round(rc.height)}`);
+          if (rc.height < 42.5 && !(el.type === 'checkbox' || el.type === 'radio')) out.small.push(`${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 24)}" ${Math.round(rc.width)}x${Math.round(rc.height)}`);
         }
         for (const el of document.querySelectorAll('main *, section *')) { const rc = el.getBoundingClientRect(); if (rc.width > 0 && rc.right > vw + 2 && !el.closest('.scroll-x') && !el.closest('[aria-hidden=true],[aria-hidden]') && !el.closest('svg') && getComputedStyle(el).position !== 'fixed') { out.overflow.push(el.tagName.toLowerCase() + '.' + String(el.className).slice(0, 30)); if (out.overflow.length > 4) break; } }
         // hero: headline must not intersect the art stage

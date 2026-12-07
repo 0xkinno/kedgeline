@@ -1,0 +1,11 @@
+{
+  "note": "Addresses created, funded or operated by the team. Everyone else who holds a berth chip is counted as outside the team.",
+  "addresses": {
+    "0xe882fe245d5267263d74fce3ba1c6c92f55a6203": "DEPLOYER",
+    "0x0c7f4b241cdf72d99d9ff3748f8906ca10fdf513": "CREW_A",
+    "0x939997645e5c439df57b32188dc843898b0e9787": "CREW_B",
+    "0x4a07b72426fa8ce05f623eb49a9b5215e5759efa": "KEEPER",
+    "0xf64c0ad14d0cbd95c38b00696c16851fb4cb1fd3": "RELAYER",
+    "0x24cdf172868420d558081bbf78d802993cc47ef3": "SAILOR"
+  }
+}

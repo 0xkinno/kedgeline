@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Page, H1, Lede, Plate, Pill, Section, TxLink, Notice, Pending, Meter, RelayChoice } from '../components/ui';
 import { G, DEP, CHEST, usd, short, stamp, NETWORK_LABEL, explorer } from '../lib/data';
@@ -24,7 +25,7 @@ export default function Voyage() {
 
 function Recorded({ v }: { v: any }) {
   const [verify, setVerify] = useState<Record<string, string>>({});
-  if (!v) return <Notice>No recorded voyage is available yet.</Notice>;
+  if (!v) return <Notice>{tr("No recorded voyage is available yet.")}</Notice>;
   const mainnet = v.network === 'mainnet';
   const steps = v.steps as any[];
   async function check(tx: string) {
@@ -40,7 +41,7 @@ function Recorded({ v }: { v: any }) {
         <h2 id="rec" className="text-[30px]">{v.vessel}</h2>
         <Pill v={mainnet ? 'observed' : 'review'}>{mainnet ? `recorded on X Layer mainnet, ${stamp(v.recordedAt)}` : `recorded on a mainnet fork, ${stamp(v.recordedAt)}`}</Pill>
       </div>
-      {!mainnet && <div className="mb-4"><Notice>This record was made on a local fork of X Layer to rehearse the deployment. The mainnet voyage replaces it once the contract is live.</Notice></div>}
+      {!mainnet && <div className="mb-4"><Notice>{tr("This record was made on a local fork of X Layer to rehearse the deployment. The mainnet voyage replaces it once the contract is live.")}</Notice></div>}
       <Plate><ol className="divide-y divide-ink/10">
         {steps.map((s, i) => (
           <li key={i} className="grid gap-2 p-4 sm:grid-cols-[44px_1fr_auto] sm:items-center">
@@ -51,10 +52,18 @@ function Recorded({ v }: { v: any }) {
               <div className="mt-1">{mainnet ? <TxLink hash={s.tx} /> : <span className="num text-[12.5px] text-ink/60 mono-wrap">{s.tx}</span>}</div>
               {verify[s.tx] && <div role="status" className="num mt-1 text-[12px] text-signal">{verify[s.tx]}</div>}
             </div>
-            <button className="btn btn-ghost btn-sm" disabled={!mainnet} title={mainnet ? 'Read this transaction from X Layer now' : 'Fork records cannot be re-read on mainnet'} onClick={() => check(s.tx)}>Re-verify</button>
+            <button className="btn btn-ghost btn-sm" disabled={!mainnet} title={mainnet ? 'Read this transaction from X Layer now' : 'Fork records cannot be re-read on mainnet'} onClick={() => check(s.tx)}>{tr("Re-verify")}</button>
           </li>))}
       </ol></Plate>
       <p className="mt-3 text-[13px] text-ink/65">{lastUnpaid.length} ship days recorded. Wages paid for two days, missed for the rest, then the Flare chip lit and the reserve moved to both berth accounts.</p>
+      {(G.allotment || G.relay) && (
+        <div className="mt-8"><h3 className="mb-3 text-[24px]">{tr('Also recorded on mainnet')}</h3>
+          <Plate><ol className="divide-y divide-ink/10">
+            {G.relay && <li className="grid gap-1 p-4"><div className="font-semibold">{tr('Gasless sign-on: the sailor wallet held 0 OKB, the relay paid')}</div><TxLink hash={G.relay.signOn.tx} /></li>}
+            {G.relay && <li className="grid gap-1 p-4"><div className="font-semibold">{tr('Gasless crew report, signed by the same sailor')}</div><TxLink hash={G.relay.testify.tx} /></li>}
+            {G.allotment && <li className="grid gap-1 p-4"><div className="font-semibold">{tr('Allotment home: berth account opened')}</div><TxLink hash={G.allotment.openTx} /></li>}
+            {G.allotment && <li className="grid gap-1 p-4"><div className="font-semibold">{tr('Allotment home')}: {G.allotment.amount} USD₮0</div><TxLink hash={G.allotment.transferTx} /></li>}
+          </ol></Plate></div>)}
     </section>
   );
 }
@@ -89,10 +98,10 @@ function Live() {
   return (
     <section aria-labelledby="live">
       <Section n="02" title="Your voyage" />
-      <h2 id="live" className="mb-4 text-[30px]">Sign on and watch it light</h2>
+      <h2 id="live" className="mb-4 text-[30px]">{tr("Sign on and watch it light")}</h2>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <Plate tone="flare"><div className="grid gap-4 p-5">
-          <label className="grid gap-1.5"><span className="label">Vessel</span>
+          <label className="grid gap-1.5"><span className="label">{tr("Vessel")}</span>
             <select className="min-h-[44px] rounded-xl border border-ink/20 bg-sheet px-3" aria-label="Vessel" value={chosen?.key ?? ''} onChange={(e) => setPick(e.target.value)}>
               {list.map((x: any) => <option key={x.key} value={x.key}>{x.vessel.name}{x.vessel.abandoned ? ' (already lit)' : ''}</option>)}</select></label>
           {v ? (<>
@@ -102,13 +111,13 @@ function Live() {
             </div>
             <details className="rounded-xl border border-ink/12 p-3"><summary className="min-h-[44px] cursor-pointer text-[14px] font-medium leading-[44px]">What do reserve, running fund and earnings mean?</summary>
               <ul className="grid gap-2 pb-2 text-[13.5px] text-ink/80">
-                <li><b>Reserve:</b> four months of wages plus the fare home, locked per berth before anyone signs on. Only the chip's release or a normal sign-off moves it.</li>
-                <li><b>Running fund:</b> the owner's float that pays each ship day's wage. When it stops being topped up, wages stop and unpaid days begin.</li>
-                <li><b>Your earnings:</b> what has actually arrived in your crew account. Only this is yours to withdraw before a release.</li>
-                <li><b>Time:</b> on real vessels a ship day is 24 hours and wages arrive once a day. The 20-second day on demo vessels is only so you can watch it happen.</li>
+                <li><b>{tr("Reserve:")}</b> four months of wages plus the fare home, locked per berth before anyone signs on. Only the chip's release or a normal sign-off moves it.</li>
+                <li><b>{tr("Running fund:")}</b> the owner's float that pays each ship day's wage. When it stops being topped up, wages stop and unpaid days begin.</li>
+                <li><b>{tr("Your earnings:")}</b> what has actually arrived in your crew account. Only this is yours to withdraw before a release.</li>
+                <li><b>{tr("Time:")}</b> on real vessels a ship day is 24 hours and wages arrive once a day. The 20-second day on demo vessels is only so you can watch it happen.</li>
               </ul></details>
             <Meter value={Number(v.unpaidDays)} max={th} tone="flare" label="Unpaid days toward the threshold" />
-            <div className="flex flex-wrap items-center gap-2">{v.abandoned ? <Pill v="lit">Latch lit</Pill> : <Pill v="notobs">Latch dark</Pill>}<span className="text-[13px] text-ink/70">Ship day is {Number(v.shipDay)} seconds on this vessel.</span></div>
+            <div className="flex flex-wrap items-center gap-2">{v.abandoned ? <Pill v="lit">{tr("Latch lit")}</Pill> : <Pill v="notobs">{tr("Latch dark")}</Pill>}<span className="text-[13px] text-ink/70">Ship day is {Number(v.shipDay)} seconds on this vessel.</span></div>
             {w.account && w.chainOk && mine < 0 && <RelayChoice />}
             <div className="flex flex-wrap gap-3">
               {!w.account ? <button className="btn btn-flare" onClick={() => w.connect()}>Connect wallet</button>
@@ -124,10 +133,10 @@ function Live() {
         </div></Plate>
         <Plate><div className="p-5">
           <div className="label text-brass mb-3">Chest log · {chosen?.vessel.name ?? ''}</div>
-          {(logs.data ?? []).length === 0 ? <p className="text-[14px] text-ink/65">Nothing recorded yet.</p> :
+          {(logs.data ?? []).length === 0 ? <p className="text-[14px] text-ink/65">{tr("Nothing recorded yet.")}</p> :
             <ul className="grid gap-2">{[...(logs.data ?? [])].reverse().map((r: any, i: number) => (<li key={i} className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/8 pb-2 text-[14px]"><span>{LOG_KIND[r.kind] ?? `event ${r.kind}`}{PER_BERTH_KINDS.has(r.kind) ? ` · berth ${Number(r.berth) + 1}` : ''}</span><span className="num text-[12px] text-ink/65">{r.amount > 0n ? usd(BigInt(r.amount)) + ' · ' : ''}{new Date(Number(r.ts) * 1000).toISOString().slice(11, 19)}Z</span></li>))}</ul>}
-          <p className="mt-3 text-[12.5px] text-ink/60">Read from {short(CHEST, 5)} on {NETWORK_LABEL}. <a className="link-lamp" href={explorer.addr(CHEST)} target="_blank" rel="noreferrer noopener">Open on the explorer</a></p>
-          {mine >= 0 && <a className="btn btn-lamp btn-sm mt-3" href={`#/berth/${chosen.id}/${mine}`}>Open your berth</a>}
+          <p className="mt-3 text-[12.5px] text-ink/60">Read from {short(CHEST, 5)} on {NETWORK_LABEL}. <a className="link-lamp" href={explorer.addr(CHEST)} target="_blank" rel="noreferrer noopener">{tr("Open on the explorer")}</a></p>
+          {mine >= 0 && <a className="btn btn-lamp btn-sm mt-3" href={`#/berth/${chosen.id}/${mine}`}>{tr("Open your berth")}</a>}
         </div></Plate>
       </div>
     </section>

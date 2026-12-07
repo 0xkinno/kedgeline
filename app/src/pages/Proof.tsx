@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { keccak256 } from 'viem';
+import { tr } from '../i18n';
 import { Page, H1, Lede, Plate, Pill, Section, TxLink, AddrLink, Notice, Pending, type Verdict } from '../components/ui';
 import { G, F, DEP, CHEST, XLAYER, nf, usd, NETWORK_LABEL, stamp } from '../lib/data';
 import { clientsPerRpc, circuitsAbi, readChest, erc20Abi } from '../lib/chain';
@@ -48,7 +49,7 @@ export default function Proof() {
       <Lede>Every number below was written by a script from files in the repository. The checks in the first panel run in your browser against X Layer right now. Network: {NETWORK_LABEL}.</Lede>
       {!CHEST ? <Pending /> : (
         <Plate tone="flare"><div className="grid gap-4 p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-[28px]">Rebuild from chain</h2><button className="btn btn-flare" onClick={verify} disabled={busy}>{busy ? 'Checking…' : 'Run the checks'}</button></div>
+          <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-[28px]">{tr("Rebuild from chain")}</h2><button className="btn btn-flare" onClick={verify} disabled={busy}>{busy ? 'Checking…' : 'Run the checks'}</button></div>
           {lines.length > 0 && busy && <ul aria-live="polite" className="num grid gap-1 text-[12.5px]">{lines.map((l, i) => <li key={i}>{l}</li>)}</ul>}
           {checks.length > 0 && <ul className="grid gap-2">{checks.map((c, i) => (<li key={i} className="grid gap-1 rounded-xl border border-ink/12 bg-paper/60 p-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start sm:gap-3"><Pill v={c.v} /><div><div className="font-semibold">{c.label}</div><div className="num mono-wrap text-[12px] text-ink/70">{c.detail}</div></div></li>))}</ul>}
           {done && <p className="num text-[12px] text-ink/60">Run finished {done}.</p>}
@@ -59,15 +60,27 @@ export default function Proof() {
         {[[`${nf(F.proof.transitions.matched)} / ${nf(F.proof.transitions.total)}`, 'Flare transitions match step()'], [`${F.proof.gangway.matched} / ${F.proof.gangway.inputs}`, 'Gangway inputs match step()'], [`${F.simulation.falseLights} and ${F.simulation.missedLights}`, `false and missed lights, ${nf(F.simulation.voyages)} voyages`], [`${F.cases.replayed} cases`, `replayed from the ITF list, ${F.cases.retrieved}`]].map(([a, b]) => (<Plate key={b}><div className="p-5"><div className="num text-[26px] font-semibold break-words">{a}</div><p className="mt-1 text-[14px] text-ink/70">{b}</p></div></Plate>))}
       </div>
       <div className="h-12" /><Section n="03" title="Transactions" />
-      <Plate><div className="scroll-x p-3 sm:p-5"><table className="t"><thead><tr><th>What</th><th>Transaction</th><th>Status</th></tr></thead><tbody>
+      <Plate><div className="scroll-x p-3 sm:p-5"><table className="t"><thead><tr><th>{tr("What")}</th><th>Transaction</th><th>Status</th></tr></thead><tbody>
         {(v?.steps ?? []).filter((s: any) => s.tx).map((s: any, i: number) => (<tr key={i}><td>{s.kind}{s.day != null ? ` · day ${s.day}` : ''}</td><td>{v.network === 'mainnet' ? <TxLink hash={s.tx} /> : <span className="num mono-wrap text-[12px]">{s.tx}</span>}</td><td><Pill v={v.network === 'mainnet' ? 'observed' : 'review'} /></td></tr>))}
         {!v && <tr><td colSpan={3}>No voyage recorded yet.</td></tr>}
       </tbody></table><p className="px-3 pt-3 text-[12.5px] text-ink/65">Voyage record: {v?.vessel}, {stamp(v?.recordedAt)}, {v?.network === 'mainnet' ? 'X Layer mainnet' : 'mainnet fork rehearsal'}.</p></div></Plate>
       <div className="h-12" /><Section n="04" title="Refusals the chest and chip gave" />
-      <Plate><div className="scroll-x p-3 sm:p-5"><table className="t"><thead><tr><th>Attempt</th><th>Decoded error</th><th>Transaction</th><th>Result</th></tr></thead><tbody>
+      <Plate><div className="scroll-x p-3 sm:p-5"><table className="t"><thead><tr><th>{tr("Attempt")}</th><th>{tr("Decoded error")}</th><th>Transaction</th><th>{tr("Result")}</th></tr></thead><tbody>
         {(refusals?.results ?? []).filter((r: any) => r.reason).map((r: any, i: number) => (<tr key={i}><td>{r.label}</td><td className="num text-[12.5px]">{r.reason}</td><td>{refusals.network === 'mainnet' ? <TxLink hash={r.tx} /> : <span className="num text-[11.5px] mono-wrap">{String(r.tx).slice(0, 14)}…</span>}</td><td><Pill v={r.ok ? 'refused' : 'notobs'}>{r.ok ? 'refused as expected' : 'unexpected'}</Pill></td></tr>))}
       </tbody></table></div></Plate>
-      <div className="h-12" /><Section n="05" title="Addresses" />
+      <div className="h-12" /><Section n="05" title="Allotment and gasless transactions" />
+      <Plate><div className="scroll-x p-3 sm:p-5"><table className="t"><thead><tr><th>{tr('What')}</th><th>{tr('Transaction')}</th></tr></thead><tbody>
+        {G.allotment && <tr><td>{tr("Allotment home: berth account opened (0.08 OKB set by TapeOut)")}</td><td><TxLink hash={G.allotment.openTx} /></td></tr>}
+        {G.allotment && <tr><td>Allotment home: {G.allotment.amount} USD₮0 moved to the crew wallet</td><td><TxLink hash={G.allotment.transferTx} /></td></tr>}
+        {G.relay && <tr><td>{tr("Sign-on from a wallet with 0 OKB, sent by the relay")}</td><td><TxLink hash={G.relay.signOn.tx} /></td></tr>}
+        {G.relay && <tr><td>{tr("Crew report from the same wallet, sent by the relay")}</td><td><TxLink hash={G.relay.testify.tx} /></td></tr>}
+      </tbody></table></div></Plate>
+      <div className="h-12" /><Section n="06" title="People outside the team" />
+      <Plate><div className="scroll-x p-3 sm:p-5"><table className="t"><thead><tr><th>{tr("Wallet")}</th><th>{tr("Vessel and berth")}</th></tr></thead><tbody>
+        {(G.community?.outside ?? []).map((o: any) => (<tr key={o.address}><td><AddrLink a={o.address} /></td><td>{o.where.map((w: any) => `${w.vessel}, berth ${w.berth + 1}`).join('; ')}</td></tr>))}
+        {!G.community?.outside?.length && <tr><td colSpan={2}>{tr("None recorded yet.")}</td></tr>}
+      </tbody></table><p className="px-3 pt-3 text-[12.5px] text-ink/65">Read from the chest on {stamp(G.community?.at)}: {G.community?.outsideTeam ?? 0} wallets that are not ours hold a berth chip. Team wallets are listed in data/team-wallets.json.</p></div></Plate>
+      <div className="h-12" /><Section n="07" title="Addresses" />
       <Plate><dl className="grid gap-2 p-5 text-[13px] sm:grid-cols-2">
         {[['Processor #212', XLAYER.hubProcessor212], ['Wage chest', CHEST ?? ''], ['DeWebHub', XLAYER.hub], ['Container opener', XLAYER.opener], ['USD₮0', XLAYER.usdt0]].filter(([, a]) => a).map(([k, a]) => (<div key={k} className="flex flex-wrap gap-x-3"><dt className="label w-[130px] text-ink/60">{k}</dt><dd><AddrLink a={a as string} label={a as string} /></dd></div>))}
       </dl></Plate>

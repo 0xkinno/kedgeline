@@ -35,6 +35,9 @@ const facts = {
   wages: { monthlyUsdt0: usd(MONTHLY), fareUsdt0: usd(FARE), reservePerBerthUsdt0: usd(SHARE), termDays: TERM_DAYS, protocolFeeBps: FEE_BPS, coverMonths: 4 },
   sourced: Object.fromEntries(sources.facts.map((f: any) => [f.id, f.value])),
   sourcedRetrieved: sources.retrieved,
+  community: (() => { const c = opt('data/community-xlayer.json'); return c ? { outsideTeam: c.outsideTeam, aboard: c.aboard, berths: c.berths, readAt: c.at } : null; })(),
+  allotment: (() => { const a = opt('data/allotment-xlayer.json'); return a ? { amountUsdt0: a.amount, openTx: a.openTx, transferTx: a.transferTx } : null; })(),
+  relay: (() => { const r = opt('data/relay-xlayer.json'); return r ? { signOnTx: r.signOn.tx, testifyTx: r.testify.tx, relayer: r.relayer } : null; })(),
   mainnet: live.dep ? { chest: live.dep.chest.address, block: live.dep.block, vessels: live.dep.vessels.length, circuits: Object.keys(live.dep.circuits).length } : null,
 };
 const out = JSON.stringify(facts, null, 2) + '\n';

@@ -1,0 +1,17 @@
+{
+  "relayer": "0xF64C0ad14D0cbd95C38B00696C16851FB4Cb1FD3",
+  "sailor": "0x24CdF172868420d558081bbf78D802993CC47Ef3",
+  "vessel": "6",
+  "signOn": {
+    "tx": "0x28da8d2eaae5eb406d1028178a85bf47b06d579b5c5aa7e7b56661b209849723",
+    "block": "77880277",
+    "status": "success"
+  },
+  "testify": {
+    "tx": "0x6162bff356349cc2b78bc5c9870a7538b46a6aa1d7aaf8a3a6c83c360f41da07",
+    "block": "77880302",
+    "status": "success",
+    "reportKind": 1,
+    "day": 0
+  }
+}

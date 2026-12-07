@@ -37,3 +37,17 @@ export async function askChain(state: number, input: number) {
   const [ns, out] = (await client.readContract({ address: XLAYER.hubProcessor212 as `0x${string}`, abi: circuitsAbi, functionName: 'step', args: [BigInt(id), toHex(pack(bitsOf(state, 7))), toHex(pack(bitsOf(input, 8)))] })) as [`0x${string}`, `0x${string}`];
   return { state: fromBits(unpack(fromHex(ns), 7)), out: fromBits(unpack(fromHex(out), 6)) };
 }
+
+/** The four guarantees, evaluated over every state and input pair with the same model that the chain's step() was compared against. */
+export function guarantees() {
+  const R = FLARE_OUT.indexOf('RELEASE'), T = FLARE_IN.indexOf('TESTIMONY'), P = FLARE_IN.indexOf('REPAT'), H = FLARE_IN.indexOf('TH0');
+  let pairs = 0, cleared = 0, relBad = 0, early = 0, lit = 0;
+  for (let st = 0; st < 128; st++) for (let i = 0; i < 256; i++) {
+    const r = run(st, i); pairs++;
+    const l0 = (st >> 6) & 1, l1 = (r.state >> 6) & 1;
+    if (l0 && !l1) cleared++;
+    if ((r.out >> R) & 1 && (l0 || !l1)) relBad++;
+    if (!((i >> T) & 1) && !((i >> P) & 1) && !l0 && l1) { lit++; if ((r.state & 63) < TH[(i >> H) & 7]) early++; }
+  }
+  return { pairs, cleared, relBad, early, lit, maxDays: Math.max(...TH) };
+}

@@ -1,0 +1,14 @@
+{
+  "vessel": "tern1",
+  "berth": 0,
+  "circuit": "11",
+  "account": "0x574a74aAa6409AaD1955c6268E2A50E4bc81a10F",
+  "to": "0x0c7f4B241cdF72D99d9fF3748F8906cA10fDf513",
+  "amount": "0.256",
+  "costOkb": "0.0813",
+  "openTx": "0xd8361bf841c2aafd6fae556d8fa5d7eecfe95f7cda177c83ccc8adc96a9e31a9",
+  "openBlock": "77880173",
+  "transferTx": "0x52addb2b1901ade5f72609f925ee566c86c1214a8ddd5eee15539d4389dc0cb4",
+  "transferBlock": "77880178",
+  "at": "2026-12-07T13:13:37.022Z"
+}

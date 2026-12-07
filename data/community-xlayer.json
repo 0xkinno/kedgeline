@@ -1,0 +1,94 @@
+{
+  "at": "2026-12-07T13:16:24.885Z",
+  "berths": 12,
+  "aboard": 11,
+  "holders": 7,
+  "outsideTeam": 3,
+  "outside": [
+    {
+      "address": "0x76213735015af6f38ddba4bce62192ac7a32bed6",
+      "where": [
+        {
+          "vessel": "MV Quiet Tern II",
+          "berth": 0
+        }
+      ]
+    },
+    {
+      "address": "0xe98acbd5d8f02a92a5492b5830ba83ffbb684e7f",
+      "where": [
+        {
+          "vessel": "MV Quiet Tern II",
+          "berth": 1
+        }
+      ]
+    },
+    {
+      "address": "0xe4b713e3cf2e550147f9cc09d751f276e7b9a64e",
+      "where": [
+        {
+          "vessel": "MV Quiet Tern III",
+          "berth": 0
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "address": "0x0c7f4b241cdf72d99d9ff3748f8906ca10fdf513",
+      "label": "CREW_A",
+      "where": [
+        {
+          "vessel": "MV Coral Meridian",
+          "berth": 0
+        },
+        {
+          "vessel": "MV Quiet Tern",
+          "berth": 0
+        },
+        {
+          "vessel": "MV Slack Water",
+          "berth": 0
+        }
+      ]
+    },
+    {
+      "address": "0x939997645e5c439df57b32188dc843898b0e9787",
+      "label": "CREW_B",
+      "where": [
+        {
+          "vessel": "MV Coral Meridian",
+          "berth": 1
+        },
+        {
+          "vessel": "MV Quiet Tern",
+          "berth": 1
+        },
+        {
+          "vessel": "MV Slack Water",
+          "berth": 1
+        }
+      ]
+    },
+    {
+      "address": "0x4a07b72426fa8ce05f623eb49a9b5215e5759efa",
+      "label": "KEEPER",
+      "where": [
+        {
+          "vessel": "MV Slack Water",
+          "berth": 2
+        }
+      ]
+    },
+    {
+      "address": "0x24cdf172868420d558081bbf78d802993cc47ef3",
+      "label": "SAILOR",
+      "where": [
+        {
+          "vessel": "MV Harbour Dawn",
+          "berth": 0
+        }
+      ]
+    }
+  ]
+}

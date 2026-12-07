@@ -231,7 +231,10 @@
           "circuitId": "26",
           "account": "0x60a514cf51E70d18dbB108C3978B2E85491137Ee",
           "tapeTx": "0x7bed410551c4e6c4989d45cae7db3ea4bad722d032fd2f575499a22c71a37815",
-          "toChestTx": "0x9a43b0a6153bc30feb658a592d69d36131eafc06e40a40b159310d326b935626"
+          "toChestTx": "0x9a43b0a6153bc30feb658a592d69d36131eafc06e40a40b159310d326b935626",
+          "crew": "0x24CdF172868420d558081bbf78D802993CC47Ef3",
+          "signOnTx": "0x28da8d2eaae5eb406d1028178a85bf47b06d579b5c5aa7e7b56661b209849723",
+          "relayed": true
         }
       ],
       "id": "6",
@@ -419,5 +422,12 @@
         "sha256": "f58e610017251834a5588c5f3af095a256ce7147b146812b99805ecef1685e2b"
       }
     ]
+  },
+  "relay": {
+    "relayer": "0xF64C0ad14D0cbd95C38B00696C16851FB4Cb1FD3",
+    "sailor": "0x24CdF172868420d558081bbf78D802993CC47Ef3",
+    "signOnTx": "0x28da8d2eaae5eb406d1028178a85bf47b06d579b5c5aa7e7b56661b209849723",
+    "testifyTx": "0x6162bff356349cc2b78bc5c9870a7538b46a6aa1d7aaf8a3a6c83c360f41da07",
+    "vesselId": "6"
   }
 }

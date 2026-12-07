@@ -24,7 +24,7 @@ function View({ vessel, index }: { vessel: string; index: number }) {
       <Plate><div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div><H1>Statement of account</H1><p className="num text-[13px] text-ink/70">{v?.name} · berth {index + 1} · generated {new Date().toISOString().slice(0, 10)}</p></div>
-          <div className="h-24 w-24 shrink-0 [&_svg]:h-full [&_svg]:w-full" aria-label="QR code to the proof page" dangerouslySetInnerHTML={{ __html: qr }} />
+          <div role="img" className="h-24 w-24 shrink-0 [&_svg]:h-full [&_svg]:w-full" aria-label="QR code to the proof page" dangerouslySetInnerHTML={{ __html: qr }} />
         </div>
         {b && <dl className="my-5 grid gap-2 text-[14px] sm:grid-cols-2"><Row k="Berth account" v={b.account} /><Row k="Crew" v={b.crew} /><Row k="Monthly wage" v={usd(b.monthlyWage)} /><Row k="Fare home" v={usd(b.fare)} /><Row k="Reserve for this berth" v={usd(4n * b.monthlyWage + b.fare)} /><Row k="Held in account" v={usd(d.bal)} /></dl>}
         {err && <Notice kind="error">{err}</Notice>}

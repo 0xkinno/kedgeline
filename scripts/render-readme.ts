@@ -14,7 +14,10 @@ const voy = j('data/voyage-tern1-xlayer.json'), ref = j('data/refusals-xlayer.js
 const tx = (h?: string) => (h ? `[\`${h.slice(0, 10)}…${h.slice(-6)}\`](${ex}/tx/${h})` : 'recorded after mainnet deployment');
 const testimony = ref?.results?.find((r: any) => r.label.startsWith('testimony from 2 of 3'))?.tx;
 const released = voy?.steps?.find((x: any) => x.kind === 'released')?.tx;
+const allot = j('data/allotment-xlayer.json'), relay = j('data/relay-xlayer.json'), comm = F.community;
 const m: Record<string, string> = {
+  ALLOT_AMOUNT: allot?.amount ?? 'pending', ALLOT_OPEN: tx(allot?.openTx), ALLOT_TRANSFER: tx(allot?.transferTx), RELAY_SIGNON: tx(relay?.signOn?.tx), RELAY_TESTIFY: tx(relay?.testify?.tx),
+  COMMUNITY_N: String(comm?.outsideTeam ?? 0), COMMUNITY_LINE: comm ? `Every seafarer who signs on leaves owning a TapeOut chip: ${comm.outsideTeam} outside the team so far.` : '',
   TRANSITIONS_BADGE: `${F.proof.transitions.matched}%2F${F.proof.transitions.total}`, REFUSALS_BADGE: ref ? `${ref.results.filter((r: any) => r.ok).length}%2F${ref.results.length}` : 'pending', CHEST_ADDR: dep?.chest?.address ?? '0x',
   TESTIMONY_TX: tx(testimony), RELEASE_TX: tx(released), REFUSALS_OK: ref ? `${ref.results.filter((r: any) => r.ok).length} of ${ref.results.length}` : 'pending',
   SOURCIFY: dep?.sourcify ? `[exact match on Sourcify](https://repo.sourcify.dev/196/${dep.chest.address})` : 'not verified yet',

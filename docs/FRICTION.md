@@ -8,3 +8,4 @@ For the TapeOut team: things that cost time, with the exact evidence.
 4. **No `beat()` state for contracts.** A contract cannot use `beat()` as stored state. We store the state byte in the chest.
 5. **Hub code hash pin.** Only processors the hub's code hash accepts (index 386 or lower) can send TapeSend notices.
 6. **Public RPC limits.** `getLogs` ranges are limited, so the statement page reads in 9,000-block chunks.
+7. **Composing a chip from shared parts.** Flare is one flat netlist: its six-bit counter and threshold comparator are written out in plain gates. A REF composition, where a chip refers to shared counter and comparator cells instead of copying them, would make Flare smaller and let other chips reuse the same audited counter. That is the next tape-out we would do. Our own processor is deferred: the factory fee is priced in BEM, so a team without BEM cannot create one (item 1).

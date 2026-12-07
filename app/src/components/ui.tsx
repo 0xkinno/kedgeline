@@ -64,8 +64,8 @@ export function RelayChoice() {
   const [on, setOn] = useState(relayOn());
   return (
     <fieldset className="grid gap-1 text-[13.5px]"><legend className="label mb-1 text-ink/65">{tr('How to send your signature')}</legend>
-      <label className="flex min-h-[44px] items-center gap-2"><input type="radio" name="relay" checked={on} onChange={() => { setOn(true); setRelay(true); }} /> <span><b>{tr('Sign only. We send it, free.')}</b></span></label>
-      <label className="flex min-h-[44px] items-center gap-2"><input type="radio" name="relay" checked={!on} onChange={() => { setOn(false); setRelay(false); }} /> <span>{tr('Send it yourself (needs a little OKB)')}</span></label>
+      <label className="flex min-h-[44px] items-center gap-2"><input className="h-5 w-5 accent-lamp" type="radio" name="relay" checked={on} onChange={() => { setOn(true); setRelay(true); }} /> <span><b>{tr('Sign only. We send it, free.')}</b></span></label>
+      <label className="flex min-h-[44px] items-center gap-2"><input className="h-5 w-5 accent-lamp" type="radio" name="relay" checked={!on} onChange={() => { setOn(false); setRelay(false); }} /> <span>{tr('Send it yourself (needs a little OKB)')}</span></label>
       <p className="text-[12.5px] text-ink/65">{tr('The signature is your agreement. The relay can only send exactly what you signed; the chest checks it and refuses anything else.')}</p>
     </fieldset>
   );

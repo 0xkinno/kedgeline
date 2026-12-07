@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { Page, H1, Lede, Plate, Pill, Section, Notice, Pending, Meter, AddrLink, RelayChoice } from '../components/ui';
 import { DEP, CHEST, usd, vesselById, XLAYER, short } from '../lib/data';
@@ -81,31 +82,31 @@ function BerthView({ vessel, index, wallet: w, name }: { vessel: string; index: 
             <a className="btn btn-ghost" href={`#/family/${vessel}/${index}`}>Family view</a>
           </div>
           <p className="text-[12.5px] text-ink/65">Cost of sending money home: about 0.0013 OKB per move (the TapeOut protocol fee) plus gas of a few millionths of an OKB, and a one-time 0.08 OKB the first time to open the crew account. Allotment home moves the crew account's USD₮0 to your wallet. The first time, the berth account has to be opened, which costs a 0.08 OKB fee set by TapeOut, and every move carries a 0.0013 OKB protocol fee. Wages themselves arrive free of fees.</p>
-          {!w.account && <p className="text-[13px] text-ink/70">Connect the wallet that holds this berth to use the buttons. Everything on this page is public to read.</p>}
-          {w.account && !isHolder && <p className="text-[13px] text-ink/70">The connected wallet does not hold this berth, so the action buttons are off.</p>}
+          {!w.account && <p className="text-[13px] text-ink/70">{tr("Connect the wallet that holds this berth to use the buttons. Everything on this page is public to read.")}</p>}
+          {w.account && !isHolder && <p className="text-[13px] text-ink/70">{tr("The connected wallet does not hold this berth, so the action buttons are off.")}</p>}
           {lines.length > 0 && <ul aria-live="polite" className="num grid gap-1 text-[12.5px]">{lines.map((l, i) => <li key={i}>{l}</li>)}</ul>}
           {err && <Notice kind="error">{err}</Notice>}
           {mySig && <div className="grid gap-2"><div className="label">Your crew report signature (ship day {today})</div><textarea readOnly className="num min-h-[88px] w-full rounded-xl border border-ink/20 bg-paper p-2 text-[11px]" value={JSON.stringify({ vessel, berth: index, kind: 1, day: today, sig: mySig })} aria-label="Your crew report signature" /></div>}
           <details className="rounded-xl border border-ink/12 p-3"><summary className="min-h-[44px] cursor-pointer text-[14px] font-medium leading-[44px]">Share a family link</summary>
-            <p className="mb-2 text-[13px] text-ink/70">Choose what your family sees. The link opens a read-only page and never needs your keys. The chest is a public ledger, so this chooses what the page shows; it does not hide the chain itself.</p>
+            <p className="mb-2 text-[13px] text-ink/70">{tr("Choose what your family sees. The link opens a read-only page and never needs your keys. The chest is a public ledger, so this chooses what the page shows; it does not hide the chain itself.")}</p>
             <div className="mb-2 flex flex-wrap gap-4 text-[14px]">{([['b', 'Balance held'], ['p', 'Wage payments'], ['a', 'Allotments sent']] as const).map(([k, l]) => (<label key={k} className="flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={fam[k]} onChange={(e) => setFam({ ...fam, [k]: e.target.checked })} />{l}</label>))}</div>
             <textarea readOnly className="num min-h-[60px] w-full rounded-xl border border-ink/20 bg-paper p-2 text-[11px]" aria-label="Family link" value={famLink} onFocus={(e) => e.currentTarget.select()} />
             <button className="btn btn-ghost btn-sm mt-2" onClick={() => navigator.clipboard?.writeText(famLink)}>Copy link</button></details>
           <RelayChoice />
-          <details className="rounded-xl border border-ink/12 p-3"><summary className="min-h-[44px] cursor-pointer text-[14px] font-medium leading-[44px]">Submit crew reports from several berths</summary>
-            <p className="mb-2 text-[13px] text-ink/70">Paste one signature object per line. The chest lights the flare when more than half of the crew aboard have reporteded.</p>
+          <details className="rounded-xl border border-ink/12 p-3"><summary className="min-h-[44px] cursor-pointer text-[14px] font-medium leading-[44px]">{tr("Submit crew reports from several berths")}</summary>
+            <p className="mb-2 text-[13px] text-ink/70">{tr("Paste one signature object per line. The chest lights the flare when more than half of the crew aboard have reporteded.")}</p>
             <textarea className="num min-h-[100px] w-full rounded-xl border border-ink/20 bg-paper p-2 text-[11px]" aria-label="Crew report signatures" value={sigs} onChange={(e) => setSigs(e.target.value)} />
-            <button className="btn btn-ghost btn-sm mt-2" disabled={busy || !w.account || !sigs.trim()} onClick={() => act(async () => { const rows = sigs.trim().split('\n').map((l) => JSON.parse(l)); await submitTestimony(w.wc!, d.id, rows[0].kind, rows[0].day, rows.map((r) => ({ berthIndex: r.berth, sig: r.sig })), log); })}>Submit crew reports</button></details>
+            <button className="btn btn-ghost btn-sm mt-2" disabled={busy || !w.account || !sigs.trim()} onClick={() => act(async () => { const rows = sigs.trim().split('\n').map((l) => JSON.parse(l)); await submitTestimony(w.wc!, d.id, rows[0].kind, rows[0].day, rows.map((r) => ({ berthIndex: r.berth, sig: r.sig })), log); })}>{tr("Submit crew reports")}</button></details>
           {d.preview && Number(d.preview[0]) === 0 && d.bal === 0n && <span />}
         </div></Plate>
         <div className="grid content-start gap-5">
-          <Plate><div className="p-5"><div className="label text-brass mb-3">Harbour notices</div>
-            {d.inbox.length === 0 ? <p className="text-[14px] text-ink/65">No notices yet. The chest sends one through DeWebHub when wages are overdue and when the reserve is released.</p> :
+          <Plate><div className="p-5"><div className="label text-brass mb-3">{tr("Harbour notices")}</div>
+            {d.inbox.length === 0 ? <p className="text-[14px] text-ink/65">{tr("No notices yet. The chest sends one through DeWebHub when wages are overdue and when the reserve is released.")}</p> :
               <ul className="grid gap-2">{d.inbox.map((n: any) => (<li key={n.index} className="rounded-xl border border-ink/12 p-3 text-[13px]"><div className="num text-ink/70">#{n.index + 1} · block {String(n.blockNumber ?? '')}</div><div className="num mono-wrap text-[11.5px]">digest {String(n.digest ?? '').slice(0, 22)}…</div></li>))}</ul>}
           </div></Plate>
-          <Plate><div className="p-5"><div className="label text-brass mb-3">This berth in the log</div>
+          <Plate><div className="p-5"><div className="label text-brass mb-3">{tr("This berth in the log")}</div>
             <ul className="grid gap-2">{[...d.logs].reverse().slice(0, 10).map((r: any, i: number) => (<li key={i} className="flex justify-between gap-2 text-[13.5px]"><span>{LOG_KIND[r.kind]}</span><span className="num text-[12px] text-ink/60">{new Date(Number(r.ts) * 1000).toISOString().slice(5, 16).replace('T', ' ')}Z</span></li>))}</ul></div></Plate>
-          <p className="text-[12px] text-ink/60">Pull credit: if a transfer was ever frozen by the token, the amount waits in the chest for this account. <button className="link-lamp min-h-[24px]" onClick={() => w.account && act(() => claimPending(w.wc!, b.account, log))}>Claim pending credit</button></p>
+          <p className="text-[12px] text-ink/60">Pull credit: if a transfer was ever frozen by the token, the amount waits in the chest for this account. <button className="link-lamp min-h-[24px]" onClick={() => w.account && act(() => claimPending(w.wc!, b.account, log))}>{tr("Claim pending credit")}</button></p>
         </div>
       </div>
       <span className="sr-only">{XLAYER.chainId}</span>

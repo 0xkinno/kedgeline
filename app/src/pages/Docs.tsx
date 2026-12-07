@@ -2,7 +2,7 @@ import { Page, H1, Lede, Plate, Section, AddrLink } from '../components/ui';
 import { F, DEP, CHEST, XLAYER } from '../lib/data';
 
 const GH = 'https://github.com/0xkinno/kedgeline/blob/main';
-const Code = ({ children }: { children: string }) => <pre className="num scroll-x rounded-xl bg-[#1d1928] p-4 text-[12.5px] leading-[20px] text-paper">{children}</pre>;
+const Code = ({ children }: { children: string }) => <pre tabIndex={0} className="num scroll-x rounded-xl bg-[#1d1928] p-4 text-[12.5px] leading-[20px] text-paper">{children}</pre>;
 export default function Docs() {
   return (
     <Page>
