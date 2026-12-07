@@ -15,7 +15,7 @@ const sim = async (label: string, value?: bigint) => { try { await ctx.p.simulat
 await sim('execute, no value');
 const fee = await ctx.p.readContract({ address: XLAYER.opener, abi: openerAbi, functionName: 'FEE' });
 console.log('opener fee', formatEther(fee as bigint));
-const oh = await ctx.crewA.writeContract({ address: XLAYER.opener, abi: openerAbi, functionName: 'open', args: [cpu, BigInt(b.circuitId)], value: fee as bigint });
+const oh = await ctx.crewA.writeContract({ address: XLAYER.opener, abi: openerAbi, functionName: 'open', args: [cpu, BigInt(b.circuitId)], value: fee as bigint } as never);
 await ctx.p.waitForTransactionReceipt({ hash: oh });
 console.log('opened now', await ctx.p.readContract({ address: XLAYER.opener, abi: openerAbi, functionName: 'isOpened', args: [cpu, BigInt(b.circuitId)] }));
 for (const v of [undefined, 1n, 1_000n, 1_000_000_000_000n, 100_000_000_000_000n]) await sim(`execute value ${v ?? 0}`, v);
